@@ -1,300 +1,133 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Football Central</title>
-
+<title>Football Central | Football News</title>
 <style>
-
-* { box-sizing: border-box; }
-
-body {
-
-  margin: 0;
-
-  background: #0b1020;
-
-  color: white;
-
-  font-family: Arial, sans-serif;
-
-}
-
-header {
-
-  background: #111a2e;
-
-  padding: 22px 7%;
-
-  display: flex;
-
-  justify-content: space-between;
-
-  align-items: center;
-
-  border-bottom: 1px solid #29334a;
-
-}
-
-.logo { font-size: 24px; font-weight: bold; }
-
-.logo span { color: #35d07f; }
-
-nav a {
-
-  color: #ddd;
-
-  text-decoration: none;
-
-  margin-left: 18px;
-
-  font-size: 14px;
-
-}
-
-.hero {
-
-  padding: 65px 8%;
-
-  background: linear-gradient(110deg,#102d32,#13203c);
-
-}
-
-.hero small { color: #35d07f; font-weight: bold; }
-
-.hero h1 { font-size: 42px; max-width: 650px; }
-
-.hero p { color: #bdc7d8; line-height: 1.7; }
-
-main { padding: 35px 7%; }
-
-.section-title {
-
-  border-left: 4px solid #35d07f;
-
-  padding-left: 12px;
-
-  margin-bottom: 25px;
-
-}
-
-.grid {
-
-  display: grid;
-
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-
-  gap: 20px;
-
-}
-
-.card {
-
-  background: #151f34;
-
-  border: 1px solid #293650;
-
-  border-radius: 12px;
-
-  overflow: hidden;
-
-}
-
-.card-top {
-
-  height: 125px;
-
-  background: linear-gradient(135deg,#174c40,#243d69);
-
-  display: grid;
-
-  place-items: center;
-
-  font-size: 40px;
-
-}
-
-.card-content { padding: 18px; }
-
-.card small { color: #35d07f; }
-
-.card h3 { line-height: 1.4; }
-
-.card p { color: #aebbd0; line-height: 1.6; }
-
-.tag {
-
-  display: inline-block;
-
-  color: #35d07f;
-
-  background: #18352e;
-
-  padding: 7px 12px;
-
-  border-radius: 20px;
-
-  font-size: 12px;
-
-}
-
-footer {
-
-  text-align: center;
-
-  padding: 30px;
-
-  color: #8995aa;
-
-  border-top: 1px solid #29334a;
-
-}
-
-@media(max-width:600px) {
-
-  .hero h1 { font-size: 32px; }
-
-  nav a { margin-left: 8px; font-size: 12px; }
-
-  .logo { font-size: 19px; }
-
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101010;color:white;font-family:Arial,sans-serif;line-height:1.6}
+header{background:#181818;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #e32636;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#ed2939}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:#ed2939}
+.hero{padding:65px 7%;background:linear-gradient(90deg,#160b0d,#282020);border-bottom:1px solid #333}
+.tag{color:#ff4655;font-weight:bold;text-transform:uppercase;font-size:12px;letter-spacing:2px}
+.hero h1{font-size:clamp(32px,6vw,55px);line-height:1.1;margin:12px 0;max-width:700px}
+.hero p{color:#bbb;max-width:550px}
+main{max-width:1150px;margin:auto;padding:35px 5%}
+.section-title{font-size:24px;border-left:4px solid #e32636;padding-left:12px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#1c1c1c;border:1px solid #303030;border-radius:9px;overflow:hidden}
+.card-art{height:125px;background:linear-gradient(135deg,#3b1118,#191919);display:flex;align-items:center;justify-content:center;font-size:42px}
+.card-content{padding:17px}
+.category{color:#ff5260;font-size:11px;font-weight:bold;text-transform:uppercase}
+.card h3{font-size:18px;margin:7px 0}
+.card p{color:#aaa;font-size:13px}
+section{margin-bottom:45px}
+.transfer{background:#1c1c1c;border-radius:9px;padding:20px;border:1px solid #303030}
+.transfer p{color:#bbb;margin-top:7px}
+.fixture{display:flex;justify-content:space-between;gap:10px;padding:14px;border-bottom:1px solid #333}
+.fixture:last-child{border:0}
+.muted{color:#aaa;font-size:13px}
+footer{background:#181818;border-top:3px solid #e32636;padding:28px 6%;text-align:center;color:#999;font-size:13px}
+footer strong{color:white}
+@media(max-width:550px){header{padding:16px 5%}nav{gap:12px}.hero{padding:45px 6%}}
 </style>
-
 </head>
-
 <body>
-
 <header>
-
-  <div class="logo">FOOTBALL <span>CENTRAL</span></div>
-
-  <nav>
-
-    <a href="#home">Home</a>
-
-    <a href="#news">News</a>
-
-    <a href="#about">About</a>
-
-  </nav>
-
+ <div class="logo">FOOTBALL <span>CENTRAL</span></div>
+ <nav>
+  <a href="#news">News</a>
+  <a href="#transfers">Transfers</a>
+  <a href="#fixtures">Fixtures</a>
+  <a href="#analysis">Analysis</a>
+ </nav>
 </header>
 
-<section class="hero" id="home">
+<div class="hero">
+ <div class="tag">Your home of football</div>
+ <h1>EVERYTHING FOOTBALL. ALL IN ONE PLACE.</h1>
+ <p>Football news, match coverage, transfer updates and opinions from across the beautiful game.</p>
+</div>
 
-  <small>YOUR FOOTBALL DESTINATION</small>
-
-  <h1>Everything Football. All in One Place.</h1>
-
-  <p>Football news, Premier League discussions,
-
-  match analysis and opinions from across the game.</p>
-
-  <span class="tag">THE GAME NEVER STOPS</span>
-
+<main>
+<section id="news">
+ <h2 class="section-title">Latest Football News</h2>
+ <div class="grid">
+  <article class="card">
+   <div class="card-art">⚽</div>
+   <div class="card-content">
+    <div class="category">Premier League</div>
+    <h3>Premier League talking points</h3>
+    <p>Our latest look at the biggest stories shaping English football.</p>
+   </div>
+  </article>
+  <article class="card">
+   <div class="card-art">🏆</div>
+   <div class="card-content">
+    <div class="category">Champions League</div>
+    <h3>Europe's biggest competition</h3>
+    <p>Stories, performances and analysis from European football.</p>
+   </div>
+  </article>
+  <article class="card">
+   <div class="card-art">🌍</div>
+   <div class="card-content">
+    <div class="category">World Football</div>
+    <h3>Beyond the Premier League</h3>
+    <p>What's happening across the world's biggest leagues.</p>
+   </div>
+  </article>
+ </div>
 </section>
 
-<main id="news">
+<section id="transfers">
+ <h2 class="section-title">Transfer Centre</h2>
+ <div class="transfer">
+  <div class="category">Transfer updates</div>
+  <h3>All the latest transfer stories</h3>
+  <p>Follow reported interest, confirmed deals and transfer rumours. We will clearly distinguish speculation from confirmed news.</p>
+ </div>
+</section>
 
-  <h2 class="section-title">Latest Football Topics</h2>
+<section id="fixtures">
+ <h2 class="section-title">Fixtures & Results</h2>
+ <div class="transfer">
+  <div class="fixture"><strong>Premier League</strong><span class="muted">Latest fixtures and scores</span></div>
+  <div class="fixture"><strong>Champions League</strong><span class="muted">Latest fixtures and scores</span></div>
+  <div class="fixture"><strong>FA Cup</strong><span class="muted">Latest fixtures and scores</span></div>
+  <p class="muted">Live scores and schedules coming soon.</p>
+ </div>
+</section>
 
-  <div class="grid">
-
-    <article class="card">
-
-      <div class="card-top">⚽</div>
-
-      <div class="card-content">
-
-        <small>PREMIER LEAGUE</small>
-
-        <h3>The Premier League: The Race for the Top</h3>
-
-        <p>Analysis and discussion of the biggest
-
-        battles in English football.</p>
-
-      </div>
-
-    </article>
-
-    <article class="card">
-
-      <div class="card-top">🔴</div>
-
-      <div class="card-content">
-
-        <small>LIVERPOOL</small>
-
-        <h3>Inside the World of Liverpool FC</h3>
-
-        <p>Opinions, player discussions and coverage
-
-        of the Reds.</p>
-
-      </div>
-
-    </article>
-
-    <article class="card">
-
-      <div class="card-top">🏆</div>
-
-      <div class="card-content">
-
-        <small>EUROPEAN FOOTBALL</small>
-
-        <h3>The Biggest Stories in Europe</h3>
-
-        <p>Follow the clubs and competitions
-
-        shaping European football.</p>
-
-      </div>
-
-    </article>
-
-    <article class="card">
-
-      <div class="card-top">📊</div>
-
-      <div class="card-content">
-
-        <small>ANALYSIS</small>
-
-        <h3>Player Ratings and Football Debates</h3>
-
-        <p>Breaking down performances,
-
-        tactics and the biggest debates.</p>
-
-      </div>
-
-    </article>
-
-  </div>
-
+<section id="analysis">
+ <h2 class="section-title">Football Analysis</h2>
+ <div class="grid">
+  <article class="card"><div class="card-content">
+   <div class="category">Opinions</div>
+   <h3>Football debates and opinions</h3>
+   <p>Player performances, tactics and the biggest debates in football.</p>
+  </div></article>
+  <article class="card"><div class="card-content">
+   <div class="category">Player Watch</div>
+   <h3>Players to keep an eye on</h3>
+   <p>Discover rising talents and established stars.</p>
+  </div></article>
+ </div>
+</section>
 </main>
 
-<footer id="about">
-
-  <p>FOOTBALL CENTRAL</p>
-
-  <p>Independent football coverage.</p>
-
-  <p>© 2026 Football Central</p>
-  </footer>
-
+<footer>
+ <strong>FOOTBALL CENTRAL</strong>
+ <p>Your home of football news and analysis.</p>
+ <p>Independent football publication.</p>
+</footer>
 </body>
-
 </html>
+
+
