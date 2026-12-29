@@ -1,0 +1,300 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Football Central</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: #0b1020;
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+}
+
+header {
+
+  background: #111a2e;
+
+  padding: 22px 7%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  border-bottom: 1px solid #29334a;
+
+}
+
+.logo { font-size: 24px; font-weight: bold; }
+
+.logo span { color: #35d07f; }
+
+nav a {
+
+  color: #ddd;
+
+  text-decoration: none;
+
+  margin-left: 18px;
+
+  font-size: 14px;
+
+}
+
+.hero {
+
+  padding: 65px 8%;
+
+  background: linear-gradient(110deg,#102d32,#13203c);
+
+}
+
+.hero small { color: #35d07f; font-weight: bold; }
+
+.hero h1 { font-size: 42px; max-width: 650px; }
+
+.hero p { color: #bdc7d8; line-height: 1.7; }
+
+main { padding: 35px 7%; }
+
+.section-title {
+
+  border-left: 4px solid #35d07f;
+
+  padding-left: 12px;
+
+  margin-bottom: 25px;
+
+}
+
+.grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+
+  gap: 20px;
+
+}
+
+.card {
+
+  background: #151f34;
+
+  border: 1px solid #293650;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+}
+
+.card-top {
+
+  height: 125px;
+
+  background: linear-gradient(135deg,#174c40,#243d69);
+
+  display: grid;
+
+  place-items: center;
+
+  font-size: 40px;
+
+}
+
+.card-content { padding: 18px; }
+
+.card small { color: #35d07f; }
+
+.card h3 { line-height: 1.4; }
+
+.card p { color: #aebbd0; line-height: 1.6; }
+
+.tag {
+
+  display: inline-block;
+
+  color: #35d07f;
+
+  background: #18352e;
+
+  padding: 7px 12px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 30px;
+
+  color: #8995aa;
+
+  border-top: 1px solid #29334a;
+
+}
+
+@media(max-width:600px) {
+
+  .hero h1 { font-size: 32px; }
+
+  nav a { margin-left: 8px; font-size: 12px; }
+
+  .logo { font-size: 19px; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">FOOTBALL <span>CENTRAL</span></div>
+
+  <nav>
+
+    <a href="#home">Home</a>
+
+    <a href="#news">News</a>
+
+    <a href="#about">About</a>
+
+  </nav>
+
+</header>
+
+<section class="hero" id="home">
+
+  <small>YOUR FOOTBALL DESTINATION</small>
+
+  <h1>Everything Football. All in One Place.</h1>
+
+  <p>Football news, Premier League discussions,
+
+  match analysis and opinions from across the game.</p>
+
+  <span class="tag">THE GAME NEVER STOPS</span>
+
+</section>
+
+<main id="news">
+
+  <h2 class="section-title">Latest Football Topics</h2>
+
+  <div class="grid">
+
+    <article class="card">
+
+      <div class="card-top">⚽</div>
+
+      <div class="card-content">
+
+        <small>PREMIER LEAGUE</small>
+
+        <h3>The Premier League: The Race for the Top</h3>
+
+        <p>Analysis and discussion of the biggest
+
+        battles in English football.</p>
+
+      </div>
+
+    </article>
+
+    <article class="card">
+
+      <div class="card-top">🔴</div>
+
+      <div class="card-content">
+
+        <small>LIVERPOOL</small>
+
+        <h3>Inside the World of Liverpool FC</h3>
+
+        <p>Opinions, player discussions and coverage
+
+        of the Reds.</p>
+
+      </div>
+
+    </article>
+
+    <article class="card">
+
+      <div class="card-top">🏆</div>
+
+      <div class="card-content">
+
+        <small>EUROPEAN FOOTBALL</small>
+
+        <h3>The Biggest Stories in Europe</h3>
+
+        <p>Follow the clubs and competitions
+
+        shaping European football.</p>
+
+      </div>
+
+    </article>
+
+    <article class="card">
+
+      <div class="card-top">📊</div>
+
+      <div class="card-content">
+
+        <small>ANALYSIS</small>
+
+        <h3>Player Ratings and Football Debates</h3>
+
+        <p>Breaking down performances,
+
+        tactics and the biggest debates.</p>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</main>
+
+<footer id="about">
+
+  <p>FOOTBALL CENTRAL</p>
+
+  <p>Independent football coverage.</p>
+
+  <p>© 2026 Football Central</p>
+  </footer>
+
+</body>
+
+</html>
