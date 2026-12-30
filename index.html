@@ -1,212 +1,604 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Football Central</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f2f3f5;color:#171717;font-family:Arial,sans-serif}
-header{background:#101820;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:900}
-.logo span{color:#ed3038}
-nav{display:flex;gap:14px;flex-wrap:wrap}
-nav button{background:none;border:0;color:white;font-weight:bold;cursor:pointer;padding:6px}
-nav button:hover{color:#ed3038}
-main{max-width:1100px;margin:auto;padding:24px 17px}
-.section{display:none}
-.section.active{display:block}
-.hero{background:#101820;color:white;border-radius:12px;overflow:hidden;margin-bottom:27px}
-.hero img{width:100%;height:300px;object-fit:cover;display:block}
-.hero-content{padding:23px}
-.hero p{color:#ddd}
-.tag{color:#e52c38;text-transform:uppercase;font-size:12px;font-weight:bold}
-h1{font-size:32px;margin:10px 0}
-h2{font-size:24px;margin-bottom:17px}
-p{line-height:1.65;color:#555}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px #00000012}
-.card img{width:100%;height:165px;object-fit:cover;display:block;background:#ddd}
-.content{padding:15px}
-.content h3{font-size:18px;margin:9px 0}
-.content p{font-size:14px}
-.read{background:#e52c38;color:white;border:0;border-radius:5px;padding:10px 14px;font-weight:bold;cursor:pointer}
-.panel,.article{background:white;border-radius:10px;padding:22px;margin-bottom:18px}
-.article{max-width:820px;margin:auto}
-.article img{width:100%;max-height:380px;object-fit:cover;border-radius:8px}
-.back{border:0;background:#eee;padding:10px 14px;border-radius:5px;cursor:pointer;margin-bottom:18px}
-footer{background:#101820;color:#bbb;text-align:center;padding:25px;margin-top:35px;font-size:13px}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.hero img{height:210px}}
-@media(max-width:450px){.grid{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football Central — News, Transfers, Fixtures & Analysis</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-bar {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), rgba(30, 41, 59, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      margin: 0 0 14px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-media {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #0b1220;
+      display: block;
+    }
+
+    .card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(34, 197, 94, 0.14);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      flex: 1;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .article-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .article-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 12px 0 18px;
+      display: block;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .fixture-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .fixture-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="#home" data-nav="home">FOOTBALL <span>CENTRAL</span></a>
+    </div>
+    <nav class="nav-bar" aria-label="Primary Navigation">
+      <button class="nav-btn active" type="button" data-nav="home">Home</button>
+      <button class="nav-btn" type="button" data-nav="news">News</button>
+      <button class="nav-btn" type="button" data-nav="liverpool">Liverpool</button>
+      <button class="nav-btn" type="button" data-nav="transfers">Transfers</button>
+      <button class="nav-btn" type="button" data-nav="fixtures">Fixtures</button>
+      <button class="nav-btn" type="button" data-nav="table">Table</button>
+      <button class="nav-btn" type="button" data-nav="analysis">Analysis</button>
+    </nav>
+  </header>
 
-<header>
-<div class="logo">FOOTBALL <span>CENTRAL</span></div>
-<nav>
-<button onclick="showPage('home')">Home</button>
-<button onclick="showPage('news')">News</button>
-<button onclick="showPage('liverpool')">Liverpool</button>
-<button onclick="showPage('transfers')">Transfers</button>
-<button onclick="showPage('fixtures')">Fixtures</button>
-<button onclick="showPage('table')">Table</button>
-<button onclick="showPage('analysis')">Analysis</button>
-</nav>
-</header>
+  <main>
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <h1>Football Central</h1>
+        <p>Match stories, Liverpool coverage, transfer explainers, tactical analysis, fixtures, and league standings.</p>
+      </div>
+      <h2 class="section-title">Featured Stories</h2>
+      <div id="home-cards" class="cards-grid"></div>
+    </section>
 
-<main>
+    <section id="view-news" class="view">
+      <h2 class="section-title">Football News</h2>
+      <div id="news-cards" class="cards-grid"></div>
+    </section>
 
-<section id="home" class="section active">
-<div class="hero">
-<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200" alt="Football stadium">
-<div class="hero-content">
-<div class="tag">Football Central</div>
-<h1>Everything football. In one place.</h1>
-<p>Football news, Liverpool coverage, transfers and analysis.</p>
-<button class="read" onclick="showPage('news')">Explore stories</button>
-</div>
-</div>
-<h2>Top stories</h2>
-<div class="grid" id="homeStories"></div>
-</section>
+    <section id="view-liverpool" class="view">
+      <h2 class="section-title">Liverpool Hub</h2>
+      <div id="liverpool-cards" class="cards-grid"></div>
+    </section>
 
-<section id="news" class="section">
-<h2>Latest football stories</h2>
-<p>Features and original football coverage.</p>
-<div class="grid" id="newsStories"></div>
-</section>
+    <section id="view-transfers" class="view">
+      <h2 class="section-title">Transfers</h2>
+      <div id="transfers-cards" class="cards-grid"></div>
+    </section>
 
-<section id="liverpool" class="section">
-<h2>Liverpool FC</h2>
-<div class="panel">
-<h3>You'll Never Walk Alone</h3>
-<p>Club history, player features, match discussions and Liverpool analysis.</p>
-</div>
-<div class="grid" id="liverpoolStories"></div>
-</section>
+    <section id="view-fixtures" class="view">
+      <h2 class="section-title">Fixtures &amp; Results</h2>
+      <div id="fixtures-list" class="fixture-list"></div>
+      <p class="note">Sample schedule layout — update match dates and scores as fixtures are played.</p>
+    </section>
 
-<section id="transfers" class="section">
-<h2>Transfer centre</h2>
-<div class="panel">
-<h3>Transfer coverage</h3>
-<p>Learn about football transfers, negotiations, contracts and major moves.</p>
-</div>
-<div class="grid" id="transferStories"></div>
-</section>
+    <section id="view-table" class="view">
+      <h2 class="section-title">League Table</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pos</th>
+              <th>Club</th>
+              <th>P</th>
+              <th>W</th>
+              <th>D</th>
+              <th>L</th>
+              <th>GD</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <p class="note">Placeholder table structure — update club stats manually whenever you refresh standings.</p>
+    </section>
 
-<section id="fixtures" class="section">
-<h2>Fixtures and results</h2>
-<div class="panel">
-<h3>Match centre</h3>
-<p>Live fixtures and scores will be added when a live football data source is connected.</p>
-</div>
-</section>
+    <section id="view-analysis" class="view">
+      <h2 class="section-title">Tactical &amp; Game Analysis</h2>
+      <div id="analysis-cards" class="cards-grid"></div>
+    </section>
 
-<section id="table" class="section">
-<h2>Premier League table</h2>
-<div class="panel">
-<h3>League standings</h3>
-<p>Live standings will be added using a football data provider. No invented positions or points.</p>
-</div>
-</section>
+    <section id="view-article" class="view">
+      <button id="back-btn" class="btn-secondary" type="button">&larr; Back</button>
+      <article id="article-content" class="article-box"></article>
+    </section>
+  </main>
 
-<section id="analysis" class="section">
-<h2>Football analysis</h2>
-<div class="grid" id="analysisStories"></div>
-</section>
+  <script>
+    const STORIES = [
+      {
+        id: "messi-inter-miami",
+        title: "Messi’s move to Inter Miami",
+        category: "News",
+        sections: ["home", "news"],
+        image: "messi.jpg",
+        imageAlt: "Lionel Messi during a match",
+        summary: "How Lionel Messi’s switch to Major League Soccer reshaped global football attention and MLS visibility.",
+        body: [
+          "Lionel Messi’s move to Inter Miami changed how fans outside North America follow Major League Soccer.",
+          "Beyond headline moments and set-piece threats, his arrival brought immediate stadium demand, international broadcasts, and spotlight matchups across the league."
+        ]
+      },
+      {
+        id: "anfield",
+        title: "Anfield",
+        category: "Liverpool",
+        sections: ["home", "liverpool"],
+        image: "anfield.jpg",
+        imageAlt: "Anfield stadium atmosphere and stands",
+        summary: "Inside one of world football’s most famous grounds and what makes matchdays at Anfield distinct.",
+        body: [
+          "Few grounds carry the history and matchday intensity of Anfield, home of Liverpool FC.",
+          "From pre-match singing in the stands to quick transitions on the pitch, the stadium atmosphere remains central to Liverpool’s identity."
+        ]
+      },
+      {
+        id: "transfer-window-explainer",
+        title: "Transfer window explainer",
+        category: "Transfers",
+        sections: ["home", "transfers"],
+        image: "",
+        imageAlt: "",
+        summary: "How transfer windows, registration deadlines, loans, and release clauses actually work.",
+        body: [
+          "Clubs can agree deals at any time, but players can only be officially registered to play for a new club when a transfer window is open.",
+          "Understanding contract length, loan-to-buy options, and squad registration rules helps explain why some moves happen fast and others drag to deadline day."
+        ]
+      },
+      {
+        id: "modern-midfielder",
+        title: "Modern midfielder",
+        category: "Analysis",
+        sections: ["home", "analysis"],
+        image: "",
+        imageAlt: "",
+        summary: "Why today’s top midfielders are judged on press resistance, passing angles, and box-to-box work rate.",
+        body: [
+          "Modern midfield roles blend ball progression, defensive recovery, and spatial awareness rather than sticking to a single rigid job.",
+          "Teams rely on midfielders to connect defense to attack under heavy pressing while protecting central lanes when possession turns over."
+        ]
+      },
+      {
+        id: "premier-league-popularity",
+        title: "Premier League popularity",
+        category: "Analysis",
+        sections: ["home", "news", "analysis"],
+        image: "",
+        imageAlt: "",
+        summary: "What keeps the Premier League competitive and widely watched around the world.",
+        body: [
+          "Fast tempo, squad depth across mid-table clubs, and weekly high-stakes matchups keep the Premier League front and center for global fans.",
+          "Even outside the title race, tight battles for European spots and survival keep matches meaningful late into the season."
+        ]
+      }
+    ];
 
-<section id="article" class="section">
-<div class="article">
-<button class="back" onclick="showPage('news')">← Back to stories</button>
-<div class="tag" id="articleTag"></div>
-<h1 id="articleTitle"></h1>
-<img id="articleImage" alt="Football article photograph">
-<p id="articleText"></p>
-</div>
-</section>
+    const FIXTURES = [
+      { match: "Liverpool vs Arsenal", info: "Sample Fixture • Anfield" },
+      { match: "Inter Miami vs Rival XI", info: "Sample Fixture • Chase Stadium" },
+      { match: "Manchester City vs Newcastle United", info: "Sample Fixture • Etihad Stadium" }
+    ];
 
-</main>
+    const TABLE_ROWS = [
+      { pos: 1, club: "Liverpool (Sample)", p: 18, w: 13, d: 3, l: 2, gd: "+24", pts: 42 },
+      { pos: 2, club: "Arsenal (Sample)", p: 18, w: 12, d: 4, l: 2, gd: "+20", pts: 40 },
+      { pos: 3, club: "Manchester City (Sample)", p: 18, w: 11, d: 3, l: 4, gd: "+16", pts: 36 },
+      { pos: 4, club: "Aston Villa (Sample)", p: 18, w: 10, d: 3, l: 5, gd: "+9", pts: 33 }
+    ];
 
-<footer>
-<strong>FOOTBALL CENTRAL</strong><br><br>
-Independent football news, features and analysis.<br>
-© 2026 Football Central
-</footer>
+    let previousView = "home";
 
-<script>
-const stories=[
-{
-title:"Messi's move to Inter Miami: A new chapter",
-category:"World Football",
-image:"https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?w=900",
-summary:"How Lionel Messi's arrival transformed football in the United States.",
-body:"Lionel Messi's move to Inter Miami in 2023 was one of the biggest stories in modern football. After an extraordinary career in Europe, the Argentine superstar chose a new challenge in Major League Soccer. His arrival brought huge attention to Inter Miami and helped put the club in the global spotlight."
-},
-{
-title:"What makes Anfield so special?",
-category:"Liverpool",
-image:"https://upload.wikimedia.org/wikipedia/commons/6/6f/Anfield_Football_Stadium_-_geograph.org.uk_-_6297562.jpg",
-summary:"The history, atmosphere and famous stands of Liverpool's home.",
-body:"Anfield is one of football's most recognisable stadiums. Home to Liverpool FC, it has witnessed generations of unforgettable football moments. Its famous stands and passionate supporters help create a unique matchday atmosphere. The stadium is a huge part of Liverpool's identity and history."
-},
-{
-title:"How does the football transfer window work?",
-category:"Transfers",
-image:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900",
-summary:"Understanding negotiations, contracts, medicals and registrations.",
-body:"A football transfer involves much more than two clubs agreeing a fee. Clubs negotiate the player's contract, discuss payment structures and complete paperwork. A medical is usually part of the process. The transfer must also be registered with the relevant football authorities."
-},
-{
-title:"What makes a modern midfielder?",
-category:"Analysis",
-image:"https://images.unsplash.com/photo-1518604666860-9ed391f76460?w=900",
-summary:"Why today's midfielders need technique, intelligence and energy.",
-body:"The modern midfielder is expected to contribute in several different areas. They may need to win possession, progress the ball, create chances and protect their defence. Some specialise in controlling the tempo, while others focus on attacking runs or defensive work."
-},
-{
-title:"Why the Premier League attracts global attention",
-category:"Premier League",
-image:"https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=900",
-summary:"The clubs, rivalries and football culture behind its popularity.",
-body:"The Premier League has built a worldwide audience through its clubs, competitive matches and long-running rivalries. Supporters follow teams from different countries and time zones. Its history includes famous title races, dramatic matches and players who have become household names."
-}
-];
+    function createCard(story) {
+      const card = document.createElement("article");
+      card.className = "card";
 
-function showPage(id){
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
-}
+      if (story.image) {
+        const img = document.createElement("img");
+        img.className = "card-media";
+        img.src = story.image;
+        img.alt = story.imageAlt || story.title;
+        img.loading = "lazy";
+        img.addEventListener("error", () => {
+          img.remove();
+        });
+        card.appendChild(img);
+      }
 
-function card(story,index){
-return `<div class="card">
-<img src="${story.image}" alt="${story.category} football photograph" loading="lazy" onerror="this.style.display='none'">
-<div class="content">
-<div class="tag">${story.category}</div>
-<h3>${story.title}</h3>
-<p>${story.summary}</p>
-<button class="read" onclick="openStory(${index})">Read story →</button>
-</div></div>`;
-}
+      const body = document.createElement("div");
+      body.className = "card-body";
 
-function openStory(index){
-const story=stories[index];
-document.getElementById('articleTag').textContent=story.category;
-document.getElementById('articleTitle').textContent=story.title;
-document.getElementById('articleImage').src=story.image;
-document.getElementById('articleImage').style.display='block';
-document.getElementById('articleText').textContent=story.body;
-showPage('article');
-}
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = story.category;
 
-document.getElementById('homeStories').innerHTML=stories.slice(0,3).map((s,i)=>card(s,i)).join('');
-document.getElementById('newsStories').innerHTML=stories.map((s,i)=>card(s,i)).join('');
-document.getElementById('liverpoolStories').innerHTML=card(stories[1],1);
-document.getElementById('transferStories').innerHTML=card(stories[2],2);
-document.getElementById('analysisStories').innerHTML=card(stories[3],3)+card(stories[4],4);
-</script>
+      const h3 = document.createElement("h3");
+      h3.textContent = story.title;
+
+      const summary = document.createElement("p");
+      summary.textContent = story.summary;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn";
+      btn.textContent = "Read Story";
+      btn.addEventListener("click", () => openArticle(story.id));
+
+      body.appendChild(tag);
+      body.appendChild(h3);
+      body.appendChild(summary);
+      body.appendChild(btn);
+      card.appendChild(body);
+
+      return card;
+    }
+
+    function renderSections() {
+      const targets = ["home", "news", "liverpool", "transfers", "analysis"];
+      targets.forEach((sec) => {
+        const container = document.getElementById(`${sec}-cards`);
+        if (!container) return;
+        container.innerHTML = "";
+        STORIES.filter((s) => s.sections.includes(sec)).forEach((story) => {
+          container.appendChild(createCard(story));
+        });
+      });
+    }
+
+    function renderFixtures() {
+      const list = document.getElementById("fixtures-list");
+      list.innerHTML = "";
+      FIXTURES.forEach((f) => {
+        const row = document.createElement("div");
+        row.className = "fixture-item";
+
+        const title = document.createElement("strong");
+        title.textContent = f.match;
+
+        const meta = document.createElement("span");
+        meta.style.color = "#94a3b8";
+        meta.textContent = f.info;
+
+        row.appendChild(title);
+        row.appendChild(meta);
+        list.appendChild(row);
+      });
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("table-body");
+      tbody.innerHTML = "";
+      TABLE_ROWS.forEach((r) => {
+        const tr = document.createElement("tr");
+        [r.pos, r.club, r.p, r.w, r.d, r.l, r.gd, r.pts].forEach((val, idx) => {
+          const td = document.createElement("td");
+          td.textContent = val;
+          if (idx === 1 || idx === 7) td.style.fontWeight = "700";
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function showView(viewName) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.add("active");
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === viewName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openArticle(storyId) {
+      const story = STORIES.find((s) => s.id === storyId);
+      if (!story) return;
+
+      const activeView = document.querySelector(".view.active");
+      if (activeView && activeView.id !== "view-article") {
+        previousView = activeView.id.replace("view-", "");
+      }
+
+      const container = document.getElementById("article-content");
+      container.innerHTML = "";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = story.category;
+
+      const h1 = document.createElement("h1");
+      h1.textContent = story.title;
+      h1.style.margin = "10px 0 6px";
+
+      container.appendChild(tag);
+      container.appendChild(h1);
+
+      if (story.image) {
+        const img = document.createElement("img");
+        img.className = "article-img";
+        img.src = story.image;
+        img.alt = story.imageAlt || story.title;
+        img.addEventListener("error", () => {
+          img.remove();
+        });
+        container.appendChild(img);
+      }
+
+      story.body.forEach((paragraphText) => {
+        const p = document.createElement("p");
+        p.textContent = paragraphText;
+        container.appendChild(p);
+      });
+
+      showView("article");
+    }
+
+    document.querySelectorAll("[data-nav]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        showView(el.dataset.nav);
+      });
+    });
+
+    document.getElementById("back-btn").addEventListener("click", () => {
+      showView(previousView || "home");
+    });
+
+    renderSections();
+    renderFixtures();
+    renderTable();
+  </script>
 </body>
 </html>
-
