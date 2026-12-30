@@ -3,186 +3,208 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Football Central</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Central | Football News</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#101114;color:#fff;font-family:Arial,sans-serif;line-height:1.6}
-header{background:#191a1e;padding:17px 5%;border-bottom:3px solid #e32636;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-weight:900;font-size:23px}.logo span{color:#ed2939}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-button{cursor:pointer;font-family:inherit}
-nav button{background:none;border:0;color:#ddd;padding:9px;font-weight:bold}
-nav button:hover{color:#ff4655}
-.hero{padding:55px 7%;background:linear-gradient(110deg,#4b101b,#171719)}
-.hero small,.tag{color:#ff5260;font-weight:bold;text-transform:uppercase;letter-spacing:1px;font-size:11px}
-.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.15;margin:12px 0;max-width:650px}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:#171717;font-family:Arial,sans-serif}
+header{background:#101820;color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#ed3038}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav button{background:none;border:0;color:white;font-weight:bold;cursor:pointer;font-size:14px}
+nav button:hover{color:#ed3038}
+main{max-width:1100px;margin:auto;padding:25px 18px}
+.section{display:none}
+.section.active{display:block}
+.hero{background:#111;color:white;border-radius:12px;overflow:hidden;margin-bottom:25px}
+.hero img{width:100%;height:300px;object-fit:cover;display:block}
+.hero-text{padding:22px}
+.tag{color:#ed3038;font-size:12px;font-weight:900;text-transform:uppercase}
+h1{font-size:34px;margin:9px 0}
+h2{font-size:24px;margin:10px 0 18px}
+p{line-height:1.65;color:#555}
 .hero p{color:#ddd}
-main{max-width:1100px;margin:auto;padding:30px 5%}
-.page{display:none}.page.active{display:block}
-.heading{border-left:4px solid #e32636;padding-left:12px;margin-bottom:22px;font-size:25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:#1b1c21;border:1px solid #303137;border-radius:9px;overflow:hidden}
-.photo{height:155px;background:linear-gradient(135deg,#54131e,#171719);display:grid;place-items:center;font-size:55px}
-.content{padding:17px}
-.content h3{font-size:19px;margin:7px 0}
-.content p{font-size:14px;color:#aaa}
-.read{margin-top:13px;background:#e32636;color:white;border:0;border-radius:5px;padding:9px 14px;font-weight:bold}
-.panel{background:#1b1c21;padding:20px;border-radius:9px;margin-bottom:15px}
-.panel p{color:#bbb}
-.article{max-width:760px;margin:auto}
-.article .photo{height:240px;font-size:75px;margin-bottom:20px;border-radius:9px}
-.article h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:10px 0 15px}
-.article p{color:#ccc;margin:14px 0}
-.back{background:#303137;color:white;border:0;padding:10px 15px;border-radius:5px;margin-bottom:20px}
-footer{text-align:center;background:#191a1e;border-top:3px solid #e32636;padding:25px;color:#aaa;font-size:13px}
-@media(max-width:550px){header{align-items:flex-start}nav{width:100%}nav button{font-size:12px;padding:7px}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #0000000c}
+.card img{width:100%;height:155px;object-fit:cover}
+.card-content{padding:15px}
+.card h3{margin:8px 0;font-size:18px}
+.card p{font-size:14px}
+.read{background:#ed3038;color:white;border:0;border-radius:5px;padding:10px 14px;font-weight:bold;cursor:pointer}
+.read:hover{background:#c91f28}
+.article{background:white;border-radius:10px;padding:25px;max-width:800px;margin:auto}
+.article img{width:100%;max-height:360px;object-fit:cover;border-radius:8px}
+.back{border:0;background:#eee;padding:10px 14px;border-radius:5px;cursor:pointer;margin-bottom:18px}
+.panel{background:white;border-radius:10px;padding:20px;margin-bottom:15px}
+.panel h3{margin-top:0}
+footer{text-align:center;background:#101820;color:#bbb;padding:25px;margin-top:35px;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}h1{font-size:27px}.hero img{height:210px}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}nav{gap:12px}}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">FOOTBALL <span>CENTRAL</span></div>
 <nav>
-<button onclick="page('home')">Home</button>
-<button onclick="page('news')">News</button>
-<button onclick="page('transfers')">Transfers</button>
-<button onclick="page('fixtures')">Fixtures</button>
-<button onclick="page('analysis')">Analysis</button>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('news')">News</button>
+<button onclick="showPage('liverpool')">Liverpool</button>
+<button onclick="showPage('transfers')">Transfers</button>
+<button onclick="showPage('fixtures')">Fixtures</button>
+<button onclick="showPage('table')">Table</button>
+<button onclick="showPage('analysis')">Analysis</button>
 </nav>
 </header>
 
-<div class="hero">
-<small>Independent football coverage</small>
-<h1>EVERYTHING FOOTBALL. ALL IN ONE PLACE.</h1>
-<p>News, stories, transfers and opinions from across the beautiful game.</p>
-</div>
-
 <main>
-
-<div id="home" class="page active">
-<h2 class="heading">Top Stories</h2>
+<section id="home" class="section active">
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=85" alt="Football stadium">
+<div class="hero-text">
+<div class="tag">Welcome to Football Central</div>
+<h1>Everything football. All in one place.</h1>
+<p>Football news, stories, transfer coverage and analysis from across the game.</p>
+<button class="read" onclick="showPage('news')">Explore the news</button>
+</div>
+</div>
+<h2>Top stories</h2>
 <div class="grid" id="homeStories"></div>
-</div>
+</section>
 
-<div id="news" class="page">
-<h2 class="heading">Latest Football Stories</h2>
+<section id="news" class="section">
+<h2>Latest football stories</h2>
+<p>Original features and football coverage from Football Central.</p>
 <div class="grid" id="newsStories"></div>
-</div>
+</section>
 
-<div id="transfers" class="page">
-<h2 class="heading">Transfer Centre</h2>
-<div class="grid" id="transferStories"></div>
-</div>
-
-<div id="fixtures" class="page">
-<h2 class="heading">Fixtures & Results</h2>
+<section id="liverpool" class="section">
+<h2>Liverpool FC</h2>
 <div class="panel">
-<h3>Match Centre</h3>
-<p>Live match schedules and results will be added when we connect a football data provider.</p>
+<h3>All things Liverpool</h3>
+<p>Follow the Reds with club features, match discussions, player analysis and transfer coverage.</p>
 </div>
-</div>
+<div class="grid" id="liverpoolStories"></div>
+</section>
 
-<div id="analysis" class="page">
-<h2 class="heading">Football Analysis</h2>
+<section id="transfers" class="section">
+<h2>Transfer centre</h2>
+<div class="panel">
+<h3>Transfer news and explainers</h3>
+<p>Explore how football transfers work, what clubs look for in new players and the biggest moves in recent football history.</p>
+</div>
+<div class="grid" id="transferStories"></div>
+</section>
+
+<section id="fixtures" class="section">
+<h2>Fixtures and results</h2>
+<div class="panel">
+<h3>Match centre</h3>
+<p>Live fixtures and scores are not connected yet. This section will need a football data provider before it can show up-to-date match information.</p>
+</div>
+</section>
+
+<section id="table" class="section">
+<h2>Premier League table</h2>
+<div class="panel">
+<h3>League standings</h3>
+<p>Live league standings are not connected yet. We will add a live data source rather than display made-up positions or points.</p>
+</div>
+</section>
+
+<section id="analysis" class="section">
+<h2>Football analysis</h2>
 <div class="grid" id="analysisStories"></div>
-</div>
+</section>
 
-<div id="article" class="page">
+<section id="article" class="section">
 <div class="article">
-<button class="back" onclick="page('news')">← Back to news</button>
-<div class="photo" id="articlePhoto">⚽</div>
+<button class="back" onclick="showPage('news')">← Back to stories</button>
 <div class="tag" id="articleTag"></div>
 <h1 id="articleTitle"></h1>
-<p class="muted">Football Central | Editorial</p>
-<div id="articleBody"></div>
+<img id="articleImage" src="" alt="Football story">
+<p id="articleText"></p>
 </div>
-</div>
-
+</section>
 </main>
 
 <footer>
-<strong>FOOTBALL CENTRAL</strong>
-<p>Independent football news, stories and analysis.</p>
+<strong>FOOTBALL CENTRAL</strong><br><br>
+Independent football news, features and analysis.<br>
+© 2026 Football Central
 </footer>
 
 <script>
 const stories=[
 {
-id:1,category:"Transfer History",emoji:"🇦🇷",
-title:"Lionel Messi's move to Inter Miami: A new chapter",
-description:"How one of football's greatest players began a new adventure in Major League Soccer.",
-body:[
-"In 2023, Lionel Messi announced that he would join Inter Miami after leaving Paris Saint-Germain.",
-"The move brought one of the world's most recognisable footballers to Major League Soccer. His arrival attracted huge international attention and changed the profile of the club.",
-"Messi's decision was a major moment for American football, giving Inter Miami a global spotlight and creating excitement among supporters."
-]
+title:"Messi's move to Inter Miami: A new chapter",
+category:"World Football",
+image:"https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=900&q=85",
+summary:"How Lionel Messi's arrival transformed the conversation around football in the United States.",
+body:"Lionel Messi's move to Inter Miami in 2023 was one of the biggest stories in modern football. After an extraordinary career in Europe, the Argentine superstar chose a new challenge in Major League Soccer. His arrival brought huge attention to Inter Miami and helped put the club in the global spotlight. The move also showed how football's biggest names can influence the growth of the sport in new markets."
 },
 {
-id:2,category:"Premier League",emoji:"🏟️",
-title:"Why the Premier League attracts fans worldwide",
-description:"The clubs, rivalries and drama that make English football so popular.",
-body:[
-"The Premier League is followed by supporters across the world.",
-"Its clubs have different histories, playing styles and traditions. Famous rivalries and unpredictable matches help make every season interesting.",
-"Football is about more than results: atmosphere, supporters and memorable moments all contribute to the competition's appeal."
-]
+title:"Liverpool: What makes Anfield so special?",
+category:"Liverpool",
+image:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=85",
+summary:"A closer look at the atmosphere, history and traditions of Liverpool's famous home.",
+body:"Anfield is one of football's most recognisable stadiums. Its history, supporters and famous matchday atmosphere have helped make it a special place in the game. Generations of Liverpool fans have watched unforgettable moments there. The connection between the team and the crowd is an important part of the club's identity."
 },
 {
-id:3,category:"World Football",emoji:"🌍",
-title:"The global game: Football beyond Europe",
-description:"Discover the leagues and football cultures around the world.",
-body:[
-"Football is played and followed in almost every part of the world.",
-"From South America to Asia and Africa, different football cultures produce their own stars, rivalries and styles of play.",
-"Looking beyond Europe's biggest leagues can reveal some fascinating stories."
-]
+title:"How does the football transfer window work?",
+category:"Transfers",
+image:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=85",
+summary:"Understanding negotiations, contracts, medicals and registration.",
+body:"A football transfer involves much more than two clubs agreeing a fee. Clubs negotiate the player's contract, discuss payment structures and complete the necessary paperwork. A medical is usually part of the process. The transfer must also be registered with the relevant football authorities before the player can officially represent the new club."
 },
 {
-id:4,category:"Analysis",emoji:"📊",
-title:"What makes a great modern midfielder?",
-description:"Looking at the skills needed to control the middle of the pitch.",
-body:[
-"Modern midfielders are expected to contribute in several areas of the game.",
-"They may need to win possession, progress the ball, create chances and help protect their defence.",
-"The best midfield performances often combine awareness, technique, decision-making and teamwork."
-]
+title:"What makes a modern midfielder?",
+category:"Analysis",
+image:"https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=900&q=85",
+summary:"Why today's midfielders need technique, intelligence and energy.",
+body:"The modern midfielder is expected to contribute in several different areas. They may need to win possession, progress the ball, create chances and protect their defence. Some players specialise in controlling the tempo, while others focus on attacking runs or defensive work. The best midfield performances often combine several of these qualities."
 },
 {
-id:5,category:"Transfers",emoji:"🔄",
-title:"How football transfers work",
-description:"From scouting and negotiations to medicals and official announcements.",
-body:[
-"A football transfer can involve several stages.",
-"Clubs may scout a player, contact the player's representatives and negotiate with the club that owns the player's registration.",
-"Even when reports suggest a deal is close, it should not be described as confirmed until the relevant official announcement."
-]
+title:"Why the Premier League attracts global attention",
+category:"Premier League",
+image:"https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=85",
+summary:"The clubs, rivalries and football culture behind the league's popularity.",
+body:"The Premier League has built a worldwide audience through its clubs, competitive matches and long-running rivalries. Supporters follow teams from different countries and time zones. Its history includes famous title races, dramatic matches and players who have become household names. The league's international reach makes it one of the most watched competitions in sport."
 }
 ];
 
-function card(s){
-return `<div class="card"><div class="photo">${s.emoji}</div><div class="content"><span class="tag">${s.category}</span><h3>${s.title}</h3><p>${s.description}</p><button class="read" onclick="openStory(${s.id})">Read full story →</button></div></div>`;
-}
-function fill(){
-document.getElementById('homeStories').innerHTML=stories.slice(0,3).map(card).join('');
-document.getElementById('newsStories').innerHTML=stories.map(card).join('');
-document.getElementById('transferStories').innerHTML=stories.filter(s=>s.category.includes('Transfer')).map(card).join('');
-document.getElementById('analysisStories').innerHTML=stories.filter(s=>s.category==='Analysis').map(card).join('');
-}
-function page(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+function showPage(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 window.scrollTo(0,0);
 }
-function openStory(id){
-const s=stories.find(x=>x.id===id);
-document.getElementById('articlePhoto').textContent=s.emoji;
-document.getElementById('articleTag').textContent=s.category;
-document.getElementById('articleTitle').textContent=s.title;
-document.getElementById('articleBody').innerHTML=s.body.map(p=>'<p>'+p+'</p>').join('');
-page('article');
+
+function card(story,index){
+return `<div class="card">
+<img src="${story.image}" alt="Football photograph">
+<div class="card-content">
+<div class="tag">${story.category}</div>
+<h3>${story.title}</h3>
+<p>${story.summary}</p>
+<button class="read" onclick="openStory(${index})">Read story →</button>
+</div></div>`;
 }
-fill();
+
+function openStory(index){
+const story=stories[index];
+document.getElementById('articleTag').textContent=story.category;
+document.getElementById('articleTitle').textContent=story.title;
+document.getElementById('articleImage').src=story.image;
+document.getElementById('articleText').textContent=story.body;
+showPage('article');
+}
+
+document.getElementById('homeStories').innerHTML=stories.slice(0,3).map((s,i)=>card(s,i)).join('');
+document.getElementById('newsStories').innerHTML=stories.map((s,i)=>card(s,i)).join('');
+document.getElementById('liverpoolStories').innerHTML=card(stories[1],1);
+document.getElementById('transferStories').innerHTML=card(stories[2],2);
+document.getElementById('analysisStories').innerHTML=card(stories[3],3)+card(stories[4],4);
 </script>
 </body>
 </html>
+
