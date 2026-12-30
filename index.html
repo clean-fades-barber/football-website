@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -100,6 +100,66 @@
       display: block;
     }
 
+    /* Club Logos */
+    .club-logo {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .club-logo-lg {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .matchup-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+
+    .team-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vs-badge {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .match-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 14px;
+      margin: 12px 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .match-hero-team {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 130px;
+      text-align: center;
+      font-weight: 800;
+    }
+
     /* Matchday Strip */
     .match-strip {
       display: flex;
@@ -115,19 +175,31 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 14px;
-      min-width: 220px;
+      min-width: 240px;
       flex-shrink: 0;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .match-pill strong {
-      display: block;
-      font-size: 0.9rem;
-      margin-bottom: 2px;
+    .match-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
     .match-pill span {
+      display: block;
       font-size: 0.78rem;
       color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .match-pill .pill-cta {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
     }
 
     /* Lead Featured Story */
@@ -330,6 +402,39 @@
       padding: 20px;
     }
 
+    .match-facts-list {
+      margin: 14px 0 18px;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .match-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .match-meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .match-meta-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .match-meta-box strong {
+      font-size: 0.92rem;
+    }
+
     .article-img {
       width: 100%;
       max-height: 380px;
@@ -349,7 +454,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 520px;
+      min-width: 560px;
     }
 
     th, td {
@@ -365,12 +470,20 @@
       text-transform: uppercase;
     }
 
+    .club-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
     .fixture-list {
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
 
     .fixture-item {
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -380,6 +493,27 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .fixture-item:hover {
+      border-color: var(--accent);
+    }
+
+    .fixture-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fixture-action {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
     }
 
     .note {
@@ -440,7 +574,7 @@
     <section id="view-fixtures" class="view">
       <h2 class="section-title">Fixtures &amp; Results</h2>
       <div id="fixtures-list" class="fixture-list"></div>
-      <p class="note">Premier League kickoff times in GMT — update scores and dates after each matchweek.</p>
+      <p class="note">Matchweek 18 midweek fixtures: Tuesday confirmed results and Wednesday kickoffs (GMT).</p>
     </section>
 
     <section id="view-table" class="view">
@@ -474,9 +608,38 @@
       <button id="back-btn" class="btn-secondary" type="button">&larr; Back</button>
       <article id="article-content" class="article-box"></article>
     </section>
+
+    <section id="view-match" class="view">
+      <button id="match-back-btn" class="btn-secondary" type="button">&larr; Back</button>
+      <div id="match-content" class="article-box"></div>
+    </section>
   </main>
 
   <script>
+    const TEAM_LOGOS = {
+      "Arsenal": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4us2nCgl6kgZc0t3hpW75Q_500x500.png",
+      "Aston Villa": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/uyNNelfnFvCEnsLrUL-j2Q_500x500.png",
+      "AFC Bournemouth": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/IcOt-hrK04B-RlRwI3R0yA_500x500.png",
+      "Bournemouth": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/IcOt-hrK04B-RlRwI3R0yA_500x500.png",
+      "Brentford": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/QOUce0WQBYqnkSmN6_TxGA_500x500.png",
+      "Brighton & Hove Albion": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/EKIe0e-ZIphOcfQAwsuEEQ_500x500.png",
+      "Chelsea": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/fhBITrIlbQxhVB6IjxUO6Q_500x500.png",
+      "Coventry City": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/KHpmY4tIwqiutl8Cfl0MAw_500x500.png",
+      "Crystal Palace": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/8piQOzndGmApKYTcvyN9vA_500x500.png",
+      "Everton": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/C3J47ea36cMBc4XPbp9aaA_500x500.png",
+      "Fulham": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Gh7_5p3n364p4vxeM8FhNg_500x500.png",
+      "Hull City": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/riiyZbb1JHuFQgZ3831jUQ_500x500.png",
+      "Ipswich Town": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/56vquJBk5U16Dng7txLXCw_500x500.png",
+      "Leeds United": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/5dqfOKpjjW6EwTAx_FysKQ_500x500.png",
+      "Liverpool": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/nGfV05dipbAc7zzojivKew_500x500.png",
+      "Manchester City": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/z44l-a0W1v5FmgPnemV6Xw_500x500.png",
+      "Manchester United": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/udQ6ns69PctCv143h-GeYw_500x500.png",
+      "Newcastle United": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/96CcNNQ0AYDAbssP0V9LuQ_500x500.png",
+      "Nottingham Forest": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Zr6FbE-8pDH7UBpWCO8U9A_500x500.png",
+      "Sunderland": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/CQFeTfHrtxqgr3VKWtTwfA_500x500.png",
+      "Tottenham Hotspur": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/k3Q_mKE98Dnohrcea0JFgQ_500x500.png"
+    };
+
     const STORIES = [
       {
         id: "messi-inter-miami",
@@ -551,19 +714,91 @@
     ];
 
     const FIXTURES = [
-      { match: "Crystal Palace vs AFC Bournemouth", info: "Wed 30 Dec, 19:30 GMT • Selhurst Park Stadium" },
-      { match: "Coventry City vs Brentford", info: "Wed 30 Dec, 19:30 GMT • Coventry Building Society Arena" },
-      { match: "Fulham vs Arsenal", info: "Wed 30 Dec, 19:30 GMT • Craven Cottage" },
-      { match: "Manchester United vs Sunderland", info: "Wed 30 Dec, 19:30 GMT • Old Trafford" },
-      { match: "Newcastle United vs Nottingham Forest", info: "Wed 30 Dec, 19:30 GMT • St. James Park" },
-      { match: "Aston Villa vs Liverpool", info: "Wed 30 Dec, 20:15 GMT • Villa Park" },
-      { match: "Ipswich Town vs Chelsea", info: "Wed 30 Dec, 20:15 GMT • Portman Road Stadium" },
-      { match: "Leeds United vs Everton", info: "Fri 1 Jan, 20:00 GMT • Elland Road" },
-      { match: "Brighton & Hove Albion vs Manchester United", info: "Sat 2 Jan, 12:30 GMT • American Express Stadium" },
-      { match: "Liverpool vs Coventry City", info: "Sat 2 Jan, 15:00 GMT • Anfield" },
-      { match: "Arsenal vs Ipswich Town", info: "Sat 2 Jan, 15:00 GMT • Emirates Stadium" },
-      { match: "Chelsea vs Newcastle United", info: "Sun 3 Jan, 14:00 GMT • Stamford Bridge" },
-      { match: "Manchester City vs Tottenham Hotspur", info: "Sun 3 Jan, 16:30 GMT • Etihad Stadium" }
+      {
+        id: "mw18-eve-mci",
+        home: "Everton",
+        away: "Manchester City",
+        kickoff: "FT: Everton 0–0 Man City (Tue 29 Dec)",
+        venue: "Hill Dickinson Stadium, Liverpool",
+        week: "Matchweek 18 of 38 • Final",
+        note: "Confirmed final score: Everton 0–0 Manchester City on Tuesday night."
+      },
+      {
+        id: "mw18-hul-lee",
+        home: "Hull City",
+        away: "Leeds United",
+        kickoff: "FT: Hull 0–5 Leeds (Tue 29 Dec)",
+        venue: "MKM Stadium, Kingston upon Hull",
+        week: "Matchweek 18 of 38 • Final",
+        note: "Confirmed final score: Hull City 0–5 Leeds United on Tuesday night."
+      },
+      {
+        id: "mw18-tot-bha",
+        home: "Tottenham Hotspur",
+        away: "Brighton & Hove Albion",
+        kickoff: "FT: Spurs 1–1 Brighton (Tue 29 Dec)",
+        venue: "Tottenham Hotspur Stadium, London",
+        week: "Matchweek 18 of 38 • Final",
+        note: "Confirmed final score: Tottenham Hotspur 1–1 Brighton & Hove Albion on Tuesday night."
+      },
+      {
+        id: "mw18-cry-bou",
+        home: "Crystal Palace",
+        away: "AFC Bournemouth",
+        kickoff: "Wed 30 Dec, 19:30 GMT",
+        venue: "Selhurst Park Stadium, London",
+        week: "Matchweek 18 of 38"
+      },
+      {
+        id: "mw18-cov-bre",
+        home: "Coventry City",
+        away: "Brentford",
+        kickoff: "Wed 30 Dec, 19:30 GMT",
+        venue: "Coventry Building Society Arena, Coventry",
+        week: "Matchweek 18 of 38"
+      },
+      {
+        id: "mw18-ful-ars",
+        home: "Fulham",
+        away: "Arsenal",
+        kickoff: "Wed 30 Dec, 19:30 GMT",
+        venue: "Craven Cottage, London",
+        week: "Matchweek 18 of 38"
+      },
+      {
+        id: "mw18-mun-sun",
+        home: "Manchester United",
+        away: "Sunderland",
+        kickoff: "Wed 30 Dec, 19:30 GMT",
+        venue: "Old Trafford, Stretford",
+        week: "Matchweek 18 of 38"
+      },
+      {
+        id: "mw18-new-nfo",
+        home: "Newcastle United",
+        away: "Nottingham Forest",
+        kickoff: "Wed 30 Dec, 19:30 GMT",
+        venue: "St. James Park, Newcastle upon Tyne",
+        week: "Matchweek 18 of 38"
+      },
+      {
+        id: "mw18-avl-liv",
+        home: "Aston Villa",
+        away: "Liverpool",
+        kickoff: "Wed 30 Dec, 20:15 GMT",
+        venue: "Villa Park, Birmingham",
+        week: "Matchweek 18 of 38",
+        relatedTab: "liverpool",
+        relatedLabel: "Open Liverpool Hub"
+      },
+      {
+        id: "mw18-ips-che",
+        home: "Ipswich Town",
+        away: "Chelsea",
+        kickoff: "Wed 30 Dec, 20:15 GMT",
+        venue: "Portman Road Stadium, Ipswich",
+        week: "Matchweek 18 of 38"
+      }
     ];
 
     const TABLE_ROWS = [
@@ -590,6 +825,45 @@
     ];
 
     let previousView = "home";
+
+    function createLogoImg(teamName, isLarge = false) {
+      const img = document.createElement("img");
+      img.className = isLarge ? "club-logo-lg" : "club-logo";
+      img.src = TEAM_LOGOS[teamName] || "";
+      img.alt = `${teamName} crest`;
+      img.loading = "lazy";
+      img.addEventListener("error", () => img.remove());
+      return img;
+    }
+
+    function createMatchupRow(home, away) {
+      const row = document.createElement("div");
+      row.className = "matchup-row";
+
+      const homeSpan = document.createElement("span");
+      homeSpan.className = "team-inline";
+      homeSpan.appendChild(createLogoImg(home));
+      homeSpan.appendChild(document.createTextNode(home));
+
+      const vs = document.createElement("span");
+      vs.className = "vs-badge";
+      vs.textContent = "vs";
+
+      const awaySpan = document.createElement("span");
+      awaySpan.className = "team-inline";
+      awaySpan.appendChild(createLogoImg(away));
+      awaySpan.appendChild(document.createTextNode(away));
+
+      row.appendChild(homeSpan);
+      row.appendChild(vs);
+      row.appendChild(awaySpan);
+      return row;
+    }
+
+    function getTableRow(teamName) {
+      const norm = teamName.replace("AFC ", "");
+      return TABLE_ROWS.find((r) => r.club === teamName || r.club === norm);
+    }
 
     function createMetaRow(story) {
       const row = document.createElement("div");
@@ -691,14 +965,22 @@
       const strip = document.getElementById("match-strip");
       strip.innerHTML = "";
       FIXTURES.forEach((f) => {
-        const pill = document.createElement("div");
+        const pill = document.createElement("button");
+        pill.type = "button";
         pill.className = "match-pill";
-        const strong = document.createElement("strong");
-        strong.textContent = f.match;
+        pill.addEventListener("click", () => openFixture(f.id));
+
+        pill.appendChild(createMatchupRow(f.home, f.away));
+
         const span = document.createElement("span");
-        span.textContent = f.info;
-        pill.appendChild(strong);
+        span.textContent = `${f.kickoff} • ${f.venue}`;
+
+        const cta = document.createElement("span");
+        cta.className = "pill-cta";
+        cta.textContent = "Match details →";
+
         pill.appendChild(span);
+        pill.appendChild(cta);
         strip.appendChild(pill);
       });
     }
@@ -749,18 +1031,29 @@
       const list = document.getElementById("fixtures-list");
       list.innerHTML = "";
       FIXTURES.forEach((f) => {
-        const row = document.createElement("div");
+        const row = document.createElement("button");
+        row.type = "button";
         row.className = "fixture-item";
+        row.addEventListener("click", () => openFixture(f.id));
 
-        const title = document.createElement("strong");
-        title.textContent = f.match;
+        row.appendChild(createMatchupRow(f.home, f.away));
+
+        const right = document.createElement("div");
+        right.className = "fixture-right";
 
         const meta = document.createElement("span");
         meta.style.color = "#94a3b8";
-        meta.textContent = f.info;
+        meta.style.fontSize = "0.86rem";
+        meta.textContent = `${f.kickoff} • ${f.venue}`;
 
-        row.appendChild(title);
-        row.appendChild(meta);
+        const action = document.createElement("span");
+        action.className = "fixture-action";
+        action.textContent = "Facts →";
+
+        right.appendChild(meta);
+        right.appendChild(action);
+
+        row.appendChild(right);
         list.appendChild(row);
       });
     }
@@ -772,8 +1065,16 @@
         const tr = document.createElement("tr");
         [r.pos, r.club, r.p, r.w, r.d, r.l, r.gd, r.pts].forEach((val, idx) => {
           const td = document.createElement("td");
-          td.textContent = val;
-          if (idx === 1 || idx === 7) td.style.fontWeight = "700";
+          if (idx === 1) {
+            const wrap = document.createElement("div");
+            wrap.className = "club-cell";
+            wrap.appendChild(createLogoImg(r.club));
+            wrap.appendChild(document.createTextNode(val));
+            td.appendChild(wrap);
+          } else {
+            td.textContent = val;
+            if (idx === 7) td.style.fontWeight = "700";
+          }
           tr.appendChild(td);
         });
         tbody.appendChild(tr);
@@ -790,6 +1091,104 @@
       });
 
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openFixture(fixtureId) {
+      const fixture = FIXTURES.find((f) => f.id === fixtureId);
+      if (!fixture) return;
+
+      const activeView = document.querySelector(".view.active");
+      if (activeView && activeView.id !== "view-match") {
+        previousView = activeView.id.replace("view-", "");
+      }
+
+      const container = document.getElementById("match-content");
+      container.innerHTML = "";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = fixture.week || "Premier League";
+
+      const hero = document.createElement("div");
+      hero.className = "match-hero";
+
+      const homeBox = document.createElement("div");
+      homeBox.className = "match-hero-team";
+      homeBox.appendChild(createLogoImg(fixture.home, true));
+      homeBox.appendChild(document.createTextNode(fixture.home));
+
+      const vsLabel = document.createElement("span");
+      vsLabel.className = "vs-badge";
+      vsLabel.style.fontSize = "1rem";
+      vsLabel.textContent = "VS";
+
+      const awayBox = document.createElement("div");
+      awayBox.className = "match-hero-team";
+      awayBox.appendChild(createLogoImg(fixture.away, true));
+      awayBox.appendChild(document.createTextNode(fixture.away));
+
+      hero.appendChild(homeBox);
+      hero.appendChild(vsLabel);
+      hero.appendChild(awayBox);
+
+      const metaGrid = document.createElement("div");
+      metaGrid.className = "match-meta-grid";
+      [
+        { label: "Status / Kickoff", value: fixture.kickoff },
+        { label: "Venue", value: fixture.venue },
+        { label: "Round", value: fixture.week }
+      ].forEach((item) => {
+        const box = document.createElement("div");
+        box.className = "match-meta-box";
+        const small = document.createElement("small");
+        small.textContent = item.label;
+        const strong = document.createElement("strong");
+        strong.textContent = item.value;
+        box.appendChild(small);
+        box.appendChild(strong);
+        metaGrid.appendChild(box);
+      });
+
+      const factsHeading = document.createElement("h3");
+      factsHeading.textContent = "Match Facts & Table Context";
+      factsHeading.style.margin = "16px 0 6px";
+
+      const ul = document.createElement("ul");
+      ul.className = "match-facts-list";
+
+      if (fixture.note) {
+        const noteLi = document.createElement("li");
+        noteLi.textContent = fixture.note;
+        ul.appendChild(noteLi);
+      }
+
+      const homeRow = getTableRow(fixture.home);
+      const awayRow = getTableRow(fixture.away);
+      if (homeRow) {
+        const li = document.createElement("li");
+        li.textContent = `${fixture.home}: ${homeRow.pos}th in the table — ${homeRow.pts} pts (${homeRow.w}W-${homeRow.d}D-${homeRow.l}L, GD ${homeRow.gd}).`;
+        ul.appendChild(li);
+      }
+      if (awayRow) {
+        const li = document.createElement("li");
+        li.textContent = `${fixture.away}: ${awayRow.pos}th in the table — ${awayRow.pts} pts (${awayRow.w}W-${awayRow.d}D-${awayRow.l}L, GD ${awayRow.gd}).`;
+        ul.appendChild(li);
+      }
+
+      container.appendChild(tag);
+      container.appendChild(hero);
+      container.appendChild(metaGrid);
+      container.appendChild(factsHeading);
+      container.appendChild(ul);
+
+      const relBtn = document.createElement("button");
+      relBtn.type = "button";
+      relBtn.className = "btn";
+      relBtn.textContent = fixture.relatedLabel || "View Premier League Table";
+      relBtn.addEventListener("click", () => showView(fixture.relatedTab || "table"));
+      container.appendChild(relBtn);
+
+      showView("match");
     }
 
     function openArticle(storyId) {
@@ -838,6 +1237,10 @@
 
     document.getElementById("back-btn").addEventListener("click", () => {
       showView(previousView || "home");
+    });
+
+    document.getElementById("match-back-btn").addEventListener("click", () => {
+      showView(previousView || "fixtures");
     });
 
     document.getElementById("news-search").addEventListener("input", (e) => {
