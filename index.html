@@ -115,7 +115,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 14px;
-      min-width: 210px;
+      min-width: 220px;
       flex-shrink: 0;
     }
 
@@ -440,11 +440,11 @@
     <section id="view-fixtures" class="view">
       <h2 class="section-title">Fixtures &amp; Results</h2>
       <div id="fixtures-list" class="fixture-list"></div>
-      <p class="note">Sample schedule layout — update match dates and scores as fixtures are played.</p>
+      <p class="note">Premier League kickoff times in GMT — update scores and dates after each matchweek.</p>
     </section>
 
     <section id="view-table" class="view">
-      <h2 class="section-title">League Table</h2>
+      <h2 class="section-title">Premier League Table</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -462,7 +462,7 @@
           <tbody id="table-body"></tbody>
         </table>
       </div>
-      <p class="note">Placeholder table structure — update club stats manually whenever you refresh standings.</p>
+      <p class="note">2026–27 standings prior to Wed 30 Dec 2026 kickoffs.</p>
     </section>
 
     <section id="view-analysis" class="view">
@@ -551,16 +551,42 @@
     ];
 
     const FIXTURES = [
-      { match: "Liverpool vs Arsenal", info: "Sample Fixture • Anfield" },
-      { match: "Inter Miami vs Rival XI", info: "Sample Fixture • Chase Stadium" },
-      { match: "Manchester City vs Newcastle United", info: "Sample Fixture • Etihad Stadium" }
+      { match: "Crystal Palace vs AFC Bournemouth", info: "Wed 30 Dec, 19:30 GMT • Selhurst Park Stadium" },
+      { match: "Coventry City vs Brentford", info: "Wed 30 Dec, 19:30 GMT • Coventry Building Society Arena" },
+      { match: "Fulham vs Arsenal", info: "Wed 30 Dec, 19:30 GMT • Craven Cottage" },
+      { match: "Manchester United vs Sunderland", info: "Wed 30 Dec, 19:30 GMT • Old Trafford" },
+      { match: "Newcastle United vs Nottingham Forest", info: "Wed 30 Dec, 19:30 GMT • St. James Park" },
+      { match: "Aston Villa vs Liverpool", info: "Wed 30 Dec, 20:15 GMT • Villa Park" },
+      { match: "Ipswich Town vs Chelsea", info: "Wed 30 Dec, 20:15 GMT • Portman Road Stadium" },
+      { match: "Leeds United vs Everton", info: "Fri 1 Jan, 20:00 GMT • Elland Road" },
+      { match: "Brighton & Hove Albion vs Manchester United", info: "Sat 2 Jan, 12:30 GMT • American Express Stadium" },
+      { match: "Liverpool vs Coventry City", info: "Sat 2 Jan, 15:00 GMT • Anfield" },
+      { match: "Arsenal vs Ipswich Town", info: "Sat 2 Jan, 15:00 GMT • Emirates Stadium" },
+      { match: "Chelsea vs Newcastle United", info: "Sun 3 Jan, 14:00 GMT • Stamford Bridge" },
+      { match: "Manchester City vs Tottenham Hotspur", info: "Sun 3 Jan, 16:30 GMT • Etihad Stadium" }
     ];
 
     const TABLE_ROWS = [
-      { pos: 1, club: "Liverpool (Sample)", p: 18, w: 13, d: 3, l: 2, gd: "+24", pts: 42 },
-      { pos: 2, club: "Arsenal (Sample)", p: 18, w: 12, d: 4, l: 2, gd: "+20", pts: 40 },
-      { pos: 3, club: "Manchester City (Sample)", p: 18, w: 11, d: 3, l: 4, gd: "+16", pts: 36 },
-      { pos: 4, club: "Aston Villa (Sample)", p: 18, w: 10, d: 3, l: 5, gd: "+9", pts: 33 }
+      { pos: 1, club: "Arsenal", p: 17, w: 11, d: 5, l: 1, gd: "+14", pts: 38 },
+      { pos: 2, club: "Manchester City", p: 18, w: 10, d: 5, l: 3, gd: "+12", pts: 35 },
+      { pos: 3, club: "Brighton & Hove Albion", p: 18, w: 10, d: 4, l: 4, gd: "+25", pts: 34 },
+      { pos: 4, club: "Leeds United", p: 18, w: 8, d: 6, l: 4, gd: "+13", pts: 30 },
+      { pos: 5, club: "Liverpool", p: 17, w: 8, d: 6, l: 3, gd: "+7", pts: 30 },
+      { pos: 6, club: "Aston Villa", p: 17, w: 7, d: 7, l: 3, gd: "+8", pts: 28 },
+      { pos: 7, club: "Brentford", p: 17, w: 6, d: 8, l: 3, gd: "+12", pts: 26 },
+      { pos: 8, club: "Chelsea", p: 17, w: 8, d: 2, l: 7, gd: "+3", pts: 26 },
+      { pos: 9, club: "Newcastle United", p: 17, w: 7, d: 4, l: 6, gd: "+3", pts: 25 },
+      { pos: 10, club: "Hull City", p: 18, w: 6, d: 7, l: 5, gd: "+1", pts: 25 },
+      { pos: 11, club: "Tottenham Hotspur", p: 18, w: 6, d: 6, l: 6, gd: "+1", pts: 24 },
+      { pos: 12, club: "Bournemouth", p: 17, w: 6, d: 5, l: 6, gd: "-1", pts: 23 },
+      { pos: 13, club: "Everton", p: 18, w: 4, d: 7, l: 7, gd: "-7", pts: 19 },
+      { pos: 14, club: "Nottingham Forest", p: 17, w: 4, d: 6, l: 7, gd: "-6", pts: 18 },
+      { pos: 15, club: "Sunderland", p: 17, w: 4, d: 5, l: 8, gd: "-9", pts: 17 },
+      { pos: 16, club: "Coventry City", p: 17, w: 5, d: 1, l: 11, gd: "-19", pts: 16 },
+      { pos: 17, club: "Manchester United", p: 17, w: 3, d: 5, l: 9, gd: "-12", pts: 14 },
+      { pos: 18, club: "Fulham", p: 17, w: 2, d: 7, l: 8, gd: "-12", pts: 13 },
+      { pos: 19, club: "Crystal Palace", p: 17, w: 3, d: 4, l: 10, gd: "-16", pts: 13 },
+      { pos: 20, club: "Ipswich Town", p: 17, w: 3, d: 4, l: 10, gd: "-17", pts: 13 }
     ];
 
     let previousView = "home";
