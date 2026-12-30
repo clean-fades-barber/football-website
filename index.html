@@ -47,8 +47,8 @@
     }
 
     .brand {
-      font-size: 1.3rem;
-      font-weight: 800;
+      font-size: 1.35rem;
+      font-weight: 900;
       letter-spacing: 0.02em;
       color: var(--text);
       text-decoration: none;
@@ -100,27 +100,127 @@
       display: block;
     }
 
-    .hero {
-      background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), rgba(30, 41, 59, 0.95));
+    /* Matchday Strip */
+    .match-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+    }
+
+    .match-pill {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 210px;
+      flex-shrink: 0;
+    }
+
+    .match-pill strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .match-pill span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Lead Featured Story */
+    .lead-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
       margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 1.65rem;
+    @media (min-width: 760px) {
+      .lead-card {
+        grid-template-columns: 1.25fr 1fr;
+      }
     }
 
-    .hero p {
+    .lead-media {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background: #0b1220;
+    }
+
+    @media (min-width: 760px) {
+      .lead-media {
+        height: 100%;
+        min-height: 280px;
+      }
+    }
+
+    .lead-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .lead-body h1 {
       margin: 0;
+      font-size: 1.55rem;
+      line-height: 1.2;
+    }
+
+    .lead-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-input::placeholder {
       color: var(--muted);
     }
 
     .section-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--accent);
     }
 
     .cards-grid {
@@ -141,7 +241,7 @@
 
     .card-media {
       width: 100%;
-      height: 190px;
+      height: 185px;
       object-fit: cover;
       background: #0b1220;
       display: block;
@@ -155,27 +255,42 @@
       gap: 8px;
     }
 
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .tag {
       display: inline-block;
       width: fit-content;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--accent);
       background: rgba(34, 197, 94, 0.14);
       padding: 3px 8px;
       border-radius: 999px;
     }
 
+    .read-time {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
     .card h3 {
       margin: 0;
       font-size: 1.08rem;
+      line-height: 1.3;
     }
 
     .card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       flex: 1;
     }
 
@@ -189,6 +304,7 @@
       font-size: 0.9rem;
       cursor: pointer;
       width: fit-content;
+      margin-top: 4px;
     }
 
     .btn:hover {
@@ -216,7 +332,7 @@
 
     .article-img {
       width: 100%;
-      max-height: 360px;
+      max-height: 380px;
       object-fit: cover;
       border-radius: 10px;
       margin: 12px 0 18px;
@@ -271,6 +387,12 @@
       font-size: 0.88rem;
       margin-top: 10px;
     }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 16px 0;
+    }
   </style>
 </head>
 <body>
@@ -291,16 +413,17 @@
 
   <main>
     <section id="view-home" class="view active">
-      <div class="hero">
-        <h1>Football Central</h1>
-        <p>Match stories, Liverpool coverage, transfer explainers, tactical analysis, fixtures, and league standings.</p>
-      </div>
-      <h2 class="section-title">Featured Stories</h2>
+      <div id="match-strip" class="match-strip"></div>
+      <div id="lead-story"></div>
+      <h2 class="section-title">Latest Stories</h2>
       <div id="home-cards" class="cards-grid"></div>
     </section>
 
     <section id="view-news" class="view">
       <h2 class="section-title">Football News</h2>
+      <div class="search-wrap">
+        <input id="news-search" class="search-input" type="search" placeholder="Search stories (e.g. Messi, Anfield, transfer, midfield)..." />
+      </div>
       <div id="news-cards" class="cards-grid"></div>
     </section>
 
@@ -358,7 +481,8 @@
       {
         id: "messi-inter-miami",
         title: "Messi’s move to Inter Miami",
-        category: "News",
+        category: "Featured",
+        readTime: "2 min read",
         sections: ["home", "news"],
         image: "IMG_1165.jpeg",
         imageAlt: "Lionel Messi during a match",
@@ -372,6 +496,7 @@
         id: "anfield",
         title: "Anfield",
         category: "Liverpool",
+        readTime: "2 min read",
         sections: ["home", "liverpool"],
         image: "IMG_1166.jpeg",
         imageAlt: "Anfield stadium atmosphere and stands",
@@ -385,6 +510,7 @@
         id: "transfer-window-explainer",
         title: "Transfer window explainer",
         category: "Transfers",
+        readTime: "3 min read",
         sections: ["home", "transfers"],
         image: "",
         imageAlt: "",
@@ -398,6 +524,7 @@
         id: "modern-midfielder",
         title: "Modern midfielder",
         category: "Analysis",
+        readTime: "3 min read",
         sections: ["home", "analysis"],
         image: "",
         imageAlt: "",
@@ -411,6 +538,7 @@
         id: "premier-league-popularity",
         title: "Premier League popularity",
         category: "Analysis",
+        readTime: "2 min read",
         sections: ["home", "news", "analysis"],
         image: "",
         imageAlt: "",
@@ -437,6 +565,23 @@
 
     let previousView = "home";
 
+    function createMetaRow(story) {
+      const row = document.createElement("div");
+      row.className = "meta-row";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = story.category;
+
+      const rt = document.createElement("span");
+      rt.className = "read-time";
+      rt.textContent = story.readTime || "2 min read";
+
+      row.appendChild(tag);
+      row.appendChild(rt);
+      return row;
+    }
+
     function createCard(story) {
       const card = document.createElement("article");
       card.className = "card";
@@ -447,18 +592,12 @@
         img.src = story.image;
         img.alt = story.imageAlt || story.title;
         img.loading = "lazy";
-        img.addEventListener("error", () => {
-          img.remove();
-        });
+        img.addEventListener("error", () => img.remove());
         card.appendChild(img);
       }
 
       const body = document.createElement("div");
       body.className = "card-body";
-
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = story.category;
 
       const h3 = document.createElement("h3");
       h3.textContent = story.title;
@@ -472,7 +611,7 @@
       btn.textContent = "Read Story";
       btn.addEventListener("click", () => openArticle(story.id));
 
-      body.appendChild(tag);
+      body.appendChild(createMetaRow(story));
       body.appendChild(h3);
       body.appendChild(summary);
       body.appendChild(btn);
@@ -481,9 +620,69 @@
       return card;
     }
 
+    function renderLeadStory() {
+      const container = document.getElementById("lead-story");
+      container.innerHTML = "";
+      const lead = STORIES[0];
+      if (!lead) return;
+
+      const card = document.createElement("article");
+      card.className = "lead-card";
+
+      if (lead.image) {
+        const img = document.createElement("img");
+        img.className = "lead-media";
+        img.src = lead.image;
+        img.alt = lead.imageAlt || lead.title;
+        img.addEventListener("error", () => img.remove());
+        card.appendChild(img);
+      }
+
+      const body = document.createElement("div");
+      body.className = "lead-body";
+
+      const h1 = document.createElement("h1");
+      h1.textContent = lead.title;
+
+      const summary = document.createElement("p");
+      summary.textContent = lead.summary;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn";
+      btn.textContent = "Read Story";
+      btn.addEventListener("click", () => openArticle(lead.id));
+
+      body.appendChild(createMetaRow(lead));
+      body.appendChild(h1);
+      body.appendChild(summary);
+      body.appendChild(btn);
+      card.appendChild(body);
+      container.appendChild(card);
+    }
+
+    function renderMatchStrip() {
+      const strip = document.getElementById("match-strip");
+      strip.innerHTML = "";
+      FIXTURES.forEach((f) => {
+        const pill = document.createElement("div");
+        pill.className = "match-pill";
+        const strong = document.createElement("strong");
+        strong.textContent = f.match;
+        const span = document.createElement("span");
+        span.textContent = f.info;
+        pill.appendChild(strong);
+        pill.appendChild(span);
+        strip.appendChild(pill);
+      });
+    }
+
     function renderSections() {
-      const targets = ["home", "news", "liverpool", "transfers", "analysis"];
-      targets.forEach((sec) => {
+      const homeContainer = document.getElementById("home-cards");
+      homeContainer.innerHTML = "";
+      STORIES.slice(1).forEach((story) => homeContainer.appendChild(createCard(story)));
+
+      ["liverpool", "transfers", "analysis"].forEach((sec) => {
         const container = document.getElementById(`${sec}-cards`);
         if (!container) return;
         container.innerHTML = "";
@@ -491,6 +690,33 @@
           container.appendChild(createCard(story));
         });
       });
+
+      renderNews("");
+    }
+
+    function renderNews(query) {
+      const container = document.getElementById("news-cards");
+      container.innerHTML = "";
+      const q = (query || "").trim().toLowerCase();
+
+      const filtered = STORIES.filter((s) => {
+        if (!q) return true;
+        return (
+          s.title.toLowerCase().includes(q) ||
+          s.category.toLowerCase().includes(q) ||
+          s.summary.toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-msg";
+        empty.textContent = `No stories found for "${query}".`;
+        container.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((story) => container.appendChild(createCard(story)));
     }
 
     function renderFixtures() {
@@ -531,9 +757,7 @@
     function showView(viewName) {
       document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
       const target = document.getElementById(`view-${viewName}`);
-      if (target) {
-        target.classList.add("active");
-      }
+      if (target) target.classList.add("active");
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.nav === viewName);
@@ -554,15 +778,11 @@
       const container = document.getElementById("article-content");
       container.innerHTML = "";
 
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = story.category;
-
       const h1 = document.createElement("h1");
       h1.textContent = story.title;
       h1.style.margin = "10px 0 6px";
 
-      container.appendChild(tag);
+      container.appendChild(createMetaRow(story));
       container.appendChild(h1);
 
       if (story.image) {
@@ -570,9 +790,7 @@
         img.className = "article-img";
         img.src = story.image;
         img.alt = story.imageAlt || story.title;
-        img.addEventListener("error", () => {
-          img.remove();
-        });
+        img.addEventListener("error", () => img.remove());
         container.appendChild(img);
       }
 
@@ -596,6 +814,12 @@
       showView(previousView || "home");
     });
 
+    document.getElementById("news-search").addEventListener("input", (e) => {
+      renderNews(e.target.value);
+    });
+
+    renderMatchStrip();
+    renderLeadStory();
     renderSections();
     renderFixtures();
     renderTable();
