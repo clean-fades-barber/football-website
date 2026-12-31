@@ -1090,7 +1090,7 @@
 
       <h2 class="section-title">Top Assists (Playmakers)</h2>
       <div id="assists-list" class="stats-card"></div>
-      <p class="note">2026–27 Premier League stats via premierleague.com (around Matchweek 18). Tap any player to view their profile.</p>
+      <p class="note">2026–27 Premier League stats via premierleague.com and FotMob. Tap any player to view goals, assists, and total goal contributions.</p>
     </section>
 
     <section id="view-player" class="view">
@@ -1273,21 +1273,36 @@
       "Florian Wirtz": "https://img.uefa.com/imgml/TP/players/1/2027/cutoff/250139445.webp"
     };
 
+    // Verified 2026-27 Premier League stats via premierleague.com and FotMob
+    const PLAYER_SEASON_STATS = {
+      "Erling Haaland": { club: "Manchester City", role: "Forward", goals: 16, assists: 1 },
+      "Dominic Calvert-Lewin": { club: "Leeds United", role: "Forward", goals: 11, assists: 1 },
+      "Nicolas Jackson": { club: "Aston Villa", role: "Forward", goals: 10, assists: 1 },
+      "Harvey Barnes": { club: "Newcastle United", role: "Winger", goals: 8, assists: 5 },
+      "João Pedro": { club: "Chelsea", role: "Forward", goals: 8, assists: 4 },
+      "Alysson": { club: "Aston Villa", role: "Forward", goals: 8, assists: 0 },
+      "Johan Manzambi": { club: "Aston Villa", role: "Midfielder", goals: 3, assists: 8 },
+      "Maxim De Cuyper": { club: "Brighton & Hove Albion", role: "Defender", goals: 2, assists: 6 },
+      "Joško Gvardiol": { club: "Manchester City", role: "Defender", goals: 1, assists: 6 },
+      "Declan Rice": { club: "Arsenal", role: "Midfielder", goals: 0, assists: 6 },
+      "Florian Wirtz": { club: "Liverpool", role: "Midfielder", goals: 6, assists: 6 }
+    };
+
     const TOP_SCORERS = [
-      { player: "Erling Haaland", club: "Manchester City", goals: 16, role: "Forward" },
-      { player: "Dominic Calvert-Lewin", club: "Leeds United", goals: 10, role: "Forward" },
-      { player: "Nicolas Jackson", club: "Aston Villa", goals: 10, role: "Forward" },
-      { player: "Harvey Barnes", club: "Newcastle United", goals: 8, role: "Winger" },
-      { player: "João Pedro", club: "Chelsea", goals: 8, role: "Forward" },
-      { player: "Alysson", club: "Aston Villa", goals: 8, role: "Forward" }
+      { player: "Erling Haaland", club: "Manchester City", goals: 16 },
+      { player: "Dominic Calvert-Lewin", club: "Leeds United", goals: 11 },
+      { player: "Nicolas Jackson", club: "Aston Villa", goals: 10 },
+      { player: "Harvey Barnes", club: "Newcastle United", goals: 8 },
+      { player: "João Pedro", club: "Chelsea", goals: 8 },
+      { player: "Alysson", club: "Aston Villa", goals: 8 }
     ];
 
     const TOP_ASSISTS = [
-      { player: "Johan Manzambi", club: "Aston Villa", assists: 8, role: "Midfielder" },
-      { player: "Maxim De Cuyper", club: "Brighton & Hove Albion", assists: 6, role: "Defender" },
-      { player: "Joško Gvardiol", club: "Manchester City", assists: 6, role: "Defender" },
-      { player: "Declan Rice", club: "Arsenal", assists: 6, role: "Midfielder" },
-      { player: "Florian Wirtz", club: "Liverpool", assists: 6, role: "Midfielder" }
+      { player: "Johan Manzambi", club: "Aston Villa", assists: 8 },
+      { player: "Maxim De Cuyper", club: "Brighton & Hove Albion", assists: 6 },
+      { player: "Joško Gvardiol", club: "Manchester City", assists: 6 },
+      { player: "Declan Rice", club: "Arsenal", assists: 6 },
+      { player: "Florian Wirtz", club: "Liverpool", assists: 6 }
     ];
 
     const UPCOMING_MW19 = [
@@ -1689,32 +1704,14 @@
     const shortName = (name) => SHORT_NAMES[name] || name;
 
     function getAllStatPlayers() {
-      const map = new Map();
-      TOP_SCORERS.forEach((s) => {
-        map.set(s.player, {
-          player: s.player,
-          club: s.club,
-          role: s.role || "Attacker",
-          goals: s.goals,
-          assists: 0
-        });
-      });
-      TOP_ASSISTS.forEach((a) => {
-        const existing = map.get(a.player);
-        if (existing) {
-          existing.assists = a.assists;
-          if (a.role) existing.role = a.role;
-        } else {
-          map.set(a.player, {
-            player: a.player,
-            club: a.club,
-            role: a.role || "Midfielder",
-            goals: 0,
-            assists: a.assists
-          });
-        }
-      });
-      return Array.from(map.values());
+      return Object.entries(PLAYER_SEASON_STATS).map(([player, info]) => ({
+        player,
+        club: info.club,
+        role: info.role,
+        goals: info.goals,
+        assists: info.assists,
+        contributions: info.goals + info.assists
+      }));
     }
 
     function createPlayerAvatar(playerName, isLarge = false) {
@@ -1766,7 +1763,7 @@
       [
         { l: "Goals", v: playerObj.goals },
         { l: "Assists", v: playerObj.assists },
-        { l: "Goal Contributions", v: playerObj.goals + playerObj.assists }
+        { l: "Goal Contributions (G+A)", v: playerObj.contributions }
       ].forEach((st) => {
         const box = document.createElement("div");
         box.className = "stat-box";
@@ -1775,9 +1772,15 @@
       });
       container.appendChild(statsGrid);
 
+      const srcNote = document.createElement("p");
+      srcNote.className = "note";
+      srcNote.textContent = "Source: Premier League official stats & FotMob (2026–27 Premier League season).";
+      container.appendChild(srcNote);
+
       const clubBtn = document.createElement("button");
       clubBtn.type = "button";
       clubBtn.className = "btn";
+      clubBtn.style.marginTop = "10px";
       clubBtn.textContent = `View ${shortName(playerObj.club)} Club Page`;
       clubBtn.addEventListener("click", () => openClub(playerObj.club));
       container.appendChild(clubBtn);
@@ -2728,7 +2731,7 @@
 
             const val = document.createElement("span");
             val.className = "leader-val";
-            val.textContent = `${p.goals} G • ${p.assists} A`;
+            val.textContent = `${p.goals} G • ${p.assists} A (${p.contributions} G+A)`;
 
             row.appendChild(left);
             row.appendChild(val);
