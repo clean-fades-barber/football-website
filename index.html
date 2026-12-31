@@ -113,7 +113,26 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Club Logos & Player Photos */
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
     .club-logo {
       width: 20px;
       height: 20px;
@@ -150,7 +169,6 @@
       flex-shrink: 0;
     }
 
-    /* Matchday Strip */
     .match-strip {
       display: flex;
       gap: 10px;
@@ -198,7 +216,6 @@
       display: block;
     }
 
-    /* Filter Pills */
     .filter-row {
       display: flex;
       gap: 8px;
@@ -223,7 +240,6 @@
       border-color: var(--accent);
     }
 
-    /* Lead Featured Story */
     .lead-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -287,7 +303,6 @@
       background: var(--accent);
     }
 
-    /* Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -434,7 +449,6 @@
       font-weight: 600;
     }
 
-    /* Fixtures & Upcoming List */
     .fixture-list { display: grid; gap: 10px; }
 
     .fixture-item {
@@ -472,7 +486,6 @@
       flex-wrap: wrap;
     }
 
-    /* Win Probability Bar */
     .prob-wrap {
       display: flex;
       flex-direction: column;
@@ -541,7 +554,6 @@
       white-space: nowrap;
     }
 
-    /* Clubs Directory Grid */
     .clubs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -566,7 +578,6 @@
     .club-tile strong { font-size: 0.86rem; line-height: 1.2; }
     .club-tile span { font-size: 0.74rem; color: var(--muted); }
 
-    /* Stats Leaderboard */
     .stats-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -640,7 +651,6 @@
       white-space: nowrap;
     }
 
-    /* Ballon d'Or / UEFA Hub Cards */
     .awards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -669,7 +679,6 @@
       color: var(--muted);
     }
 
-    /* All-Time XI Pitch Builder */
     .xi-toolbar {
       display: flex;
       align-items: center;
@@ -725,7 +734,6 @@
       font-weight: 600;
     }
 
-    /* Trivia Quiz */
     .trivia-top {
       display: flex;
       align-items: center;
@@ -759,7 +767,6 @@
     .trivia-opt.correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.18); color: #86efac; }
     .trivia-opt.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
 
-    /* Detail Box */
     .detail-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -913,7 +920,6 @@
       display: block;
     }
 
-    /* COMPACT MOBILE-FIRST TABLE */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -1064,7 +1070,10 @@
     </section>
 
     <section id="view-fixtures" class="view">
-      <h2 class="section-title">Matchweek 18 Scores</h2>
+      <div class="meta-row" style="margin-bottom:12px;">
+        <h2 class="section-title" style="margin:0;">Matchweek 18 Scores</h2>
+        <span class="live-pill"><span class="live-dot"></span><span id="prem-live-status">Matchday Feed Ready</span></span>
+      </div>
       <div class="filter-row" id="day-filters">
         <button class="filter-pill active" type="button" data-day="all">All (10)</button>
         <button class="filter-pill" type="button" data-day="wed">Wed 30 Dec (7)</button>
@@ -1081,7 +1090,10 @@
     </section>
 
     <section id="view-table" class="view">
-      <h2 class="section-title">Premier League Table</h2>
+      <div class="meta-row" style="margin-bottom:12px;">
+        <h2 class="section-title" style="margin:0;">Premier League Table</h2>
+        <button id="prem-refresh-btn" class="btn-ghost" type="button">Refresh Standings</button>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -1104,7 +1116,7 @@
         <span><i style="background: var(--uel);"></i>Europa League</span>
         <span><i style="background: var(--rel);"></i>Relegation</span>
       </div>
-      <p class="note">Premier League standings view. Tap any club to view form and stats.</p>
+      <p id="prem-updated-note" class="note">Premier League standings view. Tap any club to view form and stats.</p>
     </section>
 
     <section id="view-clubs" class="view">
@@ -1150,7 +1162,32 @@
     </section>
 
     <section id="view-uefa" class="view">
-      <h2 class="section-title">UEFA Competitions Hub</h2>
+      <h2 class="section-title">UEFA Champions League Table (2026–27 League Phase)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Club</th>
+              <th>P</th>
+              <th>W</th>
+              <th>D</th>
+              <th>L</th>
+              <th>GD</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody id="ucl-table-body"></tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><i style="background: var(--ucl);"></i>Top 8 (Round of 16)</span>
+        <span><i style="background: var(--uel);"></i>9–24 (Play-offs)</span>
+        <span><i style="background: var(--rel);"></i>25–36 (Eliminated)</span>
+      </div>
+      <p class="note">After Matchday 6. Tap any UCL team to view its league standing and Last 5 form.</p>
+
+      <h2 class="section-title" style="margin-top:22px;">UEFA Competitions Hub</h2>
       <div id="uefa-overview" class="awards-grid"></div>
       <h2 class="section-title">European Format &amp; Trophy Archive</h2>
       <div id="uefa-list" class="stats-card"></div>
@@ -1246,8 +1283,7 @@
       <div id="match-content" class="detail-box"></div>
     </section>
   </main>
-
-  <script>
+   <script>
     const TEAM_LOGOS = {
       "Arsenal": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4us2nCgl6kgZc0t3hpW75Q_500x500.png",
       "Aston Villa": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/uyNNelfnFvCEnsLrUL-j2Q_500x500.png",
@@ -1284,7 +1320,18 @@
       "Ipswich Town": "Ipswich",
       "Leeds United": "Leeds",
       "Aston Villa": "Aston Villa",
-      "Hull City": "Hull"
+      "Hull City": "Hull",
+      "Paris Saint-Germain": "PSG",
+      "Borussia Dortmund": "Dortmund",
+      "Sporting CP": "Sporting",
+      "Club Brugge": "Club Brugge",
+      "Atlético Madrid": "Atlético",
+      "Shakhtar Donetsk": "Shakhtar",
+      "VfB Stuttgart": "Stuttgart",
+      "Bodø/Glimt": "Bodø/Glimt",
+      "Slavia Prague": "Slavia Praha",
+      "AEK Athens": "AEK Athens",
+      "Slovan Bratislava": "Slovan"
     };
 
     const TEAM_FORM = {
@@ -1307,8 +1354,78 @@
       "Coventry City": ["L", "L", "W", "L", "L"],
       "Fulham": ["L", "D", "L", "D", "L"],
       "Crystal Palace": ["L", "L", "D", "L", "W"],
-      "Ipswich Town": ["L", "L", "L", "D", "L"]
+      "Ipswich Town": ["L", "L", "L", "D", "L"],
+      "Real Madrid": ["W", "W", "W", "W", "W"],
+      "Barcelona": ["W", "L", "W", "W", "W"],
+      "Paris Saint-Germain": ["W", "W", "W", "D", "D"],
+      "Como": ["L", "W", "W", "W", "D"],
+      "Real Betis": ["W", "W", "L", "W", "D"],
+      "Borussia Dortmund": ["L", "W", "W", "D", "W"],
+      "Sporting CP": ["W", "L", "W", "D", "D"],
+      "Galatasaray": ["L", "W", "W", "W", "D"],
+      "Inter": ["L", "W", "W", "W", "L"],
+      "Porto": ["L", "L", "W", "W", "W"],
+      "Club Brugge": ["W", "W", "W", "L", "L"],
+      "Villarreal": ["W", "L", "L", "W", "W"],
+      "Fenerbahçe": ["L", "D", "W", "W", "D"],
+      "Bayern Munich": ["D", "D", "W", "L", "L"],
+      "Atlético Madrid": ["W", "D", "L", "W", "D"],
+      "Shakhtar Donetsk": ["W", "L", "L", "L", "W"],
+      "LASK": ["L", "W", "W", "L", "D"],
+      "VfB Stuttgart": ["W", "D", "L", "L", "L"],
+      "Viking": ["D", "L", "W", "L", "W"],
+      "Napoli": ["L", "W", "L", "D", "W"],
+      "RB Leipzig": ["W", "L", "L", "W", "D"],
+      "Lille": ["L", "L", "D", "W", "W"],
+      "Bodø/Glimt": ["W", "L", "D", "W", "L"],
+      "Roma": ["L", "W", "L", "D", "D"],
+      "Lens": ["L", "L", "L", "L", "W"],
+      "PSV": ["L", "W", "L", "L", "D"],
+      "Slavia Prague": ["L", "D", "L", "L", "W"],
+      "AEK Athens": ["L", "L", "L", "L", "D"],
+      "Feyenoord": ["W", "L", "L", "L", "L"],
+      "Sabah": ["W", "L", "L", "L", "L"],
+      "Slovan Bratislava": ["L", "L", "L", "L", "L"]
     };
+
+    const UCL_TABLE = [
+      { pos: 1, club: "Real Madrid", p: 6, w: 6, d: 0, l: 0, gd: "+12", pts: 18, league: "La Liga (Spain)" },
+      { pos: 2, club: "Barcelona", p: 6, w: 5, d: 0, l: 1, gd: "+12", pts: 15, league: "La Liga (Spain)" },
+      { pos: 3, club: "Paris Saint-Germain", p: 6, w: 4, d: 2, l: 0, gd: "+15", pts: 14, league: "Ligue 1 (France)" },
+      { pos: 4, club: "Como", p: 6, w: 4, d: 1, l: 1, gd: "+14", pts: 13, league: "Serie A (Italy)" },
+      { pos: 5, club: "Real Betis", p: 6, w: 4, d: 1, l: 1, gd: "+4", pts: 13, league: "La Liga (Spain)" },
+      { pos: 6, club: "Borussia Dortmund", p: 6, w: 4, d: 1, l: 1, gd: "+3", pts: 13, league: "Bundesliga (Germany)" },
+      { pos: 7, club: "Liverpool", p: 6, w: 4, d: 0, l: 2, gd: "+6", pts: 12, league: "Premier League" },
+      { pos: 8, club: "Sporting CP", p: 6, w: 3, d: 2, l: 1, gd: "+4", pts: 11, league: "Primeira Liga (Portugal)" },
+      { pos: 9, club: "Arsenal", p: 6, w: 3, d: 2, l: 1, gd: "+3", pts: 11, league: "Premier League" },
+      { pos: 10, club: "Aston Villa", p: 6, w: 3, d: 1, l: 2, gd: "+5", pts: 10, league: "Premier League" },
+      { pos: 11, club: "Manchester City", p: 6, w: 3, d: 1, l: 2, gd: "+4", pts: 10, league: "Premier League" },
+      { pos: 12, club: "Galatasaray", p: 6, w: 3, d: 1, l: 2, gd: "0", pts: 10, league: "Süper Lig (Türkiye)" },
+      { pos: 13, club: "Inter", p: 6, w: 3, d: 0, l: 3, gd: "+3", pts: 9, league: "Serie A (Italy)" },
+      { pos: 14, club: "Porto", p: 6, w: 3, d: 0, l: 3, gd: "+1", pts: 9, league: "Primeira Liga (Portugal)" },
+      { pos: 15, club: "Club Brugge", p: 6, w: 3, d: 0, l: 3, gd: "0", pts: 9, league: "Belgian Pro League" },
+      { pos: 16, club: "Villarreal", p: 6, w: 3, d: 0, l: 3, gd: "-3", pts: 9, league: "La Liga (Spain)" },
+      { pos: 17, club: "Fenerbahçe", p: 6, w: 2, d: 3, l: 1, gd: "-4", pts: 9, league: "Süper Lig (Türkiye)" },
+      { pos: 18, club: "Bayern Munich", p: 6, w: 2, d: 2, l: 2, gd: "+4", pts: 8, league: "Bundesliga (Germany)" },
+      { pos: 19, club: "Atlético Madrid", p: 6, w: 2, d: 2, l: 2, gd: "+1", pts: 8, league: "La Liga (Spain)" },
+      { pos: 20, club: "Manchester United", p: 6, w: 2, d: 2, l: 2, gd: "0", pts: 8, league: "Premier League" },
+      { pos: 21, club: "Shakhtar Donetsk", p: 6, w: 2, d: 1, l: 3, gd: "+2", pts: 7, league: "Ukrainian Premier League" },
+      { pos: 22, club: "LASK", p: 6, w: 2, d: 1, l: 3, gd: "0", pts: 7, league: "Austrian Bundesliga" },
+      { pos: 23, club: "VfB Stuttgart", p: 6, w: 2, d: 1, l: 3, gd: "0", pts: 7, league: "Bundesliga (Germany)" },
+      { pos: 24, club: "Viking", p: 6, w: 2, d: 1, l: 3, gd: "-2", pts: 7, league: "Eliteserien (Norway)" },
+      { pos: 25, club: "Napoli", p: 6, w: 2, d: 1, l: 3, gd: "-4", pts: 7, league: "Serie A (Italy)" },
+      { pos: 26, club: "RB Leipzig", p: 6, w: 2, d: 1, l: 3, gd: "-4", pts: 7, league: "Bundesliga (Germany)" },
+      { pos: 27, club: "Lille", p: 6, w: 2, d: 1, l: 3, gd: "-4", pts: 7, league: "Ligue 1 (France)" },
+      { pos: 28, club: "Bodø/Glimt", p: 6, w: 2, d: 1, l: 3, gd: "-8", pts: 7, league: "Eliteserien (Norway)" },
+      { pos: 29, club: "Roma", p: 6, w: 1, d: 3, l: 2, gd: "+2", pts: 6, league: "Serie A (Italy)" },
+      { pos: 30, club: "Lens", p: 6, w: 2, d: 0, l: 4, gd: "-10", pts: 6, league: "Ligue 1 (France)" },
+      { pos: 31, club: "PSV", p: 6, w: 1, d: 2, l: 3, gd: "-5", pts: 5, league: "Eredivisie (Netherlands)" },
+      { pos: 32, club: "Slavia Prague", p: 6, w: 1, d: 1, l: 4, gd: "-3", pts: 4, league: "Czech First League" },
+      { pos: 33, club: "AEK Athens", p: 6, w: 1, d: 1, l: 4, gd: "-7", pts: 4, league: "Super League Greece" },
+      { pos: 34, club: "Feyenoord", p: 6, w: 1, d: 0, l: 5, gd: "-9", pts: 3, league: "Eredivisie (Netherlands)" },
+      { pos: 35, club: "Sabah", p: 6, w: 1, d: 0, l: 5, gd: "-11", pts: 3, league: "Azerbaijan Premier League" },
+      { pos: 36, club: "Slovan Bratislava", p: 6, w: 0, d: 0, l: 6, gd: "-21", pts: 0, league: "Slovak First Football League" }
+    ];
 
     const PLAYER_PHOTOS = {
       "Erling Haaland": "https://www.mancity.com/meta/media/gswbvotm/erling-haaland-electric-bl.png",
@@ -1674,70 +1791,19 @@
 
     const XI_STORAGE_KEY = "football_central_xi_v1";
     const FORMATIONS = {
-      "4-3-3": [
-        ["LW", "ST", "RW"],
-        ["LCM", "CDM", "RCM"],
-        ["LB", "LCB", "RCB", "RB"],
-        ["GK"]
-      ],
-      "4-4-2": [
-        ["LS", "RS"],
-        ["LM", "LCM", "RCM", "RM"],
-        ["LB", "LCB", "RCB", "RB"],
-        ["GK"]
-      ],
-      "3-5-2": [
-        ["LS", "RS"],
-        ["LWB", "LCM", "CAM", "RCM", "RWB"],
-        ["LCB", "CB", "RCB"],
-        ["GK"]
-      ]
+      "4-3-3": [["LW", "ST", "RW"], ["LCM", "CDM", "RCM"], ["LB", "LCB", "RCB", "RB"], ["GK"]],
+      "4-4-2": [["LS", "RS"], ["LM", "LCM", "RCM", "RM"], ["LB", "LCB", "RCB", "RB"], ["GK"]],
+      "3-5-2": [["LS", "RS"], ["LWB", "LCM", "CAM", "RCM", "RWB"], ["LCB", "CB", "RCB"], ["GK"]]
     };
 
     const TRIVIA_BEST_KEY = "football_central_trivia_best";
     const TRIVIA_QUESTIONS = [
-      {
-        comp: "Ballon d'Or",
-        q: "Which player has won the most Ballon d'Or awards in men's football history?",
-        options: ["Cristiano Ronaldo", "Lionel Messi", "Michel Platini", "Johan Cruyff"],
-        answer: 1,
-        explain: "Lionel Messi holds the record with 8 Ballon d'Or awards."
-      },
-      {
-        comp: "UEFA",
-        q: "Which club holds the all-time record for the most European Cup / UEFA Champions League titles?",
-        options: ["AC Milan", "Liverpool", "Real Madrid", "Bayern Munich"],
-        answer: 2,
-        explain: "Real Madrid leads all clubs with 15 European Cup / UEFA Champions League titles."
-      },
-      {
-        comp: "Premier League",
-        q: "Which stadium is the home ground of Liverpool FC?",
-        options: ["Goodison Park", "Etihad Stadium", "Anfield", "Stamford Bridge"],
-        answer: 2,
-        explain: "Anfield has been Liverpool FC's home stadium since the club was founded in 1892."
-      },
-      {
-        comp: "UEFA",
-        q: "Which club has won the most UEFA Cup / Europa League titles?",
-        options: ["Inter Milan", "Sevilla FC", "Juventus", "Atletico Madrid"],
-        answer: 1,
-        explain: "Sevilla FC holds the record with 7 UEFA Cup / Europa League titles."
-      },
-      {
-        comp: "Ballon d'Or",
-        q: "Which Ballon d'Or ceremony trophy honours the best goalkeeper in the world?",
-        options: ["Kopa Trophy", "Yashin Trophy", "Gerd Müller Trophy", "Sócrates Award"],
-        answer: 1,
-        explain: "The Yashin Trophy is awarded to the best goalkeeper and is named after Lev Yashin."
-      },
-      {
-        comp: "Premier League",
-        q: "How many players are on the pitch per team at kickoff in standard 11-a-side football?",
-        options: ["10", "11", "12", "9"],
-        answer: 1,
-        explain: "Each team starts with 11 players on the pitch, including the goalkeeper."
-      }
+      { comp: "Ballon d'Or", q: "Which player has won the most Ballon d'Or awards in men's football history?", options: ["Cristiano Ronaldo", "Lionel Messi", "Michel Platini", "Johan Cruyff"], answer: 1, explain: "Lionel Messi holds the record with 8 Ballon d'Or awards." },
+      { comp: "UEFA", q: "Which club holds the all-time record for the most European Cup / UEFA Champions League titles?", options: ["AC Milan", "Liverpool", "Real Madrid", "Bayern Munich"], answer: 2, explain: "Real Madrid leads all clubs with 15 European Cup / UEFA Champions League titles." },
+      { comp: "Premier League", q: "Which stadium is the home ground of Liverpool FC?", options: ["Goodison Park", "Etihad Stadium", "Anfield", "Stamford Bridge"], answer: 2, explain: "Anfield has been Liverpool FC's home stadium since the club was founded in 1892." },
+      { comp: "UEFA", q: "Which club has won the most UEFA Cup / Europa League titles?", options: ["Inter Milan", "Sevilla FC", "Juventus", "Atletico Madrid"], answer: 1, explain: "Sevilla FC holds the record with 7 UEFA Cup / Europa League titles." },
+      { comp: "Ballon d'Or", q: "Which Ballon d'Or ceremony trophy honours the best goalkeeper in the world?", options: ["Kopa Trophy", "Yashin Trophy", "Gerd Müller Trophy", "Sócrates Award"], answer: 1, explain: "The Yashin Trophy is awarded to the best goalkeeper and is named after Lev Yashin." },
+      { comp: "Premier League", q: "How many players are on the pitch per team at kickoff in standard 11-a-side football?", options: ["10", "11", "12", "9"], answer: 1, explain: "Each team starts with 11 players on the pitch, including the goalkeeper." }
     ];
 
     const SAVED_STORIES_KEY = "football_central_saved_stories_v1";
@@ -1746,51 +1812,16 @@
 
     const SHOP_ITEMS = [
       {
-        id: "kit-2627",
-        name: "2026–27 Home Match Shirt (Demo)",
-        price: 75,
-        tag: "Apparel",
-        desc: "Lightweight replica jersey concept.",
-        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Match Shirt">
-          <path d="M35 20 L15 36 L26 54 L36 46 L36 100 L84 100 L84 46 L94 54 L105 36 L85 20 L70 28 L50 28 Z" fill="#16a34a" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M48 28 Q60 40 72 28" fill="none" stroke="#f8fafc" stroke-width="3"/>
-          <text x="60" y="72" text-anchor="middle" fill="#052e16" font-size="20" font-weight="900">FC</text>
-        </svg>`
+        id: "kit-2627", name: "2026–27 Home Match Shirt (Demo)", price: 75, tag: "Apparel", desc: "Lightweight replica jersey concept.",
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Match Shirt"><path d="M35 20 L15 36 L26 54 L36 46 L36 100 L84 100 L84 46 L94 54 L105 36 L85 20 L70 28 L50 28 Z" fill="#16a34a" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round"/><path d="M48 28 Q60 40 72 28" fill="none" stroke="#f8fafc" stroke-width="3"/><text x="60" y="72" text-anchor="middle" fill="#052e16" font-size="20" font-weight="900">FC</text></svg>`
       },
       {
-        id: "scarf-fc",
-        name: "Football Central Knit Scarf (Demo)",
-        price: 20,
-        tag: "Accessories",
-        desc: "Double-sided supporter scarf.",
-        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Knit Scarf">
-          <rect x="14" y="42" width="92" height="32" rx="6" fill="#22c55e" stroke="#f8fafc" stroke-width="3"/>
-          <rect x="28" y="42" width="12" height="32" fill="#0f172a"/>
-          <rect x="54" y="42" width="12" height="32" fill="#0f172a"/>
-          <rect x="80" y="42" width="12" height="32" fill="#0f172a"/>
-          <line x1="14" y1="48" x2="6" y2="48" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
-          <line x1="14" y1="58" x2="6" y2="58" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
-          <line x1="14" y1="68" x2="6" y2="68" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
-          <line x1="106" y1="48" x2="114" y2="48" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
-          <line x1="106" y1="58" x2="114" y2="58" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
-          <line x1="106" y1="68" x2="114" y2="68" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
-        </svg>`
+        id: "scarf-fc", name: "Football Central Knit Scarf (Demo)", price: 20, tag: "Accessories", desc: "Double-sided supporter scarf.",
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Knit Scarf"><rect x="14" y="42" width="92" height="32" rx="6" fill="#22c55e" stroke="#f8fafc" stroke-width="3"/><rect x="28" y="42" width="12" height="32" fill="#0f172a"/><rect x="54" y="42" width="12" height="32" fill="#0f172a"/><rect x="80" y="42" width="12" height="32" fill="#0f172a"/><line x1="14" y1="48" x2="6" y2="48" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="14" y1="58" x2="6" y2="58" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="14" y1="68" x2="6" y2="68" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="106" y1="48" x2="114" y2="48" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="106" y1="58" x2="114" y2="58" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="106" y1="68" x2="114" y2="68" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/></svg>`
       },
       {
-        id: "ball-pro",
-        name: "Matchweek Training Ball (Demo)",
-        price: 30,
-        tag: "Equipment",
-        desc: "All-weather size 5 training ball.",
-        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Football">
-          <circle cx="60" cy="60" r="44" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
-          <polygon points="60,40 76,52 70,71 50,71 44,52" fill="#0f172a"/>
-          <line x1="60" y1="40" x2="60" y2="17" stroke="#0f172a" stroke-width="3"/>
-          <line x1="76" y1="52" x2="100" y2="45" stroke="#0f172a" stroke-width="3"/>
-          <line x1="70" y1="71" x2="86" y2="95" stroke="#0f172a" stroke-width="3"/>
-          <line x1="50" y1="71" x2="34" y2="95" stroke="#0f172a" stroke-width="3"/>
-          <line x1="44" y1="52" x2="20" y2="45" stroke="#0f172a" stroke-width="3"/>
-        </svg>`
+        id: "ball-pro", name: "Matchweek Training Ball (Demo)", price: 30, tag: "Equipment", desc: "All-weather size 5 training ball.",
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Football"><circle cx="60" cy="60" r="44" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/><polygon points="60,40 76,52 70,71 50,71 44,52" fill="#0f172a"/><line x1="60" y1="40" x2="60" y2="17" stroke="#0f172a" stroke-width="3"/><line x1="76" y1="52" x2="100" y2="45" stroke="#0f172a" stroke-width="3"/><line x1="70" y1="71" x2="86" y2="95" stroke="#0f172a" stroke-width="3"/><line x1="50" y1="71" x2="34" y2="95" stroke="#0f172a" stroke-width="3"/><line x1="44" y1="52" x2="20" y2="45" stroke="#0f172a" stroke-width="3"/></svg>`
       }
     ];
 
@@ -1807,12 +1838,7 @@
 
     function getAllStatPlayers() {
       return Object.entries(PLAYER_SEASON_STATS).map(([player, info]) => ({
-        player,
-        club: info.club,
-        role: info.role,
-        goals: info.goals,
-        assists: info.assists,
-        contributions: info.goals + info.assists
+        player, club: info.club, role: info.role, goals: info.goals, assists: info.assists, contributions: info.goals + info.assists
       }));
     }
 
@@ -1831,54 +1857,40 @@
       if (!playerObj) return;
       const activeView = document.querySelector(".view.active");
       if (activeView && activeView.id !== "view-player") previousView = activeView.id.replace("view-", "");
-
       const container = document.getElementById("player-content");
       container.innerHTML = "";
-
       const hero = document.createElement("div");
       hero.className = "player-hero";
       hero.appendChild(createPlayerAvatar(playerObj.player, true));
-
       const meta = document.createElement("div");
       meta.className = "player-hero-meta";
-
       const badge = document.createElement("span");
       badge.className = "tag";
       badge.textContent = `2026–27 Premier League • ${playerObj.role}`;
-
       const h2 = document.createElement("h2");
       h2.textContent = playerObj.player;
-
       const clubRow = document.createElement("div");
       clubRow.className = "player-club-row";
       clubRow.appendChild(createLogoImg(playerObj.club));
       clubRow.appendChild(document.createTextNode(playerObj.club));
-
       meta.appendChild(badge);
       meta.appendChild(h2);
       meta.appendChild(clubRow);
       hero.appendChild(meta);
       container.appendChild(hero);
-
       const statsGrid = document.createElement("div");
       statsGrid.className = "stats-grid";
-      [
-        { l: "Goals", v: playerObj.goals },
-        { l: "Assists", v: playerObj.assists },
-        { l: "Goal Contributions (G+A)", v: playerObj.contributions }
-      ].forEach((st) => {
+      [{ l: "Goals", v: playerObj.goals }, { l: "Assists", v: playerObj.assists }, { l: "Goal Contributions (G+A)", v: playerObj.contributions }].forEach((st) => {
         const box = document.createElement("div");
         box.className = "stat-box";
         box.innerHTML = `<small>${st.l}</small><strong>${st.v}</strong>`;
         statsGrid.appendChild(box);
       });
       container.appendChild(statsGrid);
-
       const srcNote = document.createElement("p");
       srcNote.className = "note";
       srcNote.textContent = "Source: Premier League official stats & FotMob (2026–27 Premier League season).";
       container.appendChild(srcNote);
-
       const clubBtn = document.createElement("button");
       clubBtn.type = "button";
       clubBtn.className = "btn";
@@ -1886,18 +1898,14 @@
       clubBtn.textContent = `View ${shortName(playerObj.club)} Club Page`;
       clubBtn.addEventListener("click", () => openClub(playerObj.club));
       container.appendChild(clubBtn);
-
       showView("player");
     }
 
     function getSavedStoryIds() {
       try {
-        const raw = localStorage.getItem(SAVED_STORIES_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
+        const parsed = JSON.parse(localStorage.getItem(SAVED_STORIES_KEY) || "[]");
         return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
+      } catch (e) { return []; }
     }
 
     function toggleSavedStory(storyId) {
@@ -1905,9 +1913,7 @@
       const idx = ids.indexOf(storyId);
       if (idx >= 0) ids.splice(idx, 1);
       else ids.push(storyId);
-      try {
-        localStorage.setItem(SAVED_STORIES_KEY, JSON.stringify(ids));
-      } catch (e) {}
+      try { localStorage.setItem(SAVED_STORIES_KEY, JSON.stringify(ids)); } catch (e) {}
       renderLeadStory();
       renderSections();
       renderSavedStories();
@@ -1915,8 +1921,7 @@
 
     function getXiState() {
       try {
-        const raw = localStorage.getItem(XI_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
+        const parsed = JSON.parse(localStorage.getItem(XI_STORAGE_KEY) || "null");
         if (parsed && typeof parsed === "object") {
           return {
             formation: FORMATIONS[parsed.formation] ? parsed.formation : "4-3-3",
@@ -1928,25 +1933,15 @@
     }
 
     function saveXiState(state) {
-      try {
-        localStorage.setItem(XI_STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(XI_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function getTriviaBest() {
-      try {
-        return Number(localStorage.getItem(TRIVIA_BEST_KEY) || "0") || 0;
-      } catch (e) {
-        return 0;
-      }
+      try { return Number(localStorage.getItem(TRIVIA_BEST_KEY) || "0") || 0; } catch (e) { return 0; }
     }
 
     function saveTriviaBest(score) {
-      try {
-        if (score > getTriviaBest()) {
-          localStorage.setItem(TRIVIA_BEST_KEY, String(score));
-        }
-      } catch (e) {}
+      try { if (score > getTriviaBest()) localStorage.setItem(TRIVIA_BEST_KEY, String(score)); } catch (e) {}
     }
 
     function getPredictions() {
@@ -1963,19 +1958,7 @@
         const pick = saved[key] || { h: "", a: "" };
         const card = document.createElement("div");
         card.className = "upcoming-card";
-        card.innerHTML = `
-          <div class="upcoming-top">
-            <strong>${shortName(m.home)} vs ${shortName(m.away)}</strong>
-            <span class="fixture-sub">${m.kickoff}</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <input type="number" min="0" max="15" value="${pick.h}" data-pidx="${idx}" data-side="h"
-              class="pitch-input" style="width:62px;text-align:center;" placeholder="0" aria-label="${m.home} score" />
-            <span style="font-weight:800;color:var(--muted);">–</span>
-            <input type="number" min="0" max="15" value="${pick.a}" data-pidx="${idx}" data-side="a"
-              class="pitch-input" style="width:62px;text-align:center;" placeholder="0" aria-label="${m.away} score" />
-            <span class="read-time">${pick.h !== "" && pick.a !== "" ? "Saved" : "Enter score"}</span>
-          </div>`;
+        card.innerHTML = `<div class="upcoming-top"><strong>${shortName(m.home)} vs ${shortName(m.away)}</strong><span class="fixture-sub">${m.kickoff}</span></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><input type="number" min="0" max="15" value="${pick.h}" data-pidx="${idx}" data-side="h" class="pitch-input" style="width:62px;text-align:center;" placeholder="0" aria-label="${m.home} score" /><span style="font-weight:800;color:var(--muted);">–</span><input type="number" min="0" max="15" value="${pick.a}" data-pidx="${idx}" data-side="a" class="pitch-input" style="width:62px;text-align:center;" placeholder="0" aria-label="${m.away} score" /><span class="read-time">${pick.h !== "" && pick.a !== "" ? "Saved" : "Enter score"}</span></div>`;
         card.querySelectorAll("input").forEach((inp) => {
           inp.addEventListener("input", () => {
             const all = getPredictions();
@@ -1995,9 +1978,7 @@
       try {
         const parsed = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
         return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
+      } catch (e) { return []; }
     }
 
     function renderShop() {
@@ -2006,27 +1987,13 @@
       const cartList = document.getElementById("cart-items-list");
       const cartTotal = document.getElementById("cart-total");
       if (!grid || !badge || !cartList || !cartTotal) return;
-
       const cart = getCart();
       badge.textContent = `Cart: ${cart.length} item${cart.length === 1 ? "" : "s"}`;
-
       grid.innerHTML = "";
       SHOP_ITEMS.forEach((item) => {
         const card = document.createElement("article");
         card.className = "card";
-        card.innerHTML = `
-          <div class="shop-media">${item.svg}</div>
-          <div class="card-body">
-            <div class="meta-row">
-              <span class="tag">${item.tag}</span>
-              <strong style="color:var(--accent);">£${item.price.toFixed(2)}</strong>
-            </div>
-            <h3>${item.name}</h3>
-            <p>${item.desc}</p>
-            <div class="card-actions">
-              <button type="button" class="btn">Add to Demo Cart</button>
-            </div>
-          </div>`;
+        card.innerHTML = `<div class="shop-media">${item.svg}</div><div class="card-body"><div class="meta-row"><span class="tag">${item.tag}</span><strong style="color:var(--accent);">£${item.price.toFixed(2)}</strong></div><h3>${item.name}</h3><p>${item.desc}</p><div class="card-actions"><button type="button" class="btn">Add to Demo Cart</button></div></div>`;
         card.querySelector("button").addEventListener("click", () => {
           const next = getCart();
           next.push(item.id);
@@ -2035,31 +2002,22 @@
         });
         grid.appendChild(card);
       });
-
       cartList.innerHTML = "";
       if (!cart.length) {
         cartList.innerHTML = `<p class="empty-msg" style="margin:0;">Your demo cart is empty. Add an item above to preview it here.</p>`;
         cartTotal.textContent = "";
         return;
       }
-
       const counts = {};
       cart.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
-
       let total = 0;
       Object.entries(counts).forEach(([id, qty]) => {
         const item = SHOP_ITEMS.find((x) => x.id === id);
         if (!item) return;
         total += item.price * qty;
-
         const row = document.createElement("div");
         row.className = "leader-row";
-        row.innerHTML = `
-          <div class="leader-info">
-            <span class="leader-name">${item.name} × ${qty}</span>
-            <span class="leader-club">£${(item.price * qty).toFixed(2)}</span>
-          </div>
-          <button type="button" class="btn-ghost">Remove</button>`;
+        row.innerHTML = `<div class="leader-info"><span class="leader-name">${item.name} × ${qty}</span><span class="leader-club">£${(item.price * qty).toFixed(2)}</span></div><button type="button" class="btn-ghost">Remove</button>`;
         row.querySelector("button").addEventListener("click", () => {
           const next = getCart();
           const idx = next.indexOf(id);
@@ -2069,7 +2027,6 @@
         });
         cartList.appendChild(row);
       });
-
       cartTotal.textContent = `Demo Total: £${total.toFixed(2)}`;
     }
 
@@ -2087,17 +2044,7 @@
       const [h, d, a] = m.prob;
       const wrap = document.createElement("div");
       wrap.className = "prob-wrap";
-      wrap.innerHTML = `
-        <div class="prob-labels">
-          <span>${shortName(m.home)} ${h}%</span>
-          <span>Draw ${d}%</span>
-          <span>${shortName(m.away)} ${a}%</span>
-        </div>
-        <div class="prob-bar">
-          <div class="prob-home" style="width:${h}%"></div>
-          <div class="prob-draw" style="width:${d}%"></div>
-          <div class="prob-away" style="width:${a}%"></div>
-        </div>`;
+      wrap.innerHTML = `<div class="prob-labels"><span>${shortName(m.home)} ${h}%</span><span>Draw ${d}%</span><span>${shortName(m.away)} ${a}%</span></div><div class="prob-bar"><div class="prob-home" style="width:${h}%"></div><div class="prob-draw" style="width:${d}%"></div><div class="prob-away" style="width:${a}%"></div></div>`;
       return wrap;
     }
 
@@ -2166,7 +2113,6 @@
       h3.textContent = story.title;
       const summary = document.createElement("p");
       summary.textContent = story.summary;
-
       const actions = document.createElement("div");
       actions.className = "card-actions";
       const btn = document.createElement("button");
@@ -2176,7 +2122,6 @@
       btn.addEventListener("click", () => openArticle(story.id));
       actions.appendChild(btn);
       actions.appendChild(createSaveButton(story.id));
-
       body.appendChild(createMetaRow(story));
       body.appendChild(h3);
       body.appendChild(summary);
@@ -2193,7 +2138,6 @@
         pill.type = "button";
         pill.className = "match-pill";
         pill.addEventListener("click", () => openFixture(f.id));
-
         const r1 = document.createElement("div");
         r1.className = "pill-team";
         const r1l = document.createElement("span");
@@ -2204,7 +2148,6 @@
         s1.textContent = f.hs;
         r1.appendChild(r1l);
         r1.appendChild(s1);
-
         const r2 = document.createElement("div");
         r2.className = "pill-team";
         const r2l = document.createElement("span");
@@ -2215,11 +2158,9 @@
         s2.textContent = f.as;
         r2.appendChild(r2l);
         r2.appendChild(s2);
-
         const ft = document.createElement("span");
         ft.className = "pill-ft";
         ft.textContent = `FT • ${f.date}`;
-
         pill.appendChild(r1);
         pill.appendChild(r2);
         pill.appendChild(ft);
@@ -2248,7 +2189,6 @@
       h1.textContent = lead.title;
       const summary = document.createElement("p");
       summary.textContent = lead.summary;
-
       const actions = document.createElement("div");
       actions.className = "card-actions";
       const btn = document.createElement("button");
@@ -2258,7 +2198,6 @@
       btn.addEventListener("click", () => openArticle(lead.id));
       actions.appendChild(btn);
       actions.appendChild(createSaveButton(lead.id));
-
       body.appendChild(createMetaRow(lead));
       body.appendChild(h1);
       body.appendChild(summary);
@@ -2271,23 +2210,15 @@
       const homeContainer = document.getElementById("home-cards");
       homeContainer.innerHTML = "";
       const homeItems = STORIES.slice(1).filter((s) => activeHomeComp === "all" || s.competition === activeHomeComp);
-      if (!homeItems.length) {
-        homeContainer.innerHTML = `<p class="empty-msg">No stories found for ${activeHomeComp}.</p>`;
-      } else {
-        homeItems.forEach((s) => homeContainer.appendChild(createCard(s)));
-      }
-
+      if (!homeItems.length) homeContainer.innerHTML = `<p class="empty-msg">No stories found for ${activeHomeComp}.</p>`;
+      else homeItems.forEach((s) => homeContainer.appendChild(createCard(s)));
       const newsContainer = document.getElementById("news-cards");
       if (newsContainer) {
         newsContainer.innerHTML = "";
         const newsItems = STORIES.filter((s) => s.sections.includes("news") && (activeNewsComp === "all" || s.competition === activeNewsComp));
-        if (!newsItems.length) {
-          newsContainer.innerHTML = `<p class="empty-msg">No news found for ${activeNewsComp}.</p>`;
-        } else {
-          newsItems.forEach((s) => newsContainer.appendChild(createCard(s)));
-        }
+        if (!newsItems.length) newsContainer.innerHTML = `<p class="empty-msg">No news found for ${activeNewsComp}.</p>`;
+        else newsItems.forEach((s) => newsContainer.appendChild(createCard(s)));
       }
-
       ["liverpool", "transfers", "analysis"].forEach((sec) => {
         const container = document.getElementById(`${sec}-cards`);
         if (!container) return;
@@ -2296,11 +2227,40 @@
       });
     }
 
+    function renderUclTable() {
+      const tbody = document.getElementById("ucl-table-body");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      UCL_TABLE.forEach((r) => {
+        const tr = document.createElement("tr");
+        if (r.pos <= 8) tr.className = "pos-ucl";
+        else if (r.pos <= 24) tr.className = "pos-uel";
+        else tr.className = "pos-rel";
+        [r.pos, shortName(r.club), r.p, r.w, r.d, r.l, r.gd, r.pts].forEach((val, idx) => {
+          const td = document.createElement("td");
+          if (idx === 1) {
+            const wrap = document.createElement("div");
+            wrap.className = "club-cell";
+            wrap.addEventListener("click", () => openClub(r.club));
+            wrap.appendChild(createLogoImg(r.club));
+            const label = document.createElement("span");
+            label.textContent = val;
+            wrap.appendChild(label);
+            td.appendChild(wrap);
+          } else {
+            td.textContent = val;
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
     function renderUefaHub() {
+      renderUclTable();
       const overviewEl = document.getElementById("uefa-overview");
       const listEl = document.getElementById("uefa-list");
       if (!overviewEl || !listEl) return;
-
       overviewEl.innerHTML = "";
       UEFA_OVERVIEW.forEach((item) => {
         const card = document.createElement("div");
@@ -2308,20 +2268,11 @@
         card.innerHTML = `<span class="tag tag-uefa">${item.tag}</span><h3>${item.title}</h3><p>${item.desc}</p>`;
         overviewEl.appendChild(card);
       });
-
       listEl.innerHTML = "";
       UEFA_ARCHIVE.forEach((item) => {
         const row = document.createElement("div");
         row.className = "leader-row";
-        row.innerHTML = `
-          <div class="leader-left">
-            <span class="leader-rank">${item.rank}</span>
-            <div class="leader-info">
-              <span class="leader-name">${item.name}</span>
-              <span class="leader-club">${item.sub}</span>
-            </div>
-          </div>
-          <span class="leader-val" style="color:#93c5fd;">${item.val}</span>`;
+        row.innerHTML = `<div class="leader-left"><span class="leader-rank">${item.rank}</span><div class="leader-info"><span class="leader-name">${item.name}</span><span class="leader-club">${item.sub}</span></div></div><span class="leader-val" style="color:#93c5fd;">${item.val}</span>`;
         listEl.appendChild(row);
       });
     }
@@ -2330,7 +2281,6 @@
       const gridEl = document.getElementById("awards-grid");
       const recEl = document.getElementById("awards-records");
       if (!gridEl || !recEl) return;
-
       gridEl.innerHTML = "";
       AWARDS_HIGHLIGHTS.forEach((item) => {
         const card = document.createElement("div");
@@ -2338,20 +2288,11 @@
         card.innerHTML = `<span class="tag tag-gold">${item.tag}</span><h3>${item.title}</h3><p>${item.desc}</p>`;
         gridEl.appendChild(card);
       });
-
       recEl.innerHTML = "";
       AWARDS_RECORDS.forEach((item) => {
         const row = document.createElement("div");
         row.className = "leader-row";
-        row.innerHTML = `
-          <div class="leader-left">
-            <span class="leader-rank">${item.rank}</span>
-            <div class="leader-info">
-              <span class="leader-name">${item.name}</span>
-              <span class="leader-club">${item.sub}</span>
-            </div>
-          </div>
-          <span class="leader-val" style="color:#fde047;">${item.val}</span>`;
+        row.innerHTML = `<div class="leader-left"><span class="leader-rank">${item.rank}</span><div class="leader-info"><span class="leader-name">${item.name}</span><span class="leader-club">${item.sub}</span></div></div><span class="leader-val" style="color:#fde047;">${item.val}</span>`;
         recEl.appendChild(row);
       });
     }
@@ -2373,24 +2314,19 @@
       const sel = document.getElementById("xi-formation");
       const pitch = document.getElementById("xi-pitch");
       if (!sel || !pitch) return;
-
       const state = getXiState();
       sel.value = state.formation;
       pitch.innerHTML = "";
-
-      const lines = FORMATIONS[state.formation] || FORMATIONS["4-3-3"];
-      lines.forEach((line) => {
+      (FORMATIONS[state.formation] || FORMATIONS["4-3-3"]).forEach((line) => {
         const lineEl = document.createElement("div");
         lineEl.className = "pitch-line";
         line.forEach((pos) => {
           const slotKey = `${state.formation}:${pos}`;
           const slot = document.createElement("div");
           slot.className = "pitch-slot";
-
           const lbl = document.createElement("span");
           lbl.className = "pitch-pos";
           lbl.textContent = pos;
-
           const input = document.createElement("input");
           input.type = "text";
           input.className = "pitch-input";
@@ -2401,7 +2337,6 @@
             current.players[slotKey] = e.target.value;
             saveXiState(current);
           });
-
           slot.appendChild(lbl);
           slot.appendChild(input);
           lineEl.appendChild(slot);
@@ -2414,66 +2349,43 @@
       const box = document.getElementById("trivia-box");
       if (!box) return;
       box.innerHTML = "";
-
-      const pool = activeTriviaComp === "all"
-        ? TRIVIA_QUESTIONS
-        : TRIVIA_QUESTIONS.filter((q) => q.comp === activeTriviaComp);
-
+      const pool = activeTriviaComp === "all" ? TRIVIA_QUESTIONS : TRIVIA_QUESTIONS.filter((q) => q.comp === activeTriviaComp);
       const best = getTriviaBest();
       const top = document.createElement("div");
       top.className = "trivia-top";
-
       if (triviaIndex >= pool.length) {
         if (activeTriviaComp === "all") saveTriviaBest(triviaScore);
-        const updatedBest = getTriviaBest();
-        top.innerHTML = `<span>Quiz Complete</span><span>Best All-Round Score: <strong>${updatedBest}/${TRIVIA_QUESTIONS.length}</strong></span>`;
+        top.innerHTML = `<span>Quiz Complete</span><span>Best All-Round Score: <strong>${getTriviaBest()}/${TRIVIA_QUESTIONS.length}</strong></span>`;
         box.appendChild(top);
-
         const h3 = document.createElement("h3");
         h3.style.margin = "8px 0";
         h3.textContent = `You scored ${triviaScore} out of ${pool.length}`;
         box.appendChild(h3);
-
         const restartBtn = document.createElement("button");
         restartBtn.type = "button";
         restartBtn.className = "btn";
         restartBtn.textContent = "Play Again";
-        restartBtn.addEventListener("click", () => {
-          triviaIndex = 0;
-          triviaScore = 0;
-          triviaAnswered = false;
-          renderTrivia();
-        });
+        restartBtn.addEventListener("click", () => { triviaIndex = 0; triviaScore = 0; triviaAnswered = false; renderTrivia(); });
         box.appendChild(restartBtn);
         return;
       }
-
       const item = pool[triviaIndex];
       top.innerHTML = `<span>${item.comp} • Question ${triviaIndex + 1} of ${pool.length} • Score: <strong>${triviaScore}</strong></span><span>Best: <strong>${best}/${TRIVIA_QUESTIONS.length}</strong></span>`;
       box.appendChild(top);
-
       const qEl = document.createElement("h3");
       qEl.style.margin = "6px 0 10px";
       qEl.textContent = item.q;
       box.appendChild(qEl);
-
       const optsWrap = document.createElement("div");
       optsWrap.className = "trivia-options";
-
       const feedback = document.createElement("p");
       feedback.className = "note";
-
       const nextBtn = document.createElement("button");
       nextBtn.type = "button";
       nextBtn.className = "btn";
       nextBtn.style.display = "none";
       nextBtn.textContent = triviaIndex + 1 === pool.length ? "See Final Score" : "Next Question";
-      nextBtn.addEventListener("click", () => {
-        triviaIndex += 1;
-        triviaAnswered = false;
-        renderTrivia();
-      });
-
+      nextBtn.addEventListener("click", () => { triviaIndex += 1; triviaAnswered = false; renderTrivia(); });
       item.options.forEach((optText, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -2482,8 +2394,7 @@
         btn.addEventListener("click", () => {
           if (triviaAnswered) return;
           triviaAnswered = true;
-          const allBtns = optsWrap.querySelectorAll(".trivia-opt");
-          allBtns.forEach((b, bIdx) => {
+          optsWrap.querySelectorAll(".trivia-opt").forEach((b, bIdx) => {
             if (bIdx === item.answer) b.classList.add("correct");
             else if (bIdx === idx) b.classList.add("wrong");
           });
@@ -2496,7 +2407,6 @@
         });
         optsWrap.appendChild(btn);
       });
-
       box.appendChild(optsWrap);
       box.appendChild(feedback);
       box.appendChild(nextBtn);
@@ -2506,13 +2416,11 @@
       activeDayFilter = day;
       const list = document.getElementById("fixtures-list");
       list.innerHTML = "";
-      const items = day === "all" ? FIXTURES : FIXTURES.filter((f) => f.day === day);
-      items.forEach((f) => {
+      (day === "all" ? FIXTURES : FIXTURES.filter((f) => f.day === day)).forEach((f) => {
         const row = document.createElement("button");
         row.type = "button";
         row.className = "fixture-item";
         row.addEventListener("click", () => openFixture(f.id));
-
         const teams = document.createElement("div");
         teams.className = "fixture-teams";
         const t1 = document.createElement("span");
@@ -2525,11 +2433,9 @@
         t2.appendChild(document.createTextNode(f.away));
         teams.appendChild(t1);
         teams.appendChild(t2);
-
         const right = document.createElement("div");
         right.className = "fixture-score";
         right.innerHTML = `${f.hs} – ${f.as}<span class="fixture-sub">FT • ${f.date}</span>`;
-
         row.appendChild(teams);
         row.appendChild(right);
         list.appendChild(row);
@@ -2543,10 +2449,8 @@
       UPCOMING_MW19.forEach((m) => {
         const card = document.createElement("div");
         card.className = "upcoming-card";
-
         const top = document.createElement("div");
         top.className = "upcoming-top";
-
         const teams = document.createElement("div");
         teams.className = "fixture-teams";
         const t1 = document.createElement("span");
@@ -2559,11 +2463,9 @@
         t2.appendChild(document.createTextNode(m.away));
         teams.appendChild(t1);
         teams.appendChild(t2);
-
         const info = document.createElement("div");
         info.className = "kickoff-badge";
         info.innerHTML = `${m.kickoff}<span class="fixture-sub">${m.venue}</span>`;
-
         top.appendChild(teams);
         top.appendChild(info);
         card.appendChild(top);
@@ -2580,7 +2482,6 @@
         if (r.pos <= 4) tr.className = "pos-ucl";
         else if (r.pos === 5) tr.className = "pos-uel";
         else if (r.pos >= 18) tr.className = "pos-rel";
-
         [r.pos, shortName(r.club), r.p, r.w, r.d, r.l, r.gd, r.pts].forEach((val, idx) => {
           const td = document.createElement("td");
           if (idx === 1) {
@@ -2624,13 +2525,11 @@
       const scorersEl = document.getElementById("scorers-list");
       const assistsEl = document.getElementById("assists-list");
       if (!scorersEl || !assistsEl) return;
-
       scorersEl.innerHTML = "";
       TOP_SCORERS.forEach((item, idx) => {
         const row = document.createElement("div");
         row.className = "leader-row clickable-row";
         row.addEventListener("click", () => openPlayer(item.player));
-
         const left = document.createElement("div");
         left.className = "leader-left";
         const rank = document.createElement("span");
@@ -2638,7 +2537,6 @@
         rank.textContent = idx + 1;
         left.appendChild(rank);
         left.appendChild(createPlayerAvatar(item.player, false));
-
         const info = document.createElement("div");
         info.className = "leader-info";
         const nm = document.createElement("span");
@@ -2651,22 +2549,18 @@
         info.appendChild(nm);
         info.appendChild(cl);
         left.appendChild(info);
-
         const val = document.createElement("span");
         val.className = "leader-val";
         val.textContent = `${item.goals} G`;
-
         row.appendChild(left);
         row.appendChild(val);
         scorersEl.appendChild(row);
       });
-
       assistsEl.innerHTML = "";
       TOP_ASSISTS.forEach((item, idx) => {
         const row = document.createElement("div");
         row.className = "leader-row clickable-row";
         row.addEventListener("click", () => openPlayer(item.player));
-
         const left = document.createElement("div");
         left.className = "leader-left";
         const rank = document.createElement("span");
@@ -2674,7 +2568,6 @@
         rank.textContent = idx + 1;
         left.appendChild(rank);
         left.appendChild(createPlayerAvatar(item.player, false));
-
         const info = document.createElement("div");
         info.className = "leader-info";
         const nm = document.createElement("span");
@@ -2687,11 +2580,9 @@
         info.appendChild(nm);
         info.appendChild(cl);
         left.appendChild(info);
-
         const val = document.createElement("span");
         val.className = "leader-val";
         val.textContent = `${item.assists} A`;
-
         row.appendChild(left);
         row.appendChild(val);
         assistsEl.appendChild(row);
@@ -2716,53 +2607,57 @@
     }
 
     function openClub(clubName) {
-      const row = TABLE_ROWS.find((r) => r.club === clubName);
-      if (!row) return;
+      const plRow = TABLE_ROWS.find((r) => r.club === clubName);
+      const uclRow = UCL_TABLE.find((r) => r.club === clubName);
+      if (!plRow && !uclRow) return;
       const activeView = document.querySelector(".view.active");
       if (activeView && activeView.id !== "view-club") previousView = activeView.id.replace("view-", "");
-
       const container = document.getElementById("club-content");
       container.innerHTML = "";
-
       const hero = document.createElement("div");
       hero.className = "match-hero";
       const box = document.createElement("div");
       box.className = "match-hero-team";
-      box.appendChild(createLogoImg(row.club, true));
-      box.appendChild(document.createTextNode(row.club));
-      const posBadge = document.createElement("span");
-      posBadge.className = "tag";
-      posBadge.textContent = `Premier League #${row.pos}`;
-      box.appendChild(posBadge);
+      box.appendChild(createLogoImg(clubName, true));
+      box.appendChild(document.createTextNode(clubName));
+      if (plRow) {
+        const posBadge = document.createElement("span");
+        posBadge.className = "tag";
+        posBadge.textContent = `Premier League #${plRow.pos} • ${plRow.pts} pts`;
+        box.appendChild(posBadge);
+      }
+      if (uclRow) {
+        const uclBadge = document.createElement("span");
+        uclBadge.className = "tag tag-uefa";
+        uclBadge.textContent = `UCL League Phase #${uclRow.pos} • ${uclRow.pts} pts`;
+        box.appendChild(uclBadge);
+      }
       hero.appendChild(box);
       container.appendChild(hero);
-
-      container.appendChild(createFormRow(row.club));
-
+      const leagueInfo = document.createElement("p");
+      leagueInfo.className = "note";
+      leagueInfo.style.margin = "0 0 8px";
+      if (plRow && uclRow) leagueInfo.textContent = `Domestic League: Premier League (#${plRow.pos}, ${plRow.pts} pts) • Champions League: #${uclRow.pos} (${uclRow.pts} pts)`;
+      else if (plRow) leagueInfo.textContent = `Domestic League: Premier League (#${plRow.pos}, ${plRow.pts} pts)`;
+      else leagueInfo.textContent = `Domestic League: ${uclRow.league} • Champions League: #${uclRow.pos} (${uclRow.pts} pts)`;
+      container.appendChild(leagueInfo);
+      container.appendChild(createFormRow(clubName));
+      const activeRow = plRow || uclRow;
       const stats = document.createElement("div");
       stats.className = "stats-grid";
-      [
-        { l: "Points", v: row.pts },
-        { l: "Played", v: row.p },
-        { l: "Won", v: row.w },
-        { l: "Drawn", v: row.d },
-        { l: "Lost", v: row.l },
-        { l: "GD", v: row.gd }
-      ].forEach((st) => {
+      [{ l: "Points", v: activeRow.pts }, { l: "Played", v: activeRow.p }, { l: "Won", v: activeRow.w }, { l: "Drawn", v: activeRow.d }, { l: "Lost", v: activeRow.l }, { l: "GD", v: activeRow.gd }].forEach((st) => {
         const b = document.createElement("div");
         b.className = "stat-box";
         b.innerHTML = `<small>${st.l}</small><strong>${st.v}</strong>`;
         stats.appendChild(b);
       });
       container.appendChild(stats);
-
-      const match = FIXTURES.find((f) => f.home === row.club || f.away === row.club);
+      const match = FIXTURES.find((f) => f.home === clubName || f.away === clubName);
       if (match) {
         const h = document.createElement("h3");
         h.textContent = "Latest Matchweek 18 Result";
         h.style.margin = "16px 0 8px";
         container.appendChild(h);
-
         const mBtn = document.createElement("button");
         mBtn.type = "button";
         mBtn.className = "fixture-item";
@@ -2786,7 +2681,6 @@
         mBtn.appendChild(sc);
         container.appendChild(mBtn);
       }
-
       showView("club");
     }
 
@@ -2795,15 +2689,12 @@
       if (!f) return;
       const activeView = document.querySelector(".view.active");
       if (activeView && activeView.id !== "view-match") previousView = activeView.id.replace("view-", "");
-
       const container = document.getElementById("match-content");
       container.innerHTML = "";
-
       const tag = document.createElement("span");
       tag.className = "tag";
       tag.textContent = `Matchweek 18 • Final • ${f.date}`;
       container.appendChild(tag);
-
       const hero = document.createElement("div");
       hero.className = "match-hero";
       const hb = document.createElement("div");
@@ -2821,13 +2712,11 @@
       hero.appendChild(score);
       hero.appendChild(ab);
       container.appendChild(hero);
-
       if (f.events && f.events.length) {
         const evTitle = document.createElement("h3");
         evTitle.textContent = "Match Events & Notes";
         evTitle.style.margin = "8px 0 4px";
         container.appendChild(evTitle);
-
         const evList = document.createElement("ul");
         evList.className = "events-list";
         f.events.forEach((ev) => {
@@ -2837,7 +2726,6 @@
         });
         container.appendChild(evList);
       }
-
       const ul = document.createElement("ul");
       ul.className = "facts-list";
       const liVenue = document.createElement("li");
@@ -2850,39 +2738,27 @@
       }
       const hr = TABLE_ROWS.find((r) => r.club === f.home);
       const ar = TABLE_ROWS.find((r) => r.club === f.away);
-      if (hr) {
-        const li = document.createElement("li");
-        li.textContent = `${f.home}: #${hr.pos} in the table (${hr.pts} pts, ${hr.w}W-${hr.d}D-${hr.l}L, GD ${hr.gd}).`;
-        ul.appendChild(li);
-      }
-      if (ar) {
-        const li = document.createElement("li");
-        li.textContent = `${f.away}: #${ar.pos} in the table (${ar.pts} pts, ${ar.w}W-${ar.d}D-${ar.l}L, GD ${ar.gd}).`;
-        ul.appendChild(li);
-      }
+      if (hr) { const li = document.createElement("li"); li.textContent = `${f.home}: #${hr.pos} in the table (${hr.pts} pts, ${hr.w}W-${hr.d}D-${hr.l}L, GD ${hr.gd}).`; ul.appendChild(li); }
+      if (ar) { const li = document.createElement("li"); li.textContent = `${f.away}: #${ar.pos} in the table (${ar.pts} pts, ${ar.w}W-${ar.d}D-${ar.l}L, GD ${ar.gd}).`; ul.appendChild(li); }
       container.appendChild(ul);
-
       const linkedStories = STORIES.filter((s) => s.matchId === f.id);
       if (linkedStories.length) {
         const relTitle = document.createElement("h3");
         relTitle.textContent = "Related Stories";
         relTitle.style.margin = "14px 0 8px";
         container.appendChild(relTitle);
-
         const cg = document.createElement("div");
         cg.className = "cards-grid";
         cg.style.marginBottom = "14px";
         linkedStories.forEach((s) => cg.appendChild(createCard(s)));
         container.appendChild(cg);
       }
-
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn";
       btn.textContent = f.relatedLabel || "View Premier League Table";
       btn.addEventListener("click", () => showView(f.relatedTab || "table"));
       container.appendChild(btn);
-
       showView("match");
     }
 
@@ -2916,27 +2792,15 @@
 
     function runGlobalSearch(query) {
       const q = (query || "").trim().toLowerCase();
-      if (!q) {
-        showView(previousView || "home");
-        return;
-      }
+      if (!q) { showView(previousView || "home"); return; }
       document.getElementById("search-title").textContent = `Search: "${query.trim()}"`;
       const container = document.getElementById("search-results");
       container.innerHTML = "";
-
-      const matchedPlayers = getAllStatPlayers().filter((p) =>
-        p.player.toLowerCase().includes(q) || p.club.toLowerCase().includes(q)
-      );
+      const matchedPlayers = getAllStatPlayers().filter((p) => p.player.toLowerCase().includes(q) || p.club.toLowerCase().includes(q));
       const matchedClubs = TABLE_ROWS.filter((r) => r.club.toLowerCase().includes(q));
       const matchedMatches = FIXTURES.filter((f) => f.home.toLowerCase().includes(q) || f.away.toLowerCase().includes(q));
       const matchedUpcoming = UPCOMING_MW19.filter((m) => m.home.toLowerCase().includes(q) || m.away.toLowerCase().includes(q));
-      const matchedStories = STORIES.filter((s) =>
-        s.title.toLowerCase().includes(q) ||
-        s.summary.toLowerCase().includes(q) ||
-        s.category.toLowerCase().includes(q) ||
-        (s.competition && s.competition.toLowerCase().includes(q))
-      );
-
+      const matchedStories = STORIES.filter((s) => s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q) || s.category.toLowerCase().includes(q) || (s.competition && s.competition.toLowerCase().includes(q)));
       if (!matchedPlayers.length && !matchedClubs.length && !matchedMatches.length && !matchedUpcoming.length && !matchedStories.length) {
         container.innerHTML = `<p class="empty-msg">No players, clubs, matches, or stories found for "${query.trim()}".</p>`;
       } else {
@@ -2947,20 +2811,16 @@
             const row = document.createElement("div");
             row.className = "leader-row clickable-row";
             row.addEventListener("click", () => openPlayer(p.player));
-
             const left = document.createElement("div");
             left.className = "leader-left";
             left.appendChild(createPlayerAvatar(p.player, false));
-
             const info = document.createElement("div");
             info.className = "leader-info";
             info.innerHTML = `<span class="leader-name">${p.player}</span><span class="leader-club">${shortName(p.club)} • ${p.role}</span>`;
             left.appendChild(info);
-
             const val = document.createElement("span");
             val.className = "leader-val";
             val.textContent = `${p.goals} G • ${p.assists} A (${p.contributions} G+A)`;
-
             row.appendChild(left);
             row.appendChild(val);
             pCard.appendChild(row);
@@ -3089,6 +2949,18 @@
       renderShop();
     });
 
+    const premRefreshBtn = document.getElementById("prem-refresh-btn");
+    if (premRefreshBtn) {
+      premRefreshBtn.addEventListener("click", () => {
+        renderTable();
+        const note = document.getElementById("prem-updated-note");
+        if (note) {
+          const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          note.textContent = `Standings refreshed locally at ${now}. Tap any club to view form and stats.`;
+        }
+      });
+    }
+
     const digestBtn = document.getElementById("digest-btn");
     if (digestBtn) {
       digestBtn.addEventListener("click", () => {
@@ -3120,4 +2992,4 @@
     renderShop();
   </script>
 </body>
-</html>
+</html> 
