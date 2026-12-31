@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TierDrop — Tier List Maker</title>
+  <title>Cooking Hub — Recipes & Chef Stories</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #151e32;
-      --surface-2: #0f172a;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --border: #26324d;
+      --bg: #111317;
+      --card: #1a1e26;
+      --card-2: #222834;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --border: #2e3545;
     }
 
     * { box-sizing: border-box; }
@@ -22,654 +22,419 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px 14px 48px;
+      padding: 14px 12px 48px;
     }
 
-    .wrap {
-      max-width: 900px;
+    .app {
+      max-width: 720px;
       margin: 0 auto;
     }
 
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
       margin-bottom: 14px;
     }
 
     h1 {
-      margin: 0;
+      margin: 0 0 4px;
       font-size: 1.35rem;
     }
 
     h1 span { color: var(--accent); }
 
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    select, button, input[type="text"] {
-      font-family: inherit;
-      font-size: 0.88rem;
-      border-radius: 8px;
-    }
-
-    select, button { cursor: pointer; }
-
-    select {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      font-weight: 600;
-    }
-
-    .btn {
-      background: var(--accent);
-      color: #052e16;
-      border: none;
-      padding: 8px 13px;
-      font-weight: 700;
-    }
-
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      font-weight: 600;
-    }
-
-    .hot-take-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .hot-take-top {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .hot-take-badge {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #fca5a5;
-    }
-
-    .hot-take-input {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-    }
-
-    .status {
+    .subtitle {
+      margin: 0;
       font-size: 0.85rem;
       color: var(--muted);
+    }
+
+    .nav-tabs, .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
     }
 
-    .board {
-      display: grid;
-      gap: 8px;
-      margin-bottom: 18px;
+    button {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 7px 11px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
     }
 
-    .tier-row {
+    button.active {
+      background: var(--accent);
+      color: #111317;
+      border-color: var(--accent);
+    }
+
+    .list {
       display: grid;
-      grid-template-columns: 56px 1fr;
-      min-height: 112px;
-      background: var(--surface);
+      gap: 10px;
+    }
+
+    .panel {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .tier-label {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: #0b1120;
-      user-select: none;
-    }
-
-    .tier-S { background: #f87171; }
-    .tier-A { background: #fb923c; }
-    .tier-B { background: #facc15; }
-    .tier-C { background: #4ade80; }
-    .tier-D { background: #38bdf8; }
-    .tier-F { background: #c084fc; }
-
-    .tier-items {
-      padding: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: flex-start;
-      align-content: flex-start;
-    }
-
-    .pool-box {
-      background: var(--surface-2);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
       padding: 12px;
     }
 
-    .pool-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-    }
-
-    .item-card {
-      width: 90px;
-      padding: 6px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: var(--surface-2);
+    .row-top {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-align: center;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
     }
 
-    .pool-box .item-card { background: var(--surface); }
-
-    .item-card img {
-      width: 76px;
-      height: 76px;
-      border-radius: 8px;
-      object-fit: cover;
-      display: block;
-      background: #1e293b;
-    }
-
-    .item-name {
-      font-size: 0.75rem;
+    .badge {
+      font-size: 0.72rem;
       font-weight: 700;
-      line-height: 1.15;
-      color: var(--text);
-      word-break: break-word;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--card-2);
+      color: var(--accent);
+      white-space: nowrap;
     }
 
-    .item-card.selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
-      transform: translateY(-2px);
+    h2 {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
     }
 
-    .hint {
-      font-size: 0.82rem;
+    .meta {
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 10px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      margin: 10px 0 5px;
+      font-size: 0.86rem;
+      color: var(--accent);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
       line-height: 1.45;
+    }
+
+    li { margin-bottom: 4px; }
+
+    .story-quote {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-left: 3px solid var(--accent);
+      background: var(--card-2);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--text);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="app">
     <header>
-      <h1>TIER<span>DROP</span></h1>
-      <span id="counter" class="status" style="margin:0;">0 / 0 ranked</span>
+      <h1>COOKING <span>HUB</span></h1>
+      <p class="subtitle">Simple recipes by genre plus stories from famous chefs.</p>
     </header>
 
-    <div class="controls">
-      <select id="topic-select" aria-label="Choose topic"></select>
-      <button id="unplace-btn" class="btn-ghost" type="button">Move to Pool</button>
-      <button id="copy-btn" class="btn-ghost" type="button">Copy My List</button>
-      <button id="reset-btn" class="btn" type="button">Reset Topic</button>
+    <div class="nav-tabs">
+      <button id="tab-recipes" class="active" type="button">Recipes</button>
+      <button id="tab-stories" type="button">Chef Stories</button>
+      <button id="tab-saved" type="button">Saved (<span id="saved-count">0</span>)</button>
     </div>
 
-    <div class="hot-take-box">
-      <div class="hot-take-top">
-        <span class="hot-take-badge">Hot Take</span>
-        <select id="preset-select" aria-label="Pick a preset hot take"></select>
-      </div>
-      <input
-        id="hot-take-input"
-        class="hot-take-input"
-        type="text"
-        maxlength="110"
-        placeholder="Pick one above or type your own hot take..."
-      />
-    </div>
-
-    <div id="status" class="status">Tap a picture card below, then tap any tier row to place it.</div>
-
-    <div id="board" class="board"></div>
-
-    <div class="pool-box">
-      <div class="pool-title">Unranked Items</div>
-      <div id="pool" class="tier-items" style="padding:0;"></div>
-    </div>
-
-    <p class="hint">
-      Every card has a built-in picture on top and its name right underneath. You can also set a custom image URL in <code>img</code> inside <code>TOPICS</code> anytime.
-    </p>
+    <div id="genre-filters" class="filters"></div>
+    <div id="content" class="list"></div>
   </div>
 
   <script>
-    const TIERS = ["S", "A", "B", "C", "D", "F"];
-    const STORAGE_KEY = "tier_maker_v6";
+    const STORAGE_KEY = "cooking_hub_saved_v1";
+    const GENRES = ["All", "Bakery", "Meats", "Pastries"];
 
-    function svgToDataUrl(svg) {
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
-    }
-
-    function makePlayerPic(initials, shirtColor, trimColor, numberText) {
-      return svgToDataUrl(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
-          <rect width="160" height="160" rx="22" fill="#0f172a"/>
-          <circle cx="80" cy="44" r="21" fill="#fde68a"/>
-          <path d="M59 40c0-13 9-21 21-21s21 8 21 21c-6-5-14-7-21-7s-15 2-21 7z" fill="#1e293b"/>
-          <path d="M40 138c0-26 17-44 40-44s40 18 40 44z" fill="${shirtColor}"/>
-          <path d="M66 94h28l-14 14z" fill="${trimColor}"/>
-          <text x="80" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#ffffff">${numberText}</text>
-          <rect x="14" y="132" width="44" height="18" rx="6" fill="${trimColor}"/>
-          <text x="36" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#0b1120">${initials}</text>
-        </svg>
-      `);
-    }
-
-    function makeSnackPic(bagColor, stripeColor, tagText, shapeKind) {
-      const innerShape = shapeKind === "ring"
-        ? `<circle cx="80" cy="78" r="24" fill="none" stroke="${stripeColor}" stroke-width="11"/>`
-        : shapeKind === "triangle"
-          ? `<polygon points="80,50 112,106 48,106" fill="${stripeColor}"/>`
-          : `<ellipse cx="80" cy="78" rx="30" ry="20" fill="${stripeColor}"/>`;
-
-      return svgToDataUrl(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
-          <rect width="160" height="160" rx="22" fill="#111827"/>
-          <rect x="30" y="22" width="100" height="116" rx="14" fill="${bagColor}"/>
-          <rect x="26" y="22" width="108" height="12" rx="4" fill="#e2e8f0" fill-opacity="0.35"/>
-          <rect x="26" y="126" width="108" height="12" rx="4" fill="#e2e8f0" fill-opacity="0.35"/>
-          ${innerShape}
-          <rect x="38" y="106" width="84" height="20" rx="6" fill="#0b1120" fill-opacity="0.72"/>
-          <text x="80" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#ffffff">${tagText}</text>
-        </svg>
-      `);
-    }
-
-    function makeGamePic(screenBg, accentColor, iconKind, badgeText) {
-      const iconSvg = iconKind === "crosshair"
-        ? `<circle cx="80" cy="74" r="24" fill="none" stroke="${accentColor}" stroke-width="5"/>
-           <line x1="80" y1="42" x2="80" y2="106" stroke="${accentColor}" stroke-width="4"/>
-           <line x1="48" y1="74" x2="112" y2="74" stroke="${accentColor}" stroke-width="4"/>`
-        : iconKind === "pitch"
-          ? `<rect x="44" y="48" width="72" height="52" rx="6" fill="none" stroke="${accentColor}" stroke-width="4"/>
-             <line x1="80" y1="48" x2="80" y2="100" stroke="${accentColor}" stroke-width="3"/>
-             <circle cx="80" cy="74" r="11" fill="none" stroke="${accentColor}" stroke-width="3"/>`
-          : iconKind === "book"
-            ? `<rect x="46" y="48" width="34" height="50" rx="4" fill="${accentColor}" fill-opacity="0.85"/>
-               <rect x="80" y="48" width="34" height="50" rx="4" fill="#f8fafc" fill-opacity="0.85"/>`
-            : iconKind === "wheel"
-              ? `<circle cx="80" cy="74" r="25" fill="none" stroke="${accentColor}" stroke-width="8"/>
-                 <line x1="56" y1="74" x2="104" y2="74" stroke="${accentColor}" stroke-width="5"/>
-                 <line x1="80" y1="74" x2="80" y2="98" stroke="${accentColor}" stroke-width="5"/>`
-              : iconKind === "ghost"
-                ? `<path d="M56 102V74a24 24 0 0 1 48 0v28l-8-6-8 6-8-6-8 6-8-6z" fill="${accentColor}"/>
-                   <circle cx="71" cy="72" r="4" fill="#0b1120"/>
-                   <circle cx="89" cy="72" r="4" fill="#0b1120"/>`
-                : `<circle cx="64" cy="74" r="10" fill="${accentColor}"/>
-                   <circle cx="96" cy="74" r="10" fill="#facc15"/>`;
-
-      return svgToDataUrl(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
-          <rect width="160" height="160" rx="22" fill="#0f172a"/>
-          <rect x="24" y="24" width="112" height="92" rx="12" fill="${screenBg}" stroke="#334155" stroke-width="3"/>
-          ${iconSvg}
-          <rect x="64" y="116" width="32" height="10" rx="3" fill="#475569"/>
-          <rect x="46" y="126" width="68" height="7" rx="3" fill="#64748b"/>
-          <text x="80" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#e2e8f0">${badgeText}</text>
-        </svg>
-      `);
-    }
-
-    function getBuiltInPic(topicKey, item, index) {
-      if (topicKey === "football_legends") {
-        const configs = [
-          ["LM", "#2563eb", "#f9a8d4", "10"],
-          ["CR", "#e11d48", "#facc15", "7"],
-          ["ZZ", "#f8fafc", "#2563eb", "5"],
-          ["RD", "#16a34a", "#facc15", "10"],
-          ["TH", "#dc2626", "#f8fafc", "14"],
-          ["KD", "#38bdf8", "#f8fafc", "17"]
-        ];
-        const [ini, shirt, trim, num] = configs[index % configs.length];
-        return makePlayerPic(ini, shirt, trim, num);
-      }
-
-      if (topicKey === "uk_snacks") {
-        const configs = [
-          ["#dc2626", "#facc15", "CHILLI", "triangle"],
-          ["#2563eb", "#93c5fd", "S&V", "oval"],
-          ["#f97316", "#fde047", "WOTSITS", "ring"],
-          ["#7f1d1d", "#fb923c", "STEAK", "oval"],
-          ["#15803d", "#bef264", "MONSTER", "ring"],
-          ["#ea580c", "#fef08a", "JAFFA", "oval"]
-        ];
-        const [bag, stripe, tag, shape] = configs[index % configs.length];
-        return makeSnackPic(bag, stripe, tag, shape);
-      }
-
-      const gameConfigs = [
-        ["#1e1b4b", "#f87171", "crosshair", "SHOOTERS"],
-        ["#052e16", "#4ade80", "pitch", "FOOTBALL"],
-        ["#172554", "#60a5fa", "book", "STORY"],
-        ["#431407", "#fb923c", "wheel", "RACING"],
-        ["#3b0764", "#c084fc", "party", "PARTY"],
-        ["#18181b", "#f43f5e", "ghost", "HORROR"]
-      ];
-      const [bg, acc, kind, badge] = gameConfigs[index % gameConfigs.length];
-      return makeGamePic(bg, acc, kind, badge);
-    }
-
-    const TOPICS = {
-      football_legends: {
-        title: "Football Legends",
-        hotTakes: [
-          "Prime Ronaldinho is more fun to watch than anyone",
-          "De Bruyne is the best passer in this list",
-          "Henry is the easiest pick for S tier here"
+    const RECIPES = [
+      {
+        id: "garlic-herb-flatbread",
+        title: "No-Fuss Skillet Flatbreads",
+        genre: "Bakery",
+        time: "25 mins",
+        servings: "4 flatbreads",
+        ingredients: [
+          "200g plain flour + extra for dusting",
+          "150g plain Greek yogurt or natural yogurt",
+          "1 tsp baking powder",
+          "1/2 tsp salt",
+          "1 tbsp olive oil or melted butter + garlic/herbs to finish"
         ],
-        items: [
-          { label: "Messi", img: "" },
-          { label: "Ronaldo", img: "" },
-          { label: "Zidane", img: "" },
-          { label: "Ronaldinho", img: "" },
-          { label: "Henry", img: "" },
-          { label: "De Bruyne", img: "" }
+        steps: [
+          "Stir the flour, baking powder, and salt in a bowl, then mix in the yogurt until a soft dough forms.",
+          "Knead lightly on a floured surface for 2 minutes, divide into 4 pieces, and roll each into a thin circle.",
+          "Cook in a hot dry or lightly oiled frying pan for 1–2 minutes per side until puffed and browned in spots.",
+          "Brush with warm oil or melted butter and herbs right off the pan."
         ]
       },
-      uk_snacks: {
-        title: "Crisps & Snacks",
-        hotTakes: [
-          "Salt & Vinegar clears every other crisp here",
-          "Wotsits fall off after the first handful",
-          "Jaffa Cakes deserve their own tier"
+      {
+        id: "pan-seared-steak",
+        title: "Pan-Seared Steak with Garlic Butter",
+        genre: "Meats",
+        time: "15 mins",
+        servings: "2 servings",
+        ingredients: [
+          "2 steaks (about 2–2.5cm thick, room temperature)",
+          "Salt and black pepper",
+          "1 tbsp high-heat oil",
+          "30g butter",
+          "2 crushed garlic cloves + a few thyme or rosemary sprigs"
         ],
-        items: [
-          { label: "Chilli Doritos", img: "" },
-          { label: "Salt & Vinegar", img: "" },
-          { label: "Wotsits", img: "" },
-          { label: "Steak McCoy's", img: "" },
-          { label: "Monster Munch", img: "" },
-          { label: "Jaffa Cakes", img: "" }
+        steps: [
+          "Pat the steaks dry with kitchen paper and season generously with salt and pepper on both sides.",
+          "Heat the oil in a heavy pan until hot, lay the steaks away from you, and sear without moving for 2–3 minutes per side for medium.",
+          "Lower the heat slightly, add butter, garlic, and herbs, and spoon the foaming butter over the steaks for 1 minute.",
+          "Transfer to a plate and rest for 5 minutes before slicing."
         ]
       },
-      game_types: {
-        title: "Game Types",
-        hotTakes: [
-          "Party games beat sweat-fest shooters every time",
-          "Story games are way better with a good ending",
-          "Racing games get boring fastest"
+      {
+        id: "puff-pastry-apple-tarts",
+        title: "Quick Puff Pastry Cinnamon Tarts",
+        genre: "Pastries",
+        time: "25 mins",
+        servings: "4 tarts",
+        ingredients: [
+          "1 sheet ready-rolled puff pastry",
+          "2 apples, cored and thinly sliced",
+          "2 tbsp caster or brown sugar",
+          "1/2 tsp ground cinnamon",
+          "15g melted butter or 1 beaten egg for glazing"
         ],
-        items: [
-          { label: "Shooting Games", img: "" },
-          { label: "Football Games", img: "" },
-          { label: "Story Games", img: "" },
-          { label: "Racing Games", img: "" },
-          { label: "Party Games", img: "" },
-          { label: "Horror Games", img: "" }
+        steps: [
+          "Heat the oven to 200°C (180°C fan) and line a baking tray with parchment paper.",
+          "Cut the puff pastry into 4 rectangles and score a small border 1cm inside each edge without cutting all the way through.",
+          "Fan thin apple slices inside the border, brush with melted butter or egg, and sprinkle with sugar and cinnamon.",
+          "Bake for 15–18 minutes until the pastry is puffed and golden."
         ]
       }
-    };
+    ];
 
-    let currentTopic = Object.keys(TOPICS)[0];
-    let selectedLabel = null;
+    const CHEF_STORIES = [
+      {
+        name: "Marie-Antoine Carême",
+        era: "1784–1833 • French Pastry & Grande Cuisine",
+        summary: "Starting out working in modest Parisian eateries during turbulent times, Carême rose to become one of the most celebrated chefs and pastry architects of his era, known for intricate sugar and pastry structures and helping shape modern French culinary craft.",
+        takeaway: "Great pastry and cooking rely on clean fundamentals, structure, and repetition before decoration."
+      },
+      {
+        name: "Georges Auguste Escoffier",
+        era: "1846–1935 • Kitchen Organization & Classics",
+        summary: "Escoffier helped bring order and clarity to professional kitchens, introducing structured stations and simplifying heavy classical menus so dishes could be cooked consistently and efficiently.",
+        takeaway: "Good prep and clear steps turn chaotic cooking into something calm and repeatable."
+      },
+      {
+        name: "Pierre Hermé",
+        era: "Born 1961 • Modern Pâtisserie",
+        summary: "Trained in classical French pastry from a young age, Hermé became famous for bold, balanced flavor pairings and elevating everyday treats like macarons with focused technique.",
+        takeaway: "Even simple desserts stand out when sweetness, acidity, and texture are kept in balance."
+      }
+    ];
+
+    let activeTab = "recipes";
+    let activeGenre = "All";
 
     function loadSaved() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       } catch (e) {
-        return {};
+        return [];
       }
     }
 
-    function saveData(all) {
+    function toggleSaved(id) {
+      const current = loadSaved();
+      const exists = current.includes(id);
+      const next = exists ? current.filter((x) => x !== id) : [...current, id];
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       } catch (e) {}
-    }
-
-    function getTopicRecord() {
-      const all = loadSaved();
-      const validItems = TOPICS[currentTopic].items;
-      const saved = all[currentTopic] || {};
-      const placements = {};
-
-      validItems.forEach((item) => {
-        const tierVal = saved.placements && saved.placements[item.label];
-        placements[item.label] = TIERS.includes(tierVal) ? tierVal : null;
-      });
-
-      const defaultTake = TOPICS[currentTopic].hotTakes[0] || "";
-      const hotTake = typeof saved.hotTake === "string" ? saved.hotTake : defaultTake;
-
-      return { placements, hotTake };
-    }
-
-    function saveTopicRecord(placements, hotTake) {
-      const all = loadSaved();
-      all[currentTopic] = { placements, hotTake };
-      saveData(all);
-    }
-
-    function setPlacement(label, tierOrNull) {
-      const record = getTopicRecord();
-      record.placements[label] = tierOrNull;
-      saveTopicRecord(record.placements, record.hotTake);
-      selectedLabel = null;
       render();
     }
 
-    function syncHotTakeControls() {
-      const topic = TOPICS[currentTopic];
-      const record = getTopicRecord();
-      const presetEl = document.getElementById("preset-select");
-      const inputEl = document.getElementById("hot-take-input");
+    function renderFilters() {
+      const container = document.getElementById("genre-filters");
+      container.innerHTML = "";
+      if (activeTab === "stories") return;
 
-      presetEl.innerHTML = "";
-      const customOpt = document.createElement("option");
-      customOpt.value = "__custom__";
-      customOpt.textContent = "Preset Hot Takes...";
-      presetEl.appendChild(customOpt);
-
-      topic.hotTakes.forEach((take) => {
-        const opt = document.createElement("option");
-        opt.value = take;
-        opt.textContent = take;
-        if (record.hotTake === take) {
-          opt.selected = true;
-        }
-        presetEl.appendChild(opt);
+      GENRES.forEach((genre) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = genre;
+        btn.className = activeGenre === genre ? "active" : "";
+        btn.addEventListener("click", () => {
+          activeGenre = genre;
+          render();
+        });
+        container.appendChild(btn);
       });
-
-      inputEl.value = record.hotTake;
     }
 
-    function makeItemCard(item, index) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "item-card" + (selectedLabel === item.label ? " selected" : "");
-      btn.setAttribute("aria-label", item.label);
+    function renderRecipeCard(recipe, savedIds) {
+      const isSaved = savedIds.includes(recipe.id);
+      const card = document.createElement("article");
+      card.className = "panel";
 
-      const guaranteedSrc = getBuiltInPic(currentTopic, item, index);
-      const img = document.createElement("img");
-      img.src = (item.img && item.img.trim()) ? item.img.trim() : guaranteedSrc;
-      img.alt = item.label;
-      img.addEventListener("error", () => {
-        if (img.src !== guaranteedSrc) {
-          img.src = guaranteedSrc;
-        }
+      const top = document.createElement("div");
+      top.className = "row-top";
+
+      const titleWrap = document.createElement("div");
+      const h2 = document.createElement("h2");
+      h2.textContent = recipe.title;
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = `${recipe.time} • ${recipe.servings}`;
+      titleWrap.appendChild(h2);
+      titleWrap.appendChild(meta);
+
+      const right = document.createElement("div");
+      right.style.display = "flex";
+      right.style.gap = "6px";
+      right.style.alignItems = "center";
+
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = recipe.genre;
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.textContent = isSaved ? "Saved" : "Save";
+      if (isSaved) saveBtn.className = "active";
+      saveBtn.addEventListener("click", () => toggleSaved(recipe.id));
+
+      right.appendChild(badge);
+      right.appendChild(saveBtn);
+
+      top.appendChild(titleWrap);
+      top.appendChild(right);
+      card.appendChild(top);
+
+      const ingHeading = document.createElement("h3");
+      ingHeading.textContent = "Ingredients";
+      const ingList = document.createElement("ul");
+      recipe.ingredients.forEach((ing) => {
+        const li = document.createElement("li");
+        li.textContent = ing;
+        ingList.appendChild(li);
       });
 
-      const name = document.createElement("span");
-      name.className = "item-name";
-      name.textContent = item.label;
-
-      btn.appendChild(img);
-      btn.appendChild(name);
-
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        selectedLabel = selectedLabel === item.label ? null : item.label;
-        render();
+      const stepHeading = document.createElement("h3");
+      stepHeading.textContent = "Steps";
+      const stepList = document.createElement("ol");
+      recipe.steps.forEach((st) => {
+        const li = document.createElement("li");
+        li.textContent = st;
+        stepList.appendChild(li);
       });
 
-      return btn;
+      card.appendChild(ingHeading);
+      card.appendChild(ingList);
+      card.appendChild(stepHeading);
+      card.appendChild(stepList);
+      return card;
+    }
+
+    function renderStories() {
+      const container = document.getElementById("content");
+      CHEF_STORIES.forEach((chef) => {
+        const card = document.createElement("article");
+        card.className = "panel";
+
+        const h2 = document.createElement("h2");
+        h2.textContent = chef.name;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = chef.era;
+
+        const p = document.createElement("p");
+        p.style.margin = "0";
+        p.style.fontSize = "0.86rem";
+        p.style.lineHeight = "1.45";
+        p.textContent = chef.summary;
+
+        const quote = document.createElement("div");
+        quote.className = "story-quote";
+        quote.textContent = `Kitchen lesson: ${chef.takeaway}`;
+
+        card.appendChild(h2);
+        card.appendChild(meta);
+        card.appendChild(p);
+        card.appendChild(quote);
+        container.appendChild(card);
+      });
     }
 
     function render() {
-      const topic = TOPICS[currentTopic];
-      const { placements } = getTopicRecord();
-      const board = document.getElementById("board");
-      const pool = document.getElementById("pool");
-      const counter = document.getElementById("counter");
-      const status = document.getElementById("status");
+      const savedIds = loadSaved();
+      document.getElementById("saved-count").textContent = savedIds.length;
 
-      board.innerHTML = "";
-      pool.innerHTML = "";
+      document.getElementById("tab-recipes").className = activeTab === "recipes" ? "active" : "";
+      document.getElementById("tab-stories").className = activeTab === "stories" ? "active" : "";
+      document.getElementById("tab-saved").className = activeTab === "saved" ? "active" : "";
 
-      let rankedCount = 0;
+      renderFilters();
 
-      TIERS.forEach((tier) => {
-        const row = document.createElement("div");
-        row.className = "tier-row";
+      const container = document.getElementById("content");
+      container.innerHTML = "";
 
-        const label = document.createElement("div");
-        label.className = `tier-label tier-${tier}`;
-        label.textContent = tier;
-
-        const zone = document.createElement("div");
-        zone.className = "tier-items";
-        zone.addEventListener("click", () => {
-          if (selectedLabel) {
-            setPlacement(selectedLabel, tier);
-          }
-        });
-
-        topic.items.forEach((item, idx) => {
-          if (placements[item.label] === tier) {
-            rankedCount += 1;
-            zone.appendChild(makeItemCard(item, idx));
-          }
-        });
-
-        row.appendChild(label);
-        row.appendChild(zone);
-        board.appendChild(row);
-      });
-
-      topic.items.forEach((item, idx) => {
-        if (!placements[item.label]) {
-          pool.appendChild(makeItemCard(item, idx));
-        }
-      });
-
-      if (!pool.children.length) {
-        pool.innerHTML = `<span class="status" style="margin:0;">All items placed in tiers!</span>`;
+      if (activeTab === "stories") {
+        renderStories();
+        return;
       }
 
-      counter.textContent = `${rankedCount} / ${topic.items.length} ranked`;
-      status.textContent = selectedLabel
-        ? `Selected "${selectedLabel}" — tap a tier row to place it, or tap "Move to Pool".`
-        : "Tap a picture card to select it, then tap any tier row to place it.";
+      let items = RECIPES;
+      if (activeTab === "saved") {
+        items = items.filter((r) => savedIds.includes(r.id));
+      }
+      if (activeGenre !== "All") {
+        items = items.filter((r) => r.genre === activeGenre);
+      }
+
+      if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "panel";
+        empty.style.color = "var(--muted)";
+        empty.style.fontSize = "0.86rem";
+        empty.textContent = activeTab === "saved"
+          ? "No saved recipes in this view yet. Tap Save on any recipe."
+          : "No recipes in this filter yet.";
+        container.appendChild(empty);
+        return;
+      }
+
+      items.forEach((recipe) => {
+        container.appendChild(renderRecipeCard(recipe, savedIds));
+      });
     }
 
-    const selectEl = document.getElementById("topic-select");
-    Object.entries(TOPICS).forEach(([key, val]) => {
-      const opt = document.createElement("option");
-      opt.value = key;
-      opt.textContent = val.title;
-      selectEl.appendChild(opt);
-    });
-
-    selectEl.addEventListener("change", (e) => {
-      currentTopic = e.target.value;
-      selectedLabel = null;
-      syncHotTakeControls();
+    document.getElementById("tab-recipes").addEventListener("click", () => {
+      activeTab = "recipes";
       render();
     });
 
-    document.getElementById("preset-select").addEventListener("change", (e) => {
-      if (e.target.value === "__custom__") return;
-      const record = getTopicRecord();
-      record.hotTake = e.target.value;
-      saveTopicRecord(record.placements, record.hotTake);
-      document.getElementById("hot-take-input").value = record.hotTake;
-    });
-
-    document.getElementById("hot-take-input").addEventListener("input", (e) => {
-      const record = getTopicRecord();
-      record.hotTake = e.target.value;
-      saveTopicRecord(record.placements, record.hotTake);
-    });
-
-    document.getElementById("unplace-btn").addEventListener("click", () => {
-      if (selectedLabel) {
-        setPlacement(selectedLabel, null);
-      }
-    });
-
-    document.getElementById("copy-btn").addEventListener("click", async () => {
-      const topic = TOPICS[currentTopic];
-      const { placements, hotTake } = getTopicRecord();
-      const lines = TIERS.map((t) => {
-        const picks = topic.items
-          .filter((item) => placements[item.label] === t)
-          .map((item) => item.label);
-        return picks.length ? `${t}: ${picks.join(", ")}` : null;
-      }).filter(Boolean);
-
-      const takePart = hotTake.trim() ? `Hot take: "${hotTake.trim()}" — ` : "";
-      const listPart = lines.length ? lines.join(" | ") : "No items ranked yet.";
-      const text = `${topic.title}: ${takePart}${listPart}`;
-
-      const status = document.getElementById("status");
-      try {
-        await navigator.clipboard.writeText(text);
-        status.textContent = `Copied: "${text}"`;
-      } catch (e) {
-        status.textContent = text;
-      }
-    });
-
-    document.getElementById("reset-btn").addEventListener("click", () => {
-      const all = loadSaved();
-      delete all[currentTopic];
-      saveData(all);
-      selectedLabel = null;
-      syncHotTakeControls();
+    document.getElementById("tab-stories").addEventListener("click", () => {
+      activeTab = "stories";
       render();
     });
 
-    syncHotTakeControls();
+    document.getElementById("tab-saved").addEventListener("click", () => {
+      activeTab = "saved";
+      render();
+    });
+
     render();
   </script>
 </body>
