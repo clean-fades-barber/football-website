@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tier List Maker</title>
+  <title>TierDrop — Tier List Maker</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -26,7 +26,7 @@
     }
 
     .wrap {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
@@ -99,8 +99,8 @@
 
     .tier-row {
       display: grid;
-      grid-template-columns: 54px 1fr;
-      min-height: 68px;
+      grid-template-columns: 56px 1fr;
+      min-height: 86px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -111,7 +111,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: #0b1120;
       user-select: none;
@@ -128,7 +128,7 @@
       padding: 8px;
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       align-items: center;
       align-content: flex-start;
     }
@@ -149,35 +149,60 @@
       margin-bottom: 10px;
     }
 
-    .chip {
+    .pic-chip {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      padding: 0;
+      border-radius: 10px;
+      border: 2px solid var(--border);
       background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .pool-box .chip { background: var(--surface); }
+    .pool-box .pic-chip { background: var(--surface); }
 
-    .chip.selected {
+    .pic-chip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pic-fallback {
+      display: none;
+      padding: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .pic-chip.broken img { display: none; }
+    .pic-chip.broken .pic-fallback { display: block; }
+
+    .pic-chip.selected {
       border-color: var(--accent);
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+      transform: translateY(-2px);
     }
 
     .hint {
       font-size: 0.82rem;
       color: var(--muted);
       margin-top: 10px;
+      line-height: 1.45;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>TIER <span>MAKER</span></h1>
+      <h1>TIER<span>DROP</span></h1>
       <span id="counter" class="status" style="margin:0;">0 / 0 ranked</span>
     </header>
 
@@ -187,39 +212,64 @@
       <button id="reset-btn" class="btn" type="button">Reset Topic</button>
     </div>
 
-    <div id="status" class="status">Tap an item below, then tap any tier row to place it.</div>
+    <div id="status" class="status">Tap a picture below, then tap any tier row to place it.</div>
 
     <div id="board" class="board"></div>
 
     <div class="pool-box">
-      <div class="pool-title">Unranked Items</div>
+      <div class="pool-title">Unranked Pictures</div>
       <div id="pool" class="tier-items" style="padding:0;"></div>
     </div>
 
-    <p class="hint">Tip: Add new lists anytime inside <code>TOPICS</code> in the script. Everything saves locally in your browser.</p>
+    <p class="hint">
+      Add new topics inside <code>TOPICS</code> using <code>{ label: "Simple Name", img: "URL or local path" }</code>.
+      If an image URL fails to load, the label automatically shows instead.
+    </p>
   </div>
 
   <script>
     const TIERS = ["S", "A", "B", "C", "D", "F"];
-    const STORAGE_KEY = "tier_maker_v1";
+    const STORAGE_KEY = "tier_maker_v3";
 
+    // Simple, everyday labels so visitors understand them at a glance
     const TOPICS = {
       football_legends: {
         title: "Football Legends",
-        items: ["Lionel Messi", "Cristiano Ronaldo", "Zinedine Zidane", "Ronaldinho", "Thierry Henry", "Luka Modrić", "Paolo Maldini", "Kevin De Bruyne"]
+        items: [
+          { label: "Messi", img: "" },
+          { label: "Ronaldo", img: "" },
+          { label: "Zidane", img: "" },
+          { label: "Ronaldinho", img: "" },
+          { label: "Henry", img: "" },
+          { label: "De Bruyne", img: "" }
+        ]
       },
       uk_snacks: {
-        title: "UK Crisps & Snacks",
-        items: ["Doritos Chilli Heatwave", "Walkers Salt & Vinegar", "Wotsits", "McCoy's Flame Grilled Steak", "Monster Munch Pickled Onion", "Jaffa Cakes"]
+        title: "Crisps & Snacks",
+        items: [
+          { label: "Chilli Doritos", img: "" },
+          { label: "Salt & Vinegar", img: "" },
+          { label: "Wotsits", img: "" },
+          { label: "Steak McCoy's", img: "" },
+          { label: "Monster Munch", img: "" },
+          { label: "Jaffa Cakes", img: "" }
+        ]
       },
-      game_genres: {
-        title: "Game Genres",
-        items: ["Sports & Football", "Open-World RPG", "Co-op Party", "Survival Horror", "Fast Shooters", "Puzzle & Strategy"]
+      game_types: {
+        title: "Game Types",
+        items: [
+          { label: "Shooting Games", img: "" },
+          { label: "Football Games", img: "" },
+          { label: "Story Games", img: "" },
+          { label: "Racing Games", img: "" },
+          { label: "Party Games", img: "" },
+          { label: "Horror Games", img: "" }
+        ]
       }
     };
 
     let currentTopic = Object.keys(TOPICS)[0];
-    let selectedItem = null;
+    let selectedLabel = null;
 
     function loadSaved() {
       try {
@@ -242,41 +292,53 @@
       const placements = {};
 
       validItems.forEach((item) => {
-        placements[item] = TIERS.includes(raw[item]) ? raw[item] : null;
+        placements[item.label] = TIERS.includes(raw[item.label]) ? raw[item.label] : null;
       });
       return placements;
     }
 
-    function setPlacement(item, tierOrNull) {
+    function setPlacement(label, tierOrNull) {
       const all = loadSaved();
       const current = getTopicState();
-      current[item] = tierOrNull;
+      current[label] = tierOrNull;
       all[currentTopic] = current;
       saveData(all);
-      selectedItem = null;
+      selectedLabel = null;
       render();
     }
 
-    function makeChip(item, isPlaced) {
+    function makePicChip(item) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "chip" + (selectedItem === item ? " selected" : "");
-      btn.textContent = item;
+      btn.className = "pic-chip" + (selectedLabel === item.label ? " selected" : "");
+      btn.title = item.label;
+      btn.setAttribute("aria-label", item.label);
+
+      const fallback = document.createElement("span");
+      fallback.className = "pic-fallback";
+      fallback.textContent = item.label;
+
+      if (item.img) {
+        const img = document.createElement("img");
+        img.src = item.img;
+        img.alt = item.label;
+        img.loading = "lazy";
+        img.addEventListener("error", () => {
+          btn.classList.add("broken");
+        });
+        btn.appendChild(img);
+      } else {
+        btn.classList.add("broken");
+      }
+
+      btn.appendChild(fallback);
+
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (selectedItem === item) {
-          selectedItem = null;
-          render();
-          return;
-        }
-        if (isPlaced && !selectedItem) {
-          selectedItem = item;
-          render();
-          return;
-        }
-        selectedItem = item;
+        selectedLabel = selectedLabel === item.label ? null : item.label;
         render();
       });
+
       return btn;
     }
 
@@ -304,15 +366,15 @@
         const zone = document.createElement("div");
         zone.className = "tier-items";
         zone.addEventListener("click", () => {
-          if (selectedItem) {
-            setPlacement(selectedItem, tier);
+          if (selectedLabel) {
+            setPlacement(selectedLabel, tier);
           }
         });
 
         topic.items.forEach((item) => {
-          if (state[item] === tier) {
+          if (state[item.label] === tier) {
             rankedCount += 1;
-            zone.appendChild(makeChip(item, true));
+            zone.appendChild(makePicChip(item));
           }
         });
 
@@ -322,19 +384,19 @@
       });
 
       topic.items.forEach((item) => {
-        if (!state[item]) {
-          pool.appendChild(makeChip(item, false));
+        if (!state[item.label]) {
+          pool.appendChild(makePicChip(item));
         }
       });
 
       if (!pool.children.length) {
-        pool.innerHTML = `<span class="status" style="margin:0;">All items placed in tiers!</span>`;
+        pool.innerHTML = `<span class="status" style="margin:0;">All pictures placed in tiers!</span>`;
       }
 
       counter.textContent = `${rankedCount} / ${topic.items.length} ranked`;
-      status.textContent = selectedItem
-        ? `Selected "${selectedItem}" — tap a tier row to place it, or tap "Move Selected to Pool".`
-        : "Tap an item to select it, then tap any tier row to place it.";
+      status.textContent = selectedLabel
+        ? `Selected "${selectedLabel}" — tap a tier row to place it, or tap "Move Selected to Pool".`
+        : "Tap a picture to select it, then tap any tier row to place it.";
     }
 
     const selectEl = document.getElementById("topic-select");
@@ -347,13 +409,13 @@
 
     selectEl.addEventListener("change", (e) => {
       currentTopic = e.target.value;
-      selectedItem = null;
+      selectedLabel = null;
       render();
     });
 
     document.getElementById("unplace-btn").addEventListener("click", () => {
-      if (selectedItem) {
-        setPlacement(selectedItem, null);
+      if (selectedLabel) {
+        setPlacement(selectedLabel, null);
       }
     });
 
@@ -361,7 +423,7 @@
       const all = loadSaved();
       delete all[currentTopic];
       saveData(all);
-      selectedItem = null;
+      selectedLabel = null;
       render();
     });
 
