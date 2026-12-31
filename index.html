@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Football Central — Live Scores, Table, Clubs, Transfers & News</title>
+  <title>Tier List Maker</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -12,2984 +12,360 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #22c55e;
-      --accent-dark: #16a34a;
       --border: #26324d;
-      --ucl: #3b82f6;
-      --uel: #f59e0b;
-      --rel: #ef4444;
-      --gold: #eab308;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      padding: 16px 14px 48px;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
     }
 
     header {
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-
-    .topbar {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 14px 8px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      color: var(--text);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .brand span { color: var(--accent); }
-
-    .global-search {
-      flex: 1;
-      min-width: 180px;
-      max-width: 320px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.86rem;
-      outline: none;
-    }
-
-    .global-search:focus { border-color: var(--accent); }
-    .global-search::placeholder { color: var(--muted); }
-
-    .nav-bar {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 14px 10px;
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .nav-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .nav-btn.active {
-      background: var(--accent);
-      color: #052e16;
-      border-color: var(--accent);
-    }
-
-    main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 14px 52px;
-    }
-
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .club-logo {
-      width: 20px;
-      height: 20px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .club-logo-lg {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .player-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      flex-shrink: 0;
-    }
-
-    .player-photo-lg {
-      width: 92px;
-      height: 92px;
-      border-radius: 16px;
-      object-fit: cover;
-      object-position: top;
-      border: 2px solid var(--accent);
-      background: var(--surface-2);
-      flex-shrink: 0;
-    }
-
-    .match-strip {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 8px;
-      margin-bottom: 18px;
-    }
-
-    .match-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      min-width: 205px;
-      flex-shrink: 0;
-      text-align: left;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .match-pill:hover { border-color: var(--accent); }
-
-    .pill-team {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .pill-team-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill-ft {
-      font-size: 0.72rem;
-      color: var(--accent);
-      font-weight: 800;
-      margin-top: 4px;
-      display: block;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
 
-    .filter-pill {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 0.88rem;
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    .filter-pill.active {
-      background: rgba(34, 197, 94, 0.16);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .lead-card {
+    select {
       background: var(--surface);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 22px;
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    @media (min-width: 760px) {
-      .lead-card { grid-template-columns: 1.2fr 1fr; }
-    }
-
-    .lead-media {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-      background: #0b1220;
-    }
-
-    @media (min-width: 760px) {
-      .lead-media { height: 100%; min-height: 260px; }
-    }
-
-    .lead-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 9px;
-    }
-
-    .lead-body h1 {
-      margin: 0;
-      font-size: 1.45rem;
-      line-height: 1.2;
-    }
-
-    .lead-body p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .section-title {
-      font-size: 1.15rem;
-      margin: 0 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-title::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 17px;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-media {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      display: block;
-      background: #0b1220;
-    }
-
-    .shop-media {
-      width: 100%;
-      height: 175px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .shop-media svg {
-      width: 118px;
-      height: 118px;
-    }
-
-    .card-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 7px;
-    }
-
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tag {
-      display: inline-block;
-      width: fit-content;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      background: rgba(34, 197, 94, 0.14);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .tag-gold {
-      color: #fde047;
-      background: rgba(234, 179, 8, 0.16);
-    }
-
-    .tag-uefa {
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.16);
-    }
-
-    .read-time {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .card h3 { margin: 0; font-size: 1.04rem; line-height: 1.3; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 4px;
+      padding: 8px 12px;
+      font-weight: 600;
     }
 
     .btn {
       background: var(--accent);
       color: #052e16;
       border: none;
-      border-radius: 8px;
       padding: 8px 13px;
       font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      width: fit-content;
     }
-
-    .btn:hover { background: var(--accent-dark); color: #fff; }
 
     .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-weight: 600;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .btn-ghost.saved {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .btn-secondary {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 13px;
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-      margin-bottom: 14px;
-    }
-
-    .fav-select {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.84rem;
+      padding: 8px 12px;
       font-weight: 600;
     }
 
-    .fixture-list { display: grid; gap: 10px; }
-
-    .fixture-item {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .fixture-item:hover { border-color: var(--accent); }
-
-    .upcoming-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .upcoming-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .prob-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .prob-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 700;
+    .status {
+      font-size: 0.85rem;
       color: var(--muted);
+      margin-bottom: 12px;
     }
 
-    .prob-bar {
-      display: flex;
-      height: 7px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: var(--surface-2);
-    }
-
-    .prob-home { background: var(--accent); }
-    .prob-draw { background: #64748b; }
-    .prob-away { background: var(--ucl); }
-
-    .fixture-teams {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .team-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .fixture-score {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 3px;
-      font-weight: 900;
-      font-size: 0.98rem;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .fixture-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .kickoff-badge {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 2px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .clubs-grid {
+    .board {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-    }
-
-    .club-tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 7px;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .club-tile:hover { border-color: var(--accent); }
-    .club-tile strong { font-size: 0.86rem; line-height: 1.2; }
-    .club-tile span { font-size: 0.74rem; color: var(--muted); }
-
-    .stats-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 20px;
-    }
-
-    .leader-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .leader-row.clickable-row {
-      cursor: pointer;
-      border-radius: 8px;
-    }
-
-    .leader-row.clickable-row:hover {
-      background: var(--surface-2);
-    }
-
-    .leader-row:last-child { border-bottom: none; }
-
-    .leader-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .leader-rank {
-      width: 20px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--muted);
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .leader-info {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .leader-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .leader-club {
-      font-size: 0.76rem;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .leader-val {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .awards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
+      gap: 8px;
       margin-bottom: 18px;
     }
 
-    .award-card {
+    .tier-row {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      min-height: 68px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .award-card h3 {
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    .award-card p {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .xi-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .pitch-board {
-      background: linear-gradient(180deg, #14532d 0%, #166534 50%, #14532d 100%);
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      border-radius: 14px;
-      padding: 16px 12px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .pitch-line {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-      gap: 10px;
-      justify-items: center;
-    }
-
-    .pitch-slot {
-      width: 100%;
-      max-width: 170px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 10px;
-      padding: 8px;
+      overflow: hidden;
+    }
+
+    .tier-label {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .pitch-pos {
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-
-    .pitch-input {
-      width: 100%;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 7px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .trivia-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .trivia-options {
-      display: grid;
-      gap: 9px;
-      margin: 12px 0;
-    }
-
-    .trivia-opt {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 13px;
-      text-align: left;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .trivia-opt:hover { border-color: var(--accent); }
-    .trivia-opt.correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.18); color: #86efac; }
-    .trivia-opt.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
-
-    .detail-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .player-hero {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .player-hero-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .player-hero-meta h2 {
-      margin: 0;
-      font-size: 1.3rem;
-    }
-
-    .player-club-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .match-hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      gap: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 10px;
-      margin: 12px 0 16px;
-      flex-wrap: wrap;
-    }
-
-    .match-hero-team {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      min-width: 105px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .match-hero-score {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 9px;
-      margin: 14px 0;
-    }
-
-    .stat-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .stat-box small {
-      display: block;
-      color: var(--muted);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-    }
-
-    .stat-box strong {
-      font-size: 1.1rem;
-      color: var(--text);
-    }
-
-    .form-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin: 10px 0 14px;
-      flex-wrap: wrap;
-    }
-
-    .form-pill {
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      font-size: 0.74rem;
+      font-size: 1.15rem;
       font-weight: 900;
+      color: #0b1120;
+      user-select: none;
     }
 
-    .form-w { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
-    .form-d { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid #64748b; }
-    .form-l { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+    .tier-S { background: #f87171; }
+    .tier-A { background: #fb923c; }
+    .tier-B { background: #facc15; }
+    .tier-C { background: #4ade80; }
+    .tier-D { background: #38bdf8; }
+    .tier-F { background: #c084fc; }
 
-    .events-list {
-      list-style: none;
-      margin: 8px 0 16px;
-      padding: 0;
-      display: grid;
-      gap: 6px;
-    }
-
-    .events-list li {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 0.86rem;
-    }
-
-    .facts-list {
-      margin: 10px 0 16px;
-      padding-left: 18px;
-      display: grid;
-      gap: 7px;
-      font-size: 0.92rem;
-    }
-
-    .article-img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin: 10px 0 16px;
-      display: block;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-
-    th, td {
-      padding: 7px 3px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.76rem;
-      white-space: nowrap;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      font-weight: 800;
-    }
-
-    th:nth-child(1), td:nth-child(1) { width: 28px; }
-    th:nth-child(2), td:nth-child(2) { width: 38%; text-align: left; overflow: hidden; text-overflow: ellipsis; }
-    th:nth-child(3), td:nth-child(3) { width: 24px; }
-    th:nth-child(4), td:nth-child(4) { width: 24px; }
-    th:nth-child(5), td:nth-child(5) { width: 24px; }
-    th:nth-child(6), td:nth-child(6) { width: 24px; }
-    th:nth-child(7), td:nth-child(7) { width: 34px; }
-    th:nth-child(8), td:nth-child(8) { width: 32px; font-weight: 900; color: var(--accent); }
-
-    .pos-ucl { border-left: 3px solid var(--ucl); }
-    .pos-uel { border-left: 3px solid var(--uel); }
-    .pos-rel { border-left: 3px solid var(--rel); }
-
-    .club-cell {
+    .tier-items {
+      padding: 8px;
       display: flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 700;
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    .club-cell span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .club-cell .club-logo {
-      width: 16px;
-      height: 16px;
-    }
-
-    .legend {
-      display: flex;
-      gap: 14px;
       flex-wrap: wrap;
-      font-size: 0.76rem;
+      gap: 7px;
+      align-items: center;
+      align-content: flex-start;
+    }
+
+    .pool-box {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .pool-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .pool-box .chip { background: var(--surface); }
+
+    .chip.selected {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .hint {
+      font-size: 0.82rem;
       color: var(--muted);
       margin-top: 10px;
     }
-
-    .legend i {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      margin-right: 5px;
-      vertical-align: middle;
-    }
-
-    @media (min-width: 640px) {
-      th, td { padding: 10px 8px; font-size: 0.9rem; }
-      th { font-size: 0.76rem; }
-      th:nth-child(1), td:nth-child(1) { width: 42px; }
-      th:nth-child(3), td:nth-child(3),
-      th:nth-child(4), td:nth-child(4),
-      th:nth-child(5), td:nth-child(5),
-      th:nth-child(6), td:nth-child(6) { width: 46px; }
-      th:nth-child(7), td:nth-child(7) { width: 58px; }
-      th:nth-child(8), td:nth-child(8) { width: 56px; }
-      .club-cell { gap: 8px; }
-      .club-cell .club-logo { width: 21px; height: 21px; }
-    }
-
-    .note { color: var(--muted); font-size: 0.84rem; margin-top: 10px; }
-    .empty-msg { color: var(--muted); font-size: 0.92rem; padding: 12px 0; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="topbar">
-      <a class="brand" href="#home" data-nav="home">FOOTBALL <span>CENTRAL</span></a>
-      <input id="global-search" class="global-search" type="search" placeholder="Search teams, players, scores..." />
+  <div class="wrap">
+    <header>
+      <h1>TIER <span>MAKER</span></h1>
+      <span id="counter" class="status" style="margin:0;">0 / 0 ranked</span>
+    </header>
+
+    <div class="controls">
+      <select id="topic-select" aria-label="Choose topic"></select>
+      <button id="unplace-btn" class="btn-ghost" type="button">Move Selected to Pool</button>
+      <button id="reset-btn" class="btn" type="button">Reset Topic</button>
     </div>
-    <nav class="nav-bar" aria-label="Primary Navigation">
-      <button class="nav-btn active" type="button" data-nav="home">Home</button>
-      <button class="nav-btn" type="button" data-nav="fixtures">Scores</button>
-      <button class="nav-btn" type="button" data-nav="upcoming">Upcoming (MW19)</button>
-      <button class="nav-btn" type="button" data-nav="table">Table</button>
-      <button class="nav-btn" type="button" data-nav="clubs">Clubs</button>
-      <button class="nav-btn" type="button" data-nav="stats">Stats</button>
-      <button class="nav-btn" type="button" data-nav="predictions">Predictions</button>
-      <button class="nav-btn" type="button" data-nav="shop">Shop</button>
-      <button class="nav-btn" type="button" data-nav="uefa">UEFA</button>
-      <button class="nav-btn" type="button" data-nav="awards">Awards</button>
-      <button class="nav-btn" type="button" data-nav="xi">XI Builder</button>
-      <button class="nav-btn" type="button" data-nav="trivia">Trivia</button>
-      <button class="nav-btn" type="button" data-nav="saved">Saved</button>
-      <button class="nav-btn" type="button" data-nav="news">News</button>
-      <button class="nav-btn" type="button" data-nav="liverpool">Liverpool</button>
-      <button class="nav-btn" type="button" data-nav="transfers">Transfers</button>
-      <button class="nav-btn" type="button" data-nav="analysis">Analysis</button>
-    </nav>
-  </header>
 
-  <main>
-    <section id="view-home" class="view active">
-      <div id="match-strip" class="match-strip"></div>
-      <div id="lead-story"></div>
-      <h2 class="section-title">Latest Stories</h2>
-      <div class="filter-row" id="home-comp-filters">
-        <button class="filter-pill active" type="button" data-comp="all">All</button>
-        <button class="filter-pill" type="button" data-comp="Premier League">Premier League</button>
-        <button class="filter-pill" type="button" data-comp="UEFA">UEFA</button>
-        <button class="filter-pill" type="button" data-comp="Ballon d'Or">Ballon d'Or</button>
-      </div>
-      <div id="home-cards" class="cards-grid"></div>
+    <div id="status" class="status">Tap an item below, then tap any tier row to place it.</div>
 
-      <div class="detail-box" style="margin-top:20px;">
-        <span class="tag">Weekly Digest Demo</span>
-        <h3 style="margin:8px 0 6px;">Get Matchweek Previews &amp; Top Stats</h3>
-        <p class="note" style="margin:0 0 12px;">Preview layout for a future fan digest (local demo only — no personal details are sent or saved).</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="digest-input" class="global-search" type="text" placeholder="Demo nickname (optional)" style="max-width:260px;" />
-          <button id="digest-btn" class="btn" type="button">Preview Signup</button>
-        </div>
-        <p id="digest-msg" class="note"></p>
-      </div>
-    </section>
+    <div id="board" class="board"></div>
 
-    <section id="view-fixtures" class="view">
-      <div class="meta-row" style="margin-bottom:12px;">
-        <h2 class="section-title" style="margin:0;">Matchweek 18 Scores</h2>
-        <span class="live-pill"><span class="live-dot"></span><span id="prem-live-status">Matchday Feed Ready</span></span>
-      </div>
-      <div class="filter-row" id="day-filters">
-        <button class="filter-pill active" type="button" data-day="all">All (10)</button>
-        <button class="filter-pill" type="button" data-day="wed">Wed 30 Dec (7)</button>
-        <button class="filter-pill" type="button" data-day="tue">Tue 29 Dec (3)</button>
-      </div>
-      <div id="fixtures-list" class="fixture-list"></div>
-      <p class="note">Tap any match for venue info, match events, table context, and related stories.</p>
-    </section>
+    <div class="pool-box">
+      <div class="pool-title">Unranked Items</div>
+      <div id="pool" class="tier-items" style="padding:0;"></div>
+    </div>
 
-    <section id="view-upcoming" class="view">
-      <h2 class="section-title">Matchweek 19 Fixtures (Jan 1–3, 2027)</h2>
-      <div id="upcoming-list" class="fixture-list"></div>
-      <p class="note">Confirmed 2026–27 Premier League Matchweek 19 schedule (GMT). Win probabilities via Forza Football market odds.</p>
-    </section>
+    <p class="hint">Tip: Add new lists anytime inside <code>TOPICS</code> in the script. Everything saves locally in your browser.</p>
+  </div>
 
-    <section id="view-table" class="view">
-      <div class="meta-row" style="margin-bottom:12px;">
-        <h2 class="section-title" style="margin:0;">Premier League Table</h2>
-        <button id="prem-refresh-btn" class="btn-ghost" type="button">Refresh Standings</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Club</th>
-              <th>P</th>
-              <th>W</th>
-              <th>D</th>
-              <th>L</th>
-              <th>GD</th>
-              <th>Pts</th>
-            </tr>
-          </thead>
-          <tbody id="table-body"></tbody>
-        </table>
-      </div>
-      <div class="legend">
-        <span><i style="background: var(--ucl);"></i>Champions League</span>
-        <span><i style="background: var(--uel);"></i>Europa League</span>
-        <span><i style="background: var(--rel);"></i>Relegation</span>
-      </div>
-      <p id="prem-updated-note" class="note">Premier League standings view. Tap any club to view form and stats.</p>
-    </section>
+  <script>
+    const TIERS = ["S", "A", "B", "C", "D", "F"];
+    const STORAGE_KEY = "tier_maker_v1";
 
-    <section id="view-clubs" class="view">
-      <h2 class="section-title">Premier League Clubs</h2>
-      <div id="clubs-grid" class="clubs-grid"></div>
-    </section>
-
-    <section id="view-stats" class="view">
-      <h2 class="section-title">Top Scorers (Golden Boot)</h2>
-      <div id="scorers-list" class="stats-card"></div>
-
-      <h2 class="section-title">Top Assists (Playmakers)</h2>
-      <div id="assists-list" class="stats-card"></div>
-      <p class="note">2026–27 Premier League stats via premierleague.com and FotMob. Tap any player to view goals, assists, and total goal contributions.</p>
-    </section>
-
-    <section id="view-predictions" class="view">
-      <h2 class="section-title">Matchweek 19 Score Predictions</h2>
-      <p class="note">Predict exact scores for the upcoming round. Your picks save locally in this browser.</p>
-      <div id="predictions-list" class="fixture-list" style="margin-top:12px;"></div>
-    </section>
-
-    <section id="view-shop" class="view">
-      <div class="meta-row" style="margin-bottom:12px;">
-        <h2 class="section-title" style="margin:0;">Football Central Fan Shop (Demo)</h2>
-        <span class="tag" id="cart-badge">Cart: 0 items</span>
-      </div>
-      <div id="shop-grid" class="cards-grid"></div>
-      <div class="detail-box" style="margin-top:8px;">
-        <div class="meta-row" style="margin-bottom:10px;">
-          <h3 style="margin:0;">Your Demo Cart</h3>
-          <button id="clear-cart-btn" class="btn-ghost" type="button">Clear Cart</button>
-        </div>
-        <div id="cart-items-list"></div>
-        <div id="cart-total" style="margin-top:10px;font-weight:800;color:var(--accent);"></div>
-      </div>
-      <p class="note">Demo showcase only — no real checkout or payments are active on this page.</p>
-    </section>
-
-    <section id="view-player" class="view">
-      <button id="player-back-btn" class="btn-secondary" type="button">&larr; Back</button>
-      <div id="player-content" class="detail-box"></div>
-    </section>
-
-    <section id="view-uefa" class="view">
-      <h2 class="section-title">UEFA Champions League Table (2026–27 League Phase)</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Club</th>
-              <th>P</th>
-              <th>W</th>
-              <th>D</th>
-              <th>L</th>
-              <th>GD</th>
-              <th>Pts</th>
-            </tr>
-          </thead>
-          <tbody id="ucl-table-body"></tbody>
-        </table>
-      </div>
-      <div class="legend">
-        <span><i style="background: var(--ucl);"></i>Top 8 (Round of 16)</span>
-        <span><i style="background: var(--uel);"></i>9–24 (Play-offs)</span>
-        <span><i style="background: var(--rel);"></i>25–36 (Eliminated)</span>
-      </div>
-      <p class="note">After Matchday 6. Tap any UCL team to view its league standing and Last 5 form.</p>
-
-      <h2 class="section-title" style="margin-top:22px;">UEFA Competitions Hub</h2>
-      <div id="uefa-overview" class="awards-grid"></div>
-      <h2 class="section-title">European Format &amp; Trophy Archive</h2>
-      <div id="uefa-list" class="stats-card"></div>
-      <p class="note">UEFA Champions League, Europa League, Conference League, and Women's Champions League overview.</p>
-    </section>
-
-    <section id="view-awards" class="view">
-      <h2 class="section-title">Ballon d'Or Awards Hub</h2>
-      <div id="awards-grid" class="awards-grid"></div>
-      <h2 class="section-title">Ballon d'Or History &amp; Records</h2>
-      <div id="awards-records" class="stats-card"></div>
-      <p class="note">Major honours overview covering Men's &amp; Women's Ballon d'Or, Kopa Trophy, and Yashin Trophy.</p>
-    </section>
-
-    <section id="view-xi" class="view">
-      <h2 class="section-title">All-Time XI Squad Builder</h2>
-      <div class="detail-box">
-        <div class="xi-toolbar">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <label for="xi-formation" class="read-time" style="font-weight:700;">Formation:</label>
-            <select id="xi-formation" class="fav-select">
-              <option value="4-3-3">4-3-3</option>
-              <option value="4-4-2">4-4-2</option>
-              <option value="3-5-2">3-5-2</option>
-            </select>
-          </div>
-          <button id="xi-clear-btn" class="btn-ghost" type="button">Clear Squad</button>
-        </div>
-        <div id="xi-pitch" class="pitch-board"></div>
-      </div>
-      <p class="note">Your players and formation save automatically in this browser.</p>
-    </section>
-
-    <section id="view-trivia" class="view">
-      <h2 class="section-title">Football Trivia Quiz</h2>
-      <div class="filter-row" id="trivia-comp-filters">
-        <button class="filter-pill active" type="button" data-tcomp="all">All</button>
-        <button class="filter-pill" type="button" data-tcomp="Premier League">Premier League</button>
-        <button class="filter-pill" type="button" data-tcomp="UEFA">UEFA</button>
-        <button class="filter-pill" type="button" data-tcomp="Ballon d'Or">Ballon d'Or</button>
-      </div>
-      <div id="trivia-box" class="detail-box"></div>
-    </section>
-
-    <section id="view-saved" class="view">
-      <h2 class="section-title">Saved Reading List</h2>
-      <div id="saved-cards" class="cards-grid"></div>
-    </section>
-
-    <section id="view-club" class="view">
-      <button id="club-back-btn" class="btn-secondary" type="button">&larr; Back</button>
-      <div id="club-content" class="detail-box"></div>
-    </section>
-
-    <section id="view-news" class="view">
-      <h2 class="section-title">Football News</h2>
-      <div class="filter-row" id="news-comp-filters">
-        <button class="filter-pill active" type="button" data-ncomp="all">All</button>
-        <button class="filter-pill" type="button" data-ncomp="Premier League">Premier League</button>
-        <button class="filter-pill" type="button" data-ncomp="UEFA">UEFA</button>
-        <button class="filter-pill" type="button" data-ncomp="Ballon d'Or">Ballon d'Or</button>
-      </div>
-      <div id="news-cards" class="cards-grid"></div>
-    </section>
-
-    <section id="view-liverpool" class="view">
-      <h2 class="section-title">Liverpool Hub</h2>
-      <div id="liverpool-cards" class="cards-grid"></div>
-    </section>
-
-    <section id="view-transfers" class="view">
-      <h2 class="section-title">Transfers</h2>
-      <div id="transfers-cards" class="cards-grid"></div>
-    </section>
-
-    <section id="view-analysis" class="view">
-      <h2 class="section-title">Tactical &amp; Game Analysis</h2>
-      <div id="analysis-cards" class="cards-grid"></div>
-    </section>
-
-    <section id="view-search" class="view">
-      <h2 class="section-title" id="search-title">Search Results</h2>
-      <div id="search-results"></div>
-    </section>
-
-    <section id="view-article" class="view">
-      <button id="back-btn" class="btn-secondary" type="button">&larr; Back</button>
-      <article id="article-content" class="detail-box"></article>
-    </section>
-
-    <section id="view-match" class="view">
-      <button id="match-back-btn" class="btn-secondary" type="button">&larr; Back</button>
-      <div id="match-content" class="detail-box"></div>
-    </section>
-  </main>
-   <script>
-    const TEAM_LOGOS = {
-      "Arsenal": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4us2nCgl6kgZc0t3hpW75Q_500x500.png",
-      "Aston Villa": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/uyNNelfnFvCEnsLrUL-j2Q_500x500.png",
-      "AFC Bournemouth": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/IcOt-hrK04B-RlRwI3R0yA_500x500.png",
-      "Brentford": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/QOUce0WQBYqnkSmN6_TxGA_500x500.png",
-      "Brighton & Hove Albion": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/EKIe0e-ZIphOcfQAwsuEEQ_500x500.png",
-      "Chelsea": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/fhBITrIlbQxhVB6IjxUO6Q_500x500.png",
-      "Coventry City": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/KHpmY4tIwqiutl8Cfl0MAw_500x500.png",
-      "Crystal Palace": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/8piQOzndGmApKYTcvyN9vA_500x500.png",
-      "Everton": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/C3J47ea36cMBc4XPbp9aaA_500x500.png",
-      "Fulham": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Gh7_5p3n364p4vxeM8FhNg_500x500.png",
-      "Hull City": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/riiyZbb1JHuFQgZ3831jUQ_500x500.png",
-      "Ipswich Town": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/56vquJBk5U16Dng7txLXCw_500x500.png",
-      "Leeds United": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/5dqfOKpjjW6EwTAx_FysKQ_500x500.png",
-      "Liverpool": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/nGfV05dipbAc7zzojivKew_500x500.png",
-      "Manchester City": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/z44l-a0W1v5FmgPnemV6Xw_500x500.png",
-      "Manchester United": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/udQ6ns69PctCv143h-GeYw_500x500.png",
-      "Newcastle United": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/96CcNNQ0AYDAbssP0V9LuQ_500x500.png",
-      "Nottingham Forest": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Zr6FbE-8pDH7UBpWCO8U9A_500x500.png",
-      "Sunderland": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/CQFeTfHrtxqgr3VKWtTwfA_500x500.png",
-      "Tottenham Hotspur": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/k3Q_mKE98Dnohrcea0JFgQ_500x500.png"
-    };
-
-    const SHORT_NAMES = {
-      "Brighton & Hove Albion": "Brighton",
-      "Tottenham Hotspur": "Tottenham",
-      "Manchester City": "Man City",
-      "Manchester United": "Man Utd",
-      "Newcastle United": "Newcastle",
-      "Nottingham Forest": "Nott'm Forest",
-      "AFC Bournemouth": "Bournemouth",
-      "Crystal Palace": "Palace",
-      "Coventry City": "Coventry",
-      "Ipswich Town": "Ipswich",
-      "Leeds United": "Leeds",
-      "Aston Villa": "Aston Villa",
-      "Hull City": "Hull",
-      "Paris Saint-Germain": "PSG",
-      "Borussia Dortmund": "Dortmund",
-      "Sporting CP": "Sporting",
-      "Club Brugge": "Club Brugge",
-      "Atlético Madrid": "Atlético",
-      "Shakhtar Donetsk": "Shakhtar",
-      "VfB Stuttgart": "Stuttgart",
-      "Bodø/Glimt": "Bodø/Glimt",
-      "Slavia Prague": "Slavia Praha",
-      "AEK Athens": "AEK Athens",
-      "Slovan Bratislava": "Slovan"
-    };
-
-    const TEAM_FORM = {
-      "Arsenal": ["W", "W", "D", "W", "W"],
-      "Manchester City": ["D", "W", "W", "L", "D"],
-      "Brighton & Hove Albion": ["D", "W", "L", "W", "W"],
-      "Liverpool": ["W", "D", "W", "W", "L"],
-      "Leeds United": ["W", "W", "D", "L", "W"],
-      "Brentford": ["W", "D", "W", "D", "W"],
-      "Chelsea": ["W", "L", "W", "W", "L"],
-      "Aston Villa": ["L", "W", "D", "W", "W"],
-      "Newcastle United": ["D", "L", "W", "D", "W"],
-      "AFC Bournemouth": ["W", "D", "L", "W", "D"],
-      "Hull City": ["L", "D", "W", "L", "W"],
-      "Tottenham Hotspur": ["D", "L", "W", "D", "L"],
-      "Nottingham Forest": ["D", "L", "D", "W", "L"],
-      "Everton": ["D", "W", "L", "D", "L"],
-      "Manchester United": ["W", "W", "L", "L", "D"],
-      "Sunderland": ["L", "W", "D", "L", "D"],
-      "Coventry City": ["L", "L", "W", "L", "L"],
-      "Fulham": ["L", "D", "L", "D", "L"],
-      "Crystal Palace": ["L", "L", "D", "L", "W"],
-      "Ipswich Town": ["L", "L", "L", "D", "L"],
-      "Real Madrid": ["W", "W", "W", "W", "W"],
-      "Barcelona": ["W", "L", "W", "W", "W"],
-      "Paris Saint-Germain": ["W", "W", "W", "D", "D"],
-      "Como": ["L", "W", "W", "W", "D"],
-      "Real Betis": ["W", "W", "L", "W", "D"],
-      "Borussia Dortmund": ["L", "W", "W", "D", "W"],
-      "Sporting CP": ["W", "L", "W", "D", "D"],
-      "Galatasaray": ["L", "W", "W", "W", "D"],
-      "Inter": ["L", "W", "W", "W", "L"],
-      "Porto": ["L", "L", "W", "W", "W"],
-      "Club Brugge": ["W", "W", "W", "L", "L"],
-      "Villarreal": ["W", "L", "L", "W", "W"],
-      "Fenerbahçe": ["L", "D", "W", "W", "D"],
-      "Bayern Munich": ["D", "D", "W", "L", "L"],
-      "Atlético Madrid": ["W", "D", "L", "W", "D"],
-      "Shakhtar Donetsk": ["W", "L", "L", "L", "W"],
-      "LASK": ["L", "W", "W", "L", "D"],
-      "VfB Stuttgart": ["W", "D", "L", "L", "L"],
-      "Viking": ["D", "L", "W", "L", "W"],
-      "Napoli": ["L", "W", "L", "D", "W"],
-      "RB Leipzig": ["W", "L", "L", "W", "D"],
-      "Lille": ["L", "L", "D", "W", "W"],
-      "Bodø/Glimt": ["W", "L", "D", "W", "L"],
-      "Roma": ["L", "W", "L", "D", "D"],
-      "Lens": ["L", "L", "L", "L", "W"],
-      "PSV": ["L", "W", "L", "L", "D"],
-      "Slavia Prague": ["L", "D", "L", "L", "W"],
-      "AEK Athens": ["L", "L", "L", "L", "D"],
-      "Feyenoord": ["W", "L", "L", "L", "L"],
-      "Sabah": ["W", "L", "L", "L", "L"],
-      "Slovan Bratislava": ["L", "L", "L", "L", "L"]
-    };
-
-    const UCL_TABLE = [
-      { pos: 1, club: "Real Madrid", p: 6, w: 6, d: 0, l: 0, gd: "+12", pts: 18, league: "La Liga (Spain)" },
-      { pos: 2, club: "Barcelona", p: 6, w: 5, d: 0, l: 1, gd: "+12", pts: 15, league: "La Liga (Spain)" },
-      { pos: 3, club: "Paris Saint-Germain", p: 6, w: 4, d: 2, l: 0, gd: "+15", pts: 14, league: "Ligue 1 (France)" },
-      { pos: 4, club: "Como", p: 6, w: 4, d: 1, l: 1, gd: "+14", pts: 13, league: "Serie A (Italy)" },
-      { pos: 5, club: "Real Betis", p: 6, w: 4, d: 1, l: 1, gd: "+4", pts: 13, league: "La Liga (Spain)" },
-      { pos: 6, club: "Borussia Dortmund", p: 6, w: 4, d: 1, l: 1, gd: "+3", pts: 13, league: "Bundesliga (Germany)" },
-      { pos: 7, club: "Liverpool", p: 6, w: 4, d: 0, l: 2, gd: "+6", pts: 12, league: "Premier League" },
-      { pos: 8, club: "Sporting CP", p: 6, w: 3, d: 2, l: 1, gd: "+4", pts: 11, league: "Primeira Liga (Portugal)" },
-      { pos: 9, club: "Arsenal", p: 6, w: 3, d: 2, l: 1, gd: "+3", pts: 11, league: "Premier League" },
-      { pos: 10, club: "Aston Villa", p: 6, w: 3, d: 1, l: 2, gd: "+5", pts: 10, league: "Premier League" },
-      { pos: 11, club: "Manchester City", p: 6, w: 3, d: 1, l: 2, gd: "+4", pts: 10, league: "Premier League" },
-      { pos: 12, club: "Galatasaray", p: 6, w: 3, d: 1, l: 2, gd: "0", pts: 10, league: "Süper Lig (Türkiye)" },
-      { pos: 13, club: "Inter", p: 6, w: 3, d: 0, l: 3, gd: "+3", pts: 9, league: "Serie A (Italy)" },
-      { pos: 14, club: "Porto", p: 6, w: 3, d: 0, l: 3, gd: "+1", pts: 9, league: "Primeira Liga (Portugal)" },
-      { pos: 15, club: "Club Brugge", p: 6, w: 3, d: 0, l: 3, gd: "0", pts: 9, league: "Belgian Pro League" },
-      { pos: 16, club: "Villarreal", p: 6, w: 3, d: 0, l: 3, gd: "-3", pts: 9, league: "La Liga (Spain)" },
-      { pos: 17, club: "Fenerbahçe", p: 6, w: 2, d: 3, l: 1, gd: "-4", pts: 9, league: "Süper Lig (Türkiye)" },
-      { pos: 18, club: "Bayern Munich", p: 6, w: 2, d: 2, l: 2, gd: "+4", pts: 8, league: "Bundesliga (Germany)" },
-      { pos: 19, club: "Atlético Madrid", p: 6, w: 2, d: 2, l: 2, gd: "+1", pts: 8, league: "La Liga (Spain)" },
-      { pos: 20, club: "Manchester United", p: 6, w: 2, d: 2, l: 2, gd: "0", pts: 8, league: "Premier League" },
-      { pos: 21, club: "Shakhtar Donetsk", p: 6, w: 2, d: 1, l: 3, gd: "+2", pts: 7, league: "Ukrainian Premier League" },
-      { pos: 22, club: "LASK", p: 6, w: 2, d: 1, l: 3, gd: "0", pts: 7, league: "Austrian Bundesliga" },
-      { pos: 23, club: "VfB Stuttgart", p: 6, w: 2, d: 1, l: 3, gd: "0", pts: 7, league: "Bundesliga (Germany)" },
-      { pos: 24, club: "Viking", p: 6, w: 2, d: 1, l: 3, gd: "-2", pts: 7, league: "Eliteserien (Norway)" },
-      { pos: 25, club: "Napoli", p: 6, w: 2, d: 1, l: 3, gd: "-4", pts: 7, league: "Serie A (Italy)" },
-      { pos: 26, club: "RB Leipzig", p: 6, w: 2, d: 1, l: 3, gd: "-4", pts: 7, league: "Bundesliga (Germany)" },
-      { pos: 27, club: "Lille", p: 6, w: 2, d: 1, l: 3, gd: "-4", pts: 7, league: "Ligue 1 (France)" },
-      { pos: 28, club: "Bodø/Glimt", p: 6, w: 2, d: 1, l: 3, gd: "-8", pts: 7, league: "Eliteserien (Norway)" },
-      { pos: 29, club: "Roma", p: 6, w: 1, d: 3, l: 2, gd: "+2", pts: 6, league: "Serie A (Italy)" },
-      { pos: 30, club: "Lens", p: 6, w: 2, d: 0, l: 4, gd: "-10", pts: 6, league: "Ligue 1 (France)" },
-      { pos: 31, club: "PSV", p: 6, w: 1, d: 2, l: 3, gd: "-5", pts: 5, league: "Eredivisie (Netherlands)" },
-      { pos: 32, club: "Slavia Prague", p: 6, w: 1, d: 1, l: 4, gd: "-3", pts: 4, league: "Czech First League" },
-      { pos: 33, club: "AEK Athens", p: 6, w: 1, d: 1, l: 4, gd: "-7", pts: 4, league: "Super League Greece" },
-      { pos: 34, club: "Feyenoord", p: 6, w: 1, d: 0, l: 5, gd: "-9", pts: 3, league: "Eredivisie (Netherlands)" },
-      { pos: 35, club: "Sabah", p: 6, w: 1, d: 0, l: 5, gd: "-11", pts: 3, league: "Azerbaijan Premier League" },
-      { pos: 36, club: "Slovan Bratislava", p: 6, w: 0, d: 0, l: 6, gd: "-21", pts: 0, league: "Slovak First Football League" }
-    ];
-
-    const PLAYER_PHOTOS = {
-      "Erling Haaland": "https://www.mancity.com/meta/media/gswbvotm/erling-haaland-electric-bl.png",
-      "Dominic Calvert-Lewin": "https://images.ctfassets.net/phva2knh4vy5/2H0c0yErhXKuYkF0lIGUOA/08225b26a58cfb1ad0bed5d41b8be8c8/Player_Profile_Dominic_Calvert-Lewin.png",
-      "Nicolas Jackson": "https://static.independent.co.uk/2026/10/24/14/2026-10-24T121910Z_236828696_UP1EMAO0WIA66_RTRMADP_3_SOCCER-ENGLAND-AVL-MCI.JPG",
-      "Harvey Barnes": "https://contentfulproxy.stadion.io/9ec6988xevcz/2FqhnzsbrFn9omYM7vBj8Y/9c5c359ee1407fd108a0ead0c05e1943/harvey-barnes.jpg?fm=webp&fit=fill&f=top&w=1600&h=900",
-      "João Pedro": "https://img.chelseafc.com/image/upload/f_auto,w_1440,c_fill,g_faces,dpr_2.0,q_90/editorial/news/2026/12/28/GettyImages-2311895743.jpg",
-      "Alysson": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTG6t7vNbgWZoSJnvBnOmrNOqe8aMKm2IR3BHEyAXoVJeAvHvf7ia3m1leotaraHW_3sN20UQ42LCHHmCk",
-      "Johan Manzambi": "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTIliOOsuEHyYqCYtSku0zSlhLvoXicL5u3JyoSs-7iVmyMfmk_MY-YT8CyRr4BHuEZ-GkNJ7qE8fyIFYM",
-      "Maxim De Cuyper": "https://cmscdnus.yinzcam.com/Toolbox/fa/FA_BHA/De%20Cuyper.png?__w=475&__h=500",
-      "Joško Gvardiol": "https://www.mancity.com/meta/media/5mifkhls/josko-gvardiol-elec-bl.png",
-      "Declan Rice": "https://cdn.media.amplience.net/i/ArsenalDirect/Rice_2026_sbp?fmt=jpg&$sbp-page-heroimage-small-6024$",
-      "Florian Wirtz": "https://img.uefa.com/imgml/TP/players/1/2027/cutoff/250139445.webp"
-    };
-
-    const PLAYER_SEASON_STATS = {
-      "Erling Haaland": { club: "Manchester City", role: "Forward", goals: 16, assists: 1 },
-      "Dominic Calvert-Lewin": { club: "Leeds United", role: "Forward", goals: 11, assists: 1 },
-      "Nicolas Jackson": { club: "Aston Villa", role: "Forward", goals: 10, assists: 1 },
-      "Harvey Barnes": { club: "Newcastle United", role: "Winger", goals: 8, assists: 5 },
-      "João Pedro": { club: "Chelsea", role: "Forward", goals: 8, assists: 4 },
-      "Alysson": { club: "Aston Villa", role: "Forward", goals: 8, assists: 0 },
-      "Johan Manzambi": { club: "Aston Villa", role: "Midfielder", goals: 3, assists: 8 },
-      "Maxim De Cuyper": { club: "Brighton & Hove Albion", role: "Defender", goals: 2, assists: 6 },
-      "Joško Gvardiol": { club: "Manchester City", role: "Defender", goals: 1, assists: 6 },
-      "Declan Rice": { club: "Arsenal", role: "Midfielder", goals: 0, assists: 6 },
-      "Florian Wirtz": { club: "Liverpool", role: "Midfielder", goals: 6, assists: 6 }
-    };
-
-    const TOP_SCORERS = [
-      { player: "Erling Haaland", club: "Manchester City", goals: 16 },
-      { player: "Dominic Calvert-Lewin", club: "Leeds United", goals: 11 },
-      { player: "Nicolas Jackson", club: "Aston Villa", goals: 10 },
-      { player: "Harvey Barnes", club: "Newcastle United", goals: 8 },
-      { player: "João Pedro", club: "Chelsea", goals: 8 },
-      { player: "Alysson", club: "Aston Villa", goals: 8 }
-    ];
-
-    const TOP_ASSISTS = [
-      { player: "Johan Manzambi", club: "Aston Villa", assists: 8 },
-      { player: "Maxim De Cuyper", club: "Brighton & Hove Albion", assists: 6 },
-      { player: "Joško Gvardiol", club: "Manchester City", assists: 6 },
-      { player: "Declan Rice", club: "Arsenal", assists: 6 },
-      { player: "Florian Wirtz", club: "Liverpool", assists: 6 }
-    ];
-
-    const UPCOMING_MW19 = [
-      { home: "Leeds United", away: "Everton", kickoff: "Fri 1 Jan, 20:00 GMT", venue: "Elland Road, Leeds", prob: [51, 27, 22] },
-      { home: "Brighton & Hove Albion", away: "Manchester United", kickoff: "Sat 2 Jan, 12:30 GMT", venue: "American Express Stadium, Brighton", prob: [58, 23, 19] },
-      { home: "Arsenal", away: "Ipswich Town", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Emirates Stadium, London", prob: [82, 12, 6] },
-      { home: "Brentford", away: "Crystal Palace", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Gtech Community Stadium, Brentford", prob: [59, 23, 18] },
-      { home: "Liverpool", away: "Coventry City", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Anfield, Liverpool", prob: [76, 15, 9] },
-      { home: "Nottingham Forest", away: "Fulham", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "City Ground, Nottingham", prob: [51, 27, 22] },
-      { home: "Sunderland", away: "Hull City", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Stadium of Light, Sunderland", prob: [46, 29, 25] },
-      { home: "AFC Bournemouth", away: "Aston Villa", kickoff: "Sat 2 Jan, 17:30 GMT", venue: "Vitality Stadium, Bournemouth", prob: [43, 26, 31] },
-      { home: "Chelsea", away: "Newcastle United", kickoff: "Sun 3 Jan, 14:00 GMT", venue: "Stamford Bridge, London", prob: [52, 24, 24] },
-      { home: "Manchester City", away: "Tottenham Hotspur", kickoff: "Sun 3 Jan, 16:30 GMT", venue: "Etihad Stadium, Manchester", prob: [59, 22, 19] }
-    ];
-
-    const STORIES = [
-      {
-        id: "liverpool-villa-comeback",
-        title: "Liverpool rally from two down to defeat Aston Villa 5–2",
-        category: "Match Report",
-        competition: "Premier League",
-        readTime: "2 min read",
-        sections: ["home", "news", "liverpool"],
-        matchId: "mw18-avl-liv",
-        image: "IMG_1166.jpeg",
-        imageAlt: "Liverpool supporters at Anfield",
-        summary: "Liverpool scored four unanswered goals after half-time against 10-man Aston Villa to finish 2026 in fourth place on 33 points.",
-        body: [
-          "Liverpool overturned a 2–0 deficit at Villa Park on Wednesday, December 30, 2026, defeating Aston Villa 5–2 in Matchweek 18 of the Premier League.",
-          "Tyrone Mings' 40th-minute red card swung the momentum, and Liverpool capitalized by scoring four times after the interval — including goals from substitutes Federico Chiesa and Lewis Koumas.",
-          "According to BBC Sport and Sky Sports coverage, the victory keeps Liverpool fourth in the table on 33 points heading into 2027, while Aston Villa end the round eighth on 28 points.",
-          "Liverpool return to action at Anfield against Coventry City on Saturday, January 2, 2027."
-        ]
+    const TOPICS = {
+      football_legends: {
+        title: "Football Legends",
+        items: ["Lionel Messi", "Cristiano Ronaldo", "Zinedine Zidane", "Ronaldinho", "Thierry Henry", "Luka Modrić", "Paolo Maldini", "Kevin De Bruyne"]
       },
-      {
-        id: "messi-inter-miami",
-        title: "Messi’s move to Inter Miami",
-        category: "Featured",
-        competition: "Ballon d'Or",
-        readTime: "2 min read",
-        sections: ["home", "news"],
-        image: "IMG_1165.jpeg",
-        imageAlt: "Lionel Messi during a match",
-        summary: "How Lionel Messi’s switch to Major League Soccer reshaped global football attention and MLS visibility.",
-        body: [
-          "Lionel Messi’s move to Inter Miami changed how fans outside North America follow Major League Soccer.",
-          "Beyond headline moments and set-piece threats, his arrival brought immediate stadium demand, international broadcasts, and spotlight matchups across the league."
-        ]
+      uk_snacks: {
+        title: "UK Crisps & Snacks",
+        items: ["Doritos Chilli Heatwave", "Walkers Salt & Vinegar", "Wotsits", "McCoy's Flame Grilled Steak", "Monster Munch Pickled Onion", "Jaffa Cakes"]
       },
-      {
-        id: "anfield",
-        title: "Anfield",
-        category: "Liverpool",
-        competition: "Premier League",
-        readTime: "2 min read",
-        sections: ["home", "liverpool"],
-        matchId: "mw18-avl-liv",
-        image: "IMG_1166.jpeg",
-        imageAlt: "Anfield stadium atmosphere and stands",
-        summary: "Inside one of world football’s most famous grounds and what makes matchdays at Anfield distinct.",
-        body: [
-          "Few grounds carry the history and matchday intensity of Anfield, home of Liverpool FC.",
-          "From pre-match singing in the stands to quick transitions on the pitch, the stadium atmosphere remains central to Liverpool’s identity."
-        ]
-      },
-      {
-        id: "transfer-window-explainer",
-        title: "Transfer window explainer",
-        category: "Transfers",
-        competition: "UEFA",
-        readTime: "3 min read",
-        sections: ["home", "transfers"],
-        image: "",
-        imageAlt: "",
-        summary: "How transfer windows, registration deadlines, loans, and release clauses actually work.",
-        body: [
-          "Clubs can agree deals at any time, but players can only be officially registered to play for a new club when a transfer window is open.",
-          "Understanding contract length, loan-to-buy options, and squad registration rules helps explain why some moves happen fast and others drag to deadline day."
-        ]
-      },
-      {
-        id: "modern-midfielder",
-        title: "Modern midfielder",
-        category: "Analysis",
-        competition: "UEFA",
-        readTime: "3 min read",
-        sections: ["home", "analysis"],
-        matchId: "mw18-avl-liv",
-        image: "",
-        imageAlt: "",
-        summary: "Why today’s top midfielders are judged on press resistance, passing angles, and box-to-box work rate.",
-        body: [
-          "Modern midfield roles blend ball progression, defensive recovery, and spatial awareness rather than sticking to a single rigid job.",
-          "Teams rely on midfielders to connect defense to attack under heavy pressing while protecting central lanes when possession turns over."
-        ]
-      },
-      {
-        id: "premier-league-popularity",
-        title: "Premier League popularity",
-        category: "Analysis",
-        competition: "Premier League",
-        readTime: "2 min read",
-        sections: ["home", "news", "analysis"],
-        image: "",
-        imageAlt: "",
-        summary: "What keeps the Premier League competitive and widely watched around the world.",
-        body: [
-          "Fast tempo, squad depth across mid-table clubs, and weekly high-stakes matchups keep the Premier League front and center for global fans.",
-          "Even outside the title race, tight battles for European spots and survival keep matches meaningful late into the season."
-        ]
-      },
-      {
-        id: "uefa-league-phase-guide",
-        title: "How the UEFA Champions League league phase works",
-        category: "UEFA",
-        competition: "UEFA",
-        readTime: "2 min read",
-        sections: ["home", "news", "analysis"],
-        image: "",
-        imageAlt: "",
-        summary: "From 36 clubs in a single table to automatic Round of 16 spots and the two-legged knockout play-offs.",
-        body: [
-          "Under the 36-team league phase format, every club plays eight different opponents — four at home and four away — instead of a traditional four-team group.",
-          "The top eight teams advance directly to the Round of 16, while teams finishing 9th to 24th enter a two-legged knockout play-off round."
-        ]
-      },
-      {
-        id: "ballon-dor-criteria-guide",
-        title: "Ballon d'Or awards explained: Kopa, Yashin & main trophies",
-        category: "Ballon d'Or",
-        competition: "Ballon d'Or",
-        readTime: "2 min read",
-        sections: ["home", "news"],
-        image: "",
-        imageAlt: "",
-        summary: "A quick breakdown of the Men's & Women's Ballon d'Or plus the awards for best young player and goalkeeper.",
-        body: [
-          "Presented annually by France Football, the Ballon d'Or honours the standout footballers across club and international competitions.",
-          "Alongside the Men's and Women's Ballon d'Or, the ceremony awards the Kopa Trophy (best under-21 player) and the Yashin Trophy (best goalkeeper)."
-        ]
+      game_genres: {
+        title: "Game Genres",
+        items: ["Sports & Football", "Open-World RPG", "Co-op Party", "Survival Horror", "Fast Shooters", "Puzzle & Strategy"]
       }
-    ];
-
-    const FIXTURES = [
-      {
-        id: "mw18-avl-liv",
-        day: "wed",
-        home: "Aston Villa",
-        away: "Liverpool",
-        hs: 2,
-        as: 5,
-        date: "Wed 30 Dec",
-        venue: "Villa Park, Birmingham",
-        note: "Liverpool scored four goals after half-time against 10-man Aston Villa to overturn a 2–0 deficit.",
-        events: ["21' Goal — Pau Torres (Aston Villa)", "26' Penalty Goal — John McGinn (Aston Villa)", "40' Red Card — Tyrone Mings (Aston Villa)", "45+8' Goal — Trey Nyoni (Liverpool)", "62' Goal — Alexis Mac Allister (Liverpool)", "71' Goal — Federico Chiesa (Liverpool)", "87' Goal — Lewis Koumas (Liverpool)", "89' Goal — Florian Wirtz (Liverpool)"],
-        relatedTab: "liverpool",
-        relatedLabel: "Open Liverpool Hub"
-      },
-      {
-        id: "mw18-ful-ars",
-        day: "wed",
-        home: "Fulham",
-        away: "Arsenal",
-        hs: 1,
-        as: 2,
-        date: "Wed 30 Dec",
-        venue: "Craven Cottage, London",
-        note: "Arsenal edged Fulham 2–1 at Craven Cottage to stay top of the table.",
-        events: ["Full-Time Summary: Fulham 1–2 Arsenal at Craven Cottage"]
-      },
-      {
-        id: "mw18-ips-che",
-        day: "wed",
-        home: "Ipswich Town",
-        away: "Chelsea",
-        hs: 0,
-        as: 4,
-        date: "Wed 30 Dec",
-        venue: "Portman Road Stadium, Ipswich",
-        note: "Chelsea claimed a 4–0 away win at Portman Road.",
-        events: ["Full-Time Summary: Ipswich Town 0–4 Chelsea at Portman Road"]
-      },
-      {
-        id: "mw18-cry-bou",
-        day: "wed",
-        home: "Crystal Palace",
-        away: "AFC Bournemouth",
-        hs: 0,
-        as: 2,
-        date: "Wed 30 Dec",
-        venue: "Selhurst Park Stadium, London",
-        note: "AFC Bournemouth won 2–0 at Selhurst Park.",
-        events: ["Full-Time Summary: Crystal Palace 0–2 AFC Bournemouth at Selhurst Park"]
-      },
-      {
-        id: "mw18-cov-bre",
-        day: "wed",
-        home: "Coventry City",
-        away: "Brentford",
-        hs: 1,
-        as: 3,
-        date: "Wed 30 Dec",
-        venue: "Coventry Building Society Arena, Coventry",
-        note: "Brentford earned a 3–1 road victory against Coventry City.",
-        events: ["Full-Time Summary: Coventry City 1–3 Brentford at CBS Arena"]
-      },
-      {
-        id: "mw18-mun-sun",
-        day: "wed",
-        home: "Manchester United",
-        away: "Sunderland",
-        hs: 2,
-        as: 0,
-        date: "Wed 30 Dec",
-        venue: "Old Trafford, Stretford",
-        note: "Manchester United defeated Sunderland 2–0 at Old Trafford.",
-        events: ["Full-Time Summary: Manchester United 2–0 Sunderland at Old Trafford"]
-      },
-      {
-        id: "mw18-new-nfo",
-        day: "wed",
-        home: "Newcastle United",
-        away: "Nottingham Forest",
-        hs: 2,
-        as: 2,
-        date: "Wed 30 Dec",
-        venue: "St. James Park, Newcastle upon Tyne",
-        note: "Newcastle United and Nottingham Forest shared the points in a 2–2 draw.",
-        events: ["Full-Time Summary: Newcastle United 2–2 Nottingham Forest at St. James Park"]
-      },
-      {
-        id: "mw18-eve-mci",
-        day: "tue",
-        home: "Everton",
-        away: "Manchester City",
-        hs: 0,
-        as: 0,
-        date: "Tue 29 Dec",
-        venue: "Hill Dickinson Stadium, Liverpool",
-        note: "Finished goalless on Tuesday night in Liverpool.",
-        events: ["Full-Time Summary: Everton 0–0 Manchester City at Hill Dickinson Stadium"]
-      },
-      {
-        id: "mw18-hul-lee",
-        day: "tue",
-        home: "Hull City",
-        away: "Leeds United",
-        hs: 0,
-        as: 5,
-        date: "Tue 29 Dec",
-        venue: "MKM Stadium, Kingston upon Hull",
-        note: "Leeds United won 5–0 away at Hull City.",
-        events: ["Full-Time Summary: Hull City 0–5 Leeds United at MKM Stadium"]
-      },
-      {
-        id: "mw18-tot-bha",
-        day: "tue",
-        home: "Tottenham Hotspur",
-        away: "Brighton & Hove Albion",
-        hs: 1,
-        as: 1,
-        date: "Tue 29 Dec",
-        venue: "Tottenham Hotspur Stadium, London",
-        note: "Ended level at 1–1 in North London.",
-        events: ["Full-Time Summary: Tottenham Hotspur 1–1 Brighton & Hove Albion"]
-      }
-    ];
-
-    const TABLE_ROWS = [
-      { pos: 1, club: "Arsenal", p: 18, w: 12, d: 5, l: 1, gd: "+15", pts: 41 },
-      { pos: 2, club: "Manchester City", p: 18, w: 10, d: 5, l: 3, gd: "+12", pts: 35 },
-      { pos: 3, club: "Brighton & Hove Albion", p: 18, w: 10, d: 4, l: 4, gd: "+25", pts: 34 },
-      { pos: 4, club: "Liverpool", p: 18, w: 9, d: 6, l: 3, gd: "+10", pts: 33 },
-      { pos: 5, club: "Leeds United", p: 18, w: 8, d: 6, l: 4, gd: "+13", pts: 30 },
-      { pos: 6, club: "Brentford", p: 18, w: 7, d: 8, l: 3, gd: "+14", pts: 29 },
-      { pos: 7, club: "Chelsea", p: 18, w: 9, d: 2, l: 7, gd: "+7", pts: 29 },
-      { pos: 8, club: "Aston Villa", p: 18, w: 7, d: 7, l: 4, gd: "+5", pts: 28 },
-      { pos: 9, club: "Newcastle United", p: 18, w: 7, d: 5, l: 6, gd: "+3", pts: 26 },
-      { pos: 10, club: "AFC Bournemouth", p: 18, w: 7, d: 5, l: 6, gd: "+1", pts: 26 },
-      { pos: 11, club: "Hull City", p: 18, w: 6, d: 7, l: 5, gd: "+1", pts: 25 },
-      { pos: 12, club: "Tottenham Hotspur", p: 18, w: 6, d: 6, l: 6, gd: "+1", pts: 24 },
-      { pos: 13, club: "Nottingham Forest", p: 18, w: 4, d: 7, l: 7, gd: "-6", pts: 19 },
-      { pos: 14, club: "Everton", p: 18, w: 4, d: 7, l: 7, gd: "-7", pts: 19 },
-      { pos: 15, club: "Manchester United", p: 18, w: 4, d: 5, l: 9, gd: "-10", pts: 17 },
-      { pos: 16, club: "Sunderland", p: 18, w: 4, d: 5, l: 9, gd: "-11", pts: 17 },
-      { pos: 17, club: "Coventry City", p: 18, w: 5, d: 1, l: 12, gd: "-21", pts: 16 },
-      { pos: 18, club: "Fulham", p: 18, w: 2, d: 7, l: 9, gd: "-13", pts: 13 },
-      { pos: 19, club: "Crystal Palace", p: 18, w: 3, d: 4, l: 11, gd: "-18", pts: 13 },
-      { pos: 20, club: "Ipswich Town", p: 18, w: 3, d: 4, l: 11, gd: "-21", pts: 13 }
-    ];
-
-    const UEFA_OVERVIEW = [
-      { tag: "Champions League", title: "UEFA Champions League", desc: "36-team league phase where the top 8 qualify automatically for the Round of 16 and places 9–24 enter play-offs." },
-      { tag: "Europa League", title: "UEFA Europa League", desc: "Europe's second-tier club competition featuring domestic cup winners and top league finishers across Europe." },
-      { tag: "Conference League", title: "UEFA Conference League", desc: "Gives clubs from a wide range of European associations a pathway to continental silverware." },
-      { tag: "UWCL", title: "Women's Champions League", desc: "Europe's premier women's club tournament showcasing the continent's top squads." }
-    ];
-
-    const UEFA_ARCHIVE = [
-      { rank: "15", name: "Real Madrid", sub: "All-time European Cup / Champions League titles leader", val: "UCL Record" },
-      { rank: "7", name: "AC Milan", sub: "Second all-time in European Cup / Champions League titles", val: "7 Titles" },
-      { rank: "6", name: "Liverpool & Bayern Munich", sub: "Joint-third all-time in European Cup / Champions League titles", val: "6 Titles" },
-      { rank: "7", name: "Sevilla FC", sub: "All-time UEFA Cup / Europa League titles leader", val: "UEL Record" }
-    ];
-
-    const AWARDS_HIGHLIGHTS = [
-      { tag: "Men's Ballon d'Or", title: "Individual Season Honour", desc: "Awarded annually by France Football to the top men's player across club and international football." },
-      { tag: "Ballon d'Or Féminin", title: "Women's Top Honour", desc: "Celebrates the standout women's footballer in the world each season." },
-      { tag: "Kopa Trophy", title: "Best Young Player (U21)", desc: "Recognises the best performing player aged under 21, voted by former Ballon d'Or winners." },
-      { tag: "Yashin Trophy", title: "Best Goalkeeper", desc: "Honours the world's top goalkeeper across the season, named after Lev Yashin." }
-    ];
-
-    const AWARDS_RECORDS = [
-      { rank: "1", name: "Lionel Messi", sub: "All-time men's Ballon d'Or record holder", val: "8 Awards" },
-      { rank: "2", name: "Cristiano Ronaldo", sub: "Second all-time in men's Ballon d'Or wins", val: "5 Awards" },
-      { rank: "3", name: "Michel Platini / Johan Cruyff / Marco van Basten", sub: "Three-time men's Ballon d'Or winners", val: "3 Awards" },
-      { rank: "1956", name: "Inaugural Ceremony", sub: "First Ballon d'Or presented by France Football", val: "Stanley Matthews" }
-    ];
-
-    const XI_STORAGE_KEY = "football_central_xi_v1";
-    const FORMATIONS = {
-      "4-3-3": [["LW", "ST", "RW"], ["LCM", "CDM", "RCM"], ["LB", "LCB", "RCB", "RB"], ["GK"]],
-      "4-4-2": [["LS", "RS"], ["LM", "LCM", "RCM", "RM"], ["LB", "LCB", "RCB", "RB"], ["GK"]],
-      "3-5-2": [["LS", "RS"], ["LWB", "LCM", "CAM", "RCM", "RWB"], ["LCB", "CB", "RCB"], ["GK"]]
     };
 
-    const TRIVIA_BEST_KEY = "football_central_trivia_best";
-    const TRIVIA_QUESTIONS = [
-      { comp: "Ballon d'Or", q: "Which player has won the most Ballon d'Or awards in men's football history?", options: ["Cristiano Ronaldo", "Lionel Messi", "Michel Platini", "Johan Cruyff"], answer: 1, explain: "Lionel Messi holds the record with 8 Ballon d'Or awards." },
-      { comp: "UEFA", q: "Which club holds the all-time record for the most European Cup / UEFA Champions League titles?", options: ["AC Milan", "Liverpool", "Real Madrid", "Bayern Munich"], answer: 2, explain: "Real Madrid leads all clubs with 15 European Cup / UEFA Champions League titles." },
-      { comp: "Premier League", q: "Which stadium is the home ground of Liverpool FC?", options: ["Goodison Park", "Etihad Stadium", "Anfield", "Stamford Bridge"], answer: 2, explain: "Anfield has been Liverpool FC's home stadium since the club was founded in 1892." },
-      { comp: "UEFA", q: "Which club has won the most UEFA Cup / Europa League titles?", options: ["Inter Milan", "Sevilla FC", "Juventus", "Atletico Madrid"], answer: 1, explain: "Sevilla FC holds the record with 7 UEFA Cup / Europa League titles." },
-      { comp: "Ballon d'Or", q: "Which Ballon d'Or ceremony trophy honours the best goalkeeper in the world?", options: ["Kopa Trophy", "Yashin Trophy", "Gerd Müller Trophy", "Sócrates Award"], answer: 1, explain: "The Yashin Trophy is awarded to the best goalkeeper and is named after Lev Yashin." },
-      { comp: "Premier League", q: "How many players are on the pitch per team at kickoff in standard 11-a-side football?", options: ["10", "11", "12", "9"], answer: 1, explain: "Each team starts with 11 players on the pitch, including the goalkeeper." }
-    ];
+    let currentTopic = Object.keys(TOPICS)[0];
+    let selectedItem = null;
 
-    const SAVED_STORIES_KEY = "football_central_saved_stories_v1";
-    const PRED_KEY = "fc_mw19_predictions_v1";
-    const CART_KEY = "fc_shop_cart_v1";
-
-    const SHOP_ITEMS = [
-      {
-        id: "kit-2627", name: "2026–27 Home Match Shirt (Demo)", price: 75, tag: "Apparel", desc: "Lightweight replica jersey concept.",
-        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Match Shirt"><path d="M35 20 L15 36 L26 54 L36 46 L36 100 L84 100 L84 46 L94 54 L105 36 L85 20 L70 28 L50 28 Z" fill="#16a34a" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round"/><path d="M48 28 Q60 40 72 28" fill="none" stroke="#f8fafc" stroke-width="3"/><text x="60" y="72" text-anchor="middle" fill="#052e16" font-size="20" font-weight="900">FC</text></svg>`
-      },
-      {
-        id: "scarf-fc", name: "Football Central Knit Scarf (Demo)", price: 20, tag: "Accessories", desc: "Double-sided supporter scarf.",
-        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Knit Scarf"><rect x="14" y="42" width="92" height="32" rx="6" fill="#22c55e" stroke="#f8fafc" stroke-width="3"/><rect x="28" y="42" width="12" height="32" fill="#0f172a"/><rect x="54" y="42" width="12" height="32" fill="#0f172a"/><rect x="80" y="42" width="12" height="32" fill="#0f172a"/><line x1="14" y1="48" x2="6" y2="48" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="14" y1="58" x2="6" y2="58" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="14" y1="68" x2="6" y2="68" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="106" y1="48" x2="114" y2="48" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="106" y1="58" x2="114" y2="58" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="106" y1="68" x2="114" y2="68" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/></svg>`
-      },
-      {
-        id: "ball-pro", name: "Matchweek Training Ball (Demo)", price: 30, tag: "Equipment", desc: "All-weather size 5 training ball.",
-        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Football"><circle cx="60" cy="60" r="44" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/><polygon points="60,40 76,52 70,71 50,71 44,52" fill="#0f172a"/><line x1="60" y1="40" x2="60" y2="17" stroke="#0f172a" stroke-width="3"/><line x1="76" y1="52" x2="100" y2="45" stroke="#0f172a" stroke-width="3"/><line x1="70" y1="71" x2="86" y2="95" stroke="#0f172a" stroke-width="3"/><line x1="50" y1="71" x2="34" y2="95" stroke="#0f172a" stroke-width="3"/><line x1="44" y1="52" x2="20" y2="45" stroke="#0f172a" stroke-width="3"/></svg>`
-      }
-    ];
-
-    let previousView = "home";
-    let activeDayFilter = "all";
-    let activeHomeComp = "all";
-    let activeNewsComp = "all";
-    let activeTriviaComp = "all";
-    let triviaIndex = 0;
-    let triviaScore = 0;
-    let triviaAnswered = false;
-
-    const shortName = (name) => SHORT_NAMES[name] || name;
-
-    function getAllStatPlayers() {
-      return Object.entries(PLAYER_SEASON_STATS).map(([player, info]) => ({
-        player, club: info.club, role: info.role, goals: info.goals, assists: info.assists, contributions: info.goals + info.assists
-      }));
-    }
-
-    function createPlayerAvatar(playerName, isLarge = false) {
-      const img = document.createElement("img");
-      img.className = isLarge ? "player-photo-lg" : "player-avatar";
-      img.src = PLAYER_PHOTOS[playerName] || "";
-      img.alt = `${playerName} photo`;
-      img.loading = "lazy";
-      img.addEventListener("error", () => img.remove());
-      return img;
-    }
-
-    function openPlayer(playerName) {
-      const playerObj = getAllStatPlayers().find((p) => p.player === playerName);
-      if (!playerObj) return;
-      const activeView = document.querySelector(".view.active");
-      if (activeView && activeView.id !== "view-player") previousView = activeView.id.replace("view-", "");
-      const container = document.getElementById("player-content");
-      container.innerHTML = "";
-      const hero = document.createElement("div");
-      hero.className = "player-hero";
-      hero.appendChild(createPlayerAvatar(playerObj.player, true));
-      const meta = document.createElement("div");
-      meta.className = "player-hero-meta";
-      const badge = document.createElement("span");
-      badge.className = "tag";
-      badge.textContent = `2026–27 Premier League • ${playerObj.role}`;
-      const h2 = document.createElement("h2");
-      h2.textContent = playerObj.player;
-      const clubRow = document.createElement("div");
-      clubRow.className = "player-club-row";
-      clubRow.appendChild(createLogoImg(playerObj.club));
-      clubRow.appendChild(document.createTextNode(playerObj.club));
-      meta.appendChild(badge);
-      meta.appendChild(h2);
-      meta.appendChild(clubRow);
-      hero.appendChild(meta);
-      container.appendChild(hero);
-      const statsGrid = document.createElement("div");
-      statsGrid.className = "stats-grid";
-      [{ l: "Goals", v: playerObj.goals }, { l: "Assists", v: playerObj.assists }, { l: "Goal Contributions (G+A)", v: playerObj.contributions }].forEach((st) => {
-        const box = document.createElement("div");
-        box.className = "stat-box";
-        box.innerHTML = `<small>${st.l}</small><strong>${st.v}</strong>`;
-        statsGrid.appendChild(box);
-      });
-      container.appendChild(statsGrid);
-      const srcNote = document.createElement("p");
-      srcNote.className = "note";
-      srcNote.textContent = "Source: Premier League official stats & FotMob (2026–27 Premier League season).";
-      container.appendChild(srcNote);
-      const clubBtn = document.createElement("button");
-      clubBtn.type = "button";
-      clubBtn.className = "btn";
-      clubBtn.style.marginTop = "10px";
-      clubBtn.textContent = `View ${shortName(playerObj.club)} Club Page`;
-      clubBtn.addEventListener("click", () => openClub(playerObj.club));
-      container.appendChild(clubBtn);
-      showView("player");
-    }
-
-    function getSavedStoryIds() {
+    function loadSaved() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(SAVED_STORIES_KEY) || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) { return []; }
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
     }
 
-    function toggleSavedStory(storyId) {
-      const ids = getSavedStoryIds();
-      const idx = ids.indexOf(storyId);
-      if (idx >= 0) ids.splice(idx, 1);
-      else ids.push(storyId);
-      try { localStorage.setItem(SAVED_STORIES_KEY, JSON.stringify(ids)); } catch (e) {}
-      renderLeadStory();
-      renderSections();
-      renderSavedStories();
-    }
-
-    function getXiState() {
+    function saveData(all) {
       try {
-        const parsed = JSON.parse(localStorage.getItem(XI_STORAGE_KEY) || "null");
-        if (parsed && typeof parsed === "object") {
-          return {
-            formation: FORMATIONS[parsed.formation] ? parsed.formation : "4-3-3",
-            players: parsed.players && typeof parsed.players === "object" ? parsed.players : {}
-          };
-        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
       } catch (e) {}
-      return { formation: "4-3-3", players: {} };
     }
 
-    function saveXiState(state) {
-      try { localStorage.setItem(XI_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
+    function getTopicState() {
+      const all = loadSaved();
+      const validItems = TOPICS[currentTopic].items;
+      const raw = all[currentTopic] || {};
+      const placements = {};
 
-    function getTriviaBest() {
-      try { return Number(localStorage.getItem(TRIVIA_BEST_KEY) || "0") || 0; } catch (e) { return 0; }
-    }
-
-    function saveTriviaBest(score) {
-      try { if (score > getTriviaBest()) localStorage.setItem(TRIVIA_BEST_KEY, String(score)); } catch (e) {}
-    }
-
-    function getPredictions() {
-      try { return JSON.parse(localStorage.getItem(PRED_KEY) || "{}"); } catch (e) { return {}; }
-    }
-
-    function renderPredictions() {
-      const list = document.getElementById("predictions-list");
-      if (!list) return;
-      const saved = getPredictions();
-      list.innerHTML = "";
-      UPCOMING_MW19.forEach((m, idx) => {
-        const key = `${m.home}-${m.away}`;
-        const pick = saved[key] || { h: "", a: "" };
-        const card = document.createElement("div");
-        card.className = "upcoming-card";
-        card.innerHTML = `<div class="upcoming-top"><strong>${shortName(m.home)} vs ${shortName(m.away)}</strong><span class="fixture-sub">${m.kickoff}</span></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><input type="number" min="0" max="15" value="${pick.h}" data-pidx="${idx}" data-side="h" class="pitch-input" style="width:62px;text-align:center;" placeholder="0" aria-label="${m.home} score" /><span style="font-weight:800;color:var(--muted);">–</span><input type="number" min="0" max="15" value="${pick.a}" data-pidx="${idx}" data-side="a" class="pitch-input" style="width:62px;text-align:center;" placeholder="0" aria-label="${m.away} score" /><span class="read-time">${pick.h !== "" && pick.a !== "" ? "Saved" : "Enter score"}</span></div>`;
-        card.querySelectorAll("input").forEach((inp) => {
-          inp.addEventListener("input", () => {
-            const all = getPredictions();
-            const cur = all[key] || { h: "", a: "" };
-            cur[inp.dataset.side] = inp.value;
-            all[key] = cur;
-            try { localStorage.setItem(PRED_KEY, JSON.stringify(all)); } catch (e) {}
-            const status = card.querySelector(".read-time");
-            if (status) status.textContent = cur.h !== "" && cur.a !== "" ? "Saved" : "Enter score";
-          });
-        });
-        list.appendChild(card);
+      validItems.forEach((item) => {
+        placements[item] = TIERS.includes(raw[item]) ? raw[item] : null;
       });
+      return placements;
     }
 
-    function getCart() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) { return []; }
+    function setPlacement(item, tierOrNull) {
+      const all = loadSaved();
+      const current = getTopicState();
+      current[item] = tierOrNull;
+      all[currentTopic] = current;
+      saveData(all);
+      selectedItem = null;
+      render();
     }
 
-    function renderShop() {
-      const grid = document.getElementById("shop-grid");
-      const badge = document.getElementById("cart-badge");
-      const cartList = document.getElementById("cart-items-list");
-      const cartTotal = document.getElementById("cart-total");
-      if (!grid || !badge || !cartList || !cartTotal) return;
-      const cart = getCart();
-      badge.textContent = `Cart: ${cart.length} item${cart.length === 1 ? "" : "s"}`;
-      grid.innerHTML = "";
-      SHOP_ITEMS.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `<div class="shop-media">${item.svg}</div><div class="card-body"><div class="meta-row"><span class="tag">${item.tag}</span><strong style="color:var(--accent);">£${item.price.toFixed(2)}</strong></div><h3>${item.name}</h3><p>${item.desc}</p><div class="card-actions"><button type="button" class="btn">Add to Demo Cart</button></div></div>`;
-        card.querySelector("button").addEventListener("click", () => {
-          const next = getCart();
-          next.push(item.id);
-          try { localStorage.setItem(CART_KEY, JSON.stringify(next)); } catch (e) {}
-          renderShop();
-        });
-        grid.appendChild(card);
-      });
-      cartList.innerHTML = "";
-      if (!cart.length) {
-        cartList.innerHTML = `<p class="empty-msg" style="margin:0;">Your demo cart is empty. Add an item above to preview it here.</p>`;
-        cartTotal.textContent = "";
-        return;
-      }
-      const counts = {};
-      cart.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
-      let total = 0;
-      Object.entries(counts).forEach(([id, qty]) => {
-        const item = SHOP_ITEMS.find((x) => x.id === id);
-        if (!item) return;
-        total += item.price * qty;
-        const row = document.createElement("div");
-        row.className = "leader-row";
-        row.innerHTML = `<div class="leader-info"><span class="leader-name">${item.name} × ${qty}</span><span class="leader-club">£${(item.price * qty).toFixed(2)}</span></div><button type="button" class="btn-ghost">Remove</button>`;
-        row.querySelector("button").addEventListener("click", () => {
-          const next = getCart();
-          const idx = next.indexOf(id);
-          if (idx >= 0) next.splice(idx, 1);
-          try { localStorage.setItem(CART_KEY, JSON.stringify(next)); } catch (e) {}
-          renderShop();
-        });
-        cartList.appendChild(row);
-      });
-      cartTotal.textContent = `Demo Total: £${total.toFixed(2)}`;
-    }
-
-    function createLogoImg(teamName, isLarge = false) {
-      const img = document.createElement("img");
-      img.className = isLarge ? "club-logo-lg" : "club-logo";
-      img.src = TEAM_LOGOS[teamName] || "";
-      img.alt = `${teamName} crest`;
-      img.loading = "lazy";
-      img.addEventListener("error", () => img.remove());
-      return img;
-    }
-
-    function createProbBlock(m) {
-      const [h, d, a] = m.prob;
-      const wrap = document.createElement("div");
-      wrap.className = "prob-wrap";
-      wrap.innerHTML = `<div class="prob-labels"><span>${shortName(m.home)} ${h}%</span><span>Draw ${d}%</span><span>${shortName(m.away)} ${a}%</span></div><div class="prob-bar"><div class="prob-home" style="width:${h}%"></div><div class="prob-draw" style="width:${d}%"></div><div class="prob-away" style="width:${a}%"></div></div>`;
-      return wrap;
-    }
-
-    function createFormRow(clubName) {
-      const form = TEAM_FORM[clubName] || [];
-      const row = document.createElement("div");
-      row.className = "form-row";
-      const lbl = document.createElement("span");
-      lbl.className = "read-time";
-      lbl.textContent = "Last 5 form:";
-      row.appendChild(lbl);
-      form.forEach((res) => {
-        const pill = document.createElement("span");
-        pill.className = `form-pill form-${res.toLowerCase()}`;
-        pill.textContent = res;
-        row.appendChild(pill);
-      });
-      return row;
-    }
-
-    function createMetaRow(story) {
-      const row = document.createElement("div");
-      row.className = "meta-row";
-      const tag = document.createElement("span");
-      let extraClass = "";
-      if (story.competition === "Ballon d'Or") extraClass = " tag-gold";
-      else if (story.competition === "UEFA") extraClass = " tag-uefa";
-      tag.className = `tag${extraClass}`;
-      tag.textContent = story.category;
-      const rt = document.createElement("span");
-      rt.className = "read-time";
-      rt.textContent = story.readTime || "2 min read";
-      row.appendChild(tag);
-      row.appendChild(rt);
-      return row;
-    }
-
-    function createSaveButton(storyId) {
-      const isSaved = getSavedStoryIds().includes(storyId);
+    function makeChip(item, isPlaced) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = isSaved ? "btn-ghost saved" : "btn-ghost";
-      btn.textContent = isSaved ? "Saved" : "Save";
+      btn.className = "chip" + (selectedItem === item ? " selected" : "");
+      btn.textContent = item;
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        toggleSavedStory(storyId);
+        if (selectedItem === item) {
+          selectedItem = null;
+          render();
+          return;
+        }
+        if (isPlaced && !selectedItem) {
+          selectedItem = item;
+          render();
+          return;
+        }
+        selectedItem = item;
+        render();
       });
       return btn;
     }
 
-    function createCard(story) {
-      const card = document.createElement("article");
-      card.className = "card";
-      if (story.image) {
-        const img = document.createElement("img");
-        img.className = "card-media";
-        img.src = story.image;
-        img.alt = story.imageAlt || story.title;
-        img.loading = "lazy";
-        img.addEventListener("error", () => img.remove());
-        card.appendChild(img);
-      }
-      const body = document.createElement("div");
-      body.className = "card-body";
-      const h3 = document.createElement("h3");
-      h3.textContent = story.title;
-      const summary = document.createElement("p");
-      summary.textContent = story.summary;
-      const actions = document.createElement("div");
-      actions.className = "card-actions";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn";
-      btn.textContent = "Read Story";
-      btn.addEventListener("click", () => openArticle(story.id));
-      actions.appendChild(btn);
-      actions.appendChild(createSaveButton(story.id));
-      body.appendChild(createMetaRow(story));
-      body.appendChild(h3);
-      body.appendChild(summary);
-      body.appendChild(actions);
-      card.appendChild(body);
-      return card;
-    }
+    function render() {
+      const topic = TOPICS[currentTopic];
+      const state = getTopicState();
+      const board = document.getElementById("board");
+      const pool = document.getElementById("pool");
+      const counter = document.getElementById("counter");
+      const status = document.getElementById("status");
 
-    function renderMatchStrip() {
-      const strip = document.getElementById("match-strip");
-      strip.innerHTML = "";
-      FIXTURES.forEach((f) => {
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "match-pill";
-        pill.addEventListener("click", () => openFixture(f.id));
-        const r1 = document.createElement("div");
-        r1.className = "pill-team";
-        const r1l = document.createElement("span");
-        r1l.className = "pill-team-left";
-        r1l.appendChild(createLogoImg(f.home));
-        r1l.appendChild(document.createTextNode(shortName(f.home)));
-        const s1 = document.createElement("span");
-        s1.textContent = f.hs;
-        r1.appendChild(r1l);
-        r1.appendChild(s1);
-        const r2 = document.createElement("div");
-        r2.className = "pill-team";
-        const r2l = document.createElement("span");
-        r2l.className = "pill-team-left";
-        r2l.appendChild(createLogoImg(f.away));
-        r2l.appendChild(document.createTextNode(shortName(f.away)));
-        const s2 = document.createElement("span");
-        s2.textContent = f.as;
-        r2.appendChild(r2l);
-        r2.appendChild(s2);
-        const ft = document.createElement("span");
-        ft.className = "pill-ft";
-        ft.textContent = `FT • ${f.date}`;
-        pill.appendChild(r1);
-        pill.appendChild(r2);
-        pill.appendChild(ft);
-        strip.appendChild(pill);
-      });
-    }
+      board.innerHTML = "";
+      pool.innerHTML = "";
 
-    function renderLeadStory() {
-      const container = document.getElementById("lead-story");
-      container.innerHTML = "";
-      const lead = STORIES[0];
-      if (!lead) return;
-      const card = document.createElement("article");
-      card.className = "lead-card";
-      if (lead.image) {
-        const img = document.createElement("img");
-        img.className = "lead-media";
-        img.src = lead.image;
-        img.alt = lead.imageAlt || lead.title;
-        img.addEventListener("error", () => img.remove());
-        card.appendChild(img);
-      }
-      const body = document.createElement("div");
-      body.className = "lead-body";
-      const h1 = document.createElement("h1");
-      h1.textContent = lead.title;
-      const summary = document.createElement("p");
-      summary.textContent = lead.summary;
-      const actions = document.createElement("div");
-      actions.className = "card-actions";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn";
-      btn.textContent = "Read Story";
-      btn.addEventListener("click", () => openArticle(lead.id));
-      actions.appendChild(btn);
-      actions.appendChild(createSaveButton(lead.id));
-      body.appendChild(createMetaRow(lead));
-      body.appendChild(h1);
-      body.appendChild(summary);
-      body.appendChild(actions);
-      card.appendChild(body);
-      container.appendChild(card);
-    }
+      let rankedCount = 0;
 
-    function renderSections() {
-      const homeContainer = document.getElementById("home-cards");
-      homeContainer.innerHTML = "";
-      const homeItems = STORIES.slice(1).filter((s) => activeHomeComp === "all" || s.competition === activeHomeComp);
-      if (!homeItems.length) homeContainer.innerHTML = `<p class="empty-msg">No stories found for ${activeHomeComp}.</p>`;
-      else homeItems.forEach((s) => homeContainer.appendChild(createCard(s)));
-      const newsContainer = document.getElementById("news-cards");
-      if (newsContainer) {
-        newsContainer.innerHTML = "";
-        const newsItems = STORIES.filter((s) => s.sections.includes("news") && (activeNewsComp === "all" || s.competition === activeNewsComp));
-        if (!newsItems.length) newsContainer.innerHTML = `<p class="empty-msg">No news found for ${activeNewsComp}.</p>`;
-        else newsItems.forEach((s) => newsContainer.appendChild(createCard(s)));
-      }
-      ["liverpool", "transfers", "analysis"].forEach((sec) => {
-        const container = document.getElementById(`${sec}-cards`);
-        if (!container) return;
-        container.innerHTML = "";
-        STORIES.filter((s) => s.sections.includes(sec)).forEach((s) => container.appendChild(createCard(s)));
-      });
-    }
+      TIERS.forEach((tier) => {
+        const row = document.createElement("div");
+        row.className = "tier-row";
 
-    function renderUclTable() {
-      const tbody = document.getElementById("ucl-table-body");
-      if (!tbody) return;
-      tbody.innerHTML = "";
-      UCL_TABLE.forEach((r) => {
-        const tr = document.createElement("tr");
-        if (r.pos <= 8) tr.className = "pos-ucl";
-        else if (r.pos <= 24) tr.className = "pos-uel";
-        else tr.className = "pos-rel";
-        [r.pos, shortName(r.club), r.p, r.w, r.d, r.l, r.gd, r.pts].forEach((val, idx) => {
-          const td = document.createElement("td");
-          if (idx === 1) {
-            const wrap = document.createElement("div");
-            wrap.className = "club-cell";
-            wrap.addEventListener("click", () => openClub(r.club));
-            wrap.appendChild(createLogoImg(r.club));
-            const label = document.createElement("span");
-            label.textContent = val;
-            wrap.appendChild(label);
-            td.appendChild(wrap);
-          } else {
-            td.textContent = val;
+        const label = document.createElement("div");
+        label.className = `tier-label tier-${tier}`;
+        label.textContent = tier;
+
+        const zone = document.createElement("div");
+        zone.className = "tier-items";
+        zone.addEventListener("click", () => {
+          if (selectedItem) {
+            setPlacement(selectedItem, tier);
           }
-          tr.appendChild(td);
         });
-        tbody.appendChild(tr);
-      });
-    }
 
-    function renderUefaHub() {
-      renderUclTable();
-      const overviewEl = document.getElementById("uefa-overview");
-      const listEl = document.getElementById("uefa-list");
-      if (!overviewEl || !listEl) return;
-      overviewEl.innerHTML = "";
-      UEFA_OVERVIEW.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "award-card";
-        card.innerHTML = `<span class="tag tag-uefa">${item.tag}</span><h3>${item.title}</h3><p>${item.desc}</p>`;
-        overviewEl.appendChild(card);
-      });
-      listEl.innerHTML = "";
-      UEFA_ARCHIVE.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "leader-row";
-        row.innerHTML = `<div class="leader-left"><span class="leader-rank">${item.rank}</span><div class="leader-info"><span class="leader-name">${item.name}</span><span class="leader-club">${item.sub}</span></div></div><span class="leader-val" style="color:#93c5fd;">${item.val}</span>`;
-        listEl.appendChild(row);
-      });
-    }
-
-    function renderAwardsHub() {
-      const gridEl = document.getElementById("awards-grid");
-      const recEl = document.getElementById("awards-records");
-      if (!gridEl || !recEl) return;
-      gridEl.innerHTML = "";
-      AWARDS_HIGHLIGHTS.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "award-card";
-        card.innerHTML = `<span class="tag tag-gold">${item.tag}</span><h3>${item.title}</h3><p>${item.desc}</p>`;
-        gridEl.appendChild(card);
-      });
-      recEl.innerHTML = "";
-      AWARDS_RECORDS.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "leader-row";
-        row.innerHTML = `<div class="leader-left"><span class="leader-rank">${item.rank}</span><div class="leader-info"><span class="leader-name">${item.name}</span><span class="leader-club">${item.sub}</span></div></div><span class="leader-val" style="color:#fde047;">${item.val}</span>`;
-        recEl.appendChild(row);
-      });
-    }
-
-    function renderSavedStories() {
-      const container = document.getElementById("saved-cards");
-      if (!container) return;
-      const ids = getSavedStoryIds();
-      const savedList = STORIES.filter((s) => ids.includes(s.id));
-      container.innerHTML = "";
-      if (!savedList.length) {
-        container.innerHTML = `<p class="empty-msg">No saved stories yet. Tap "Save" on any story card to keep it here.</p>`;
-        return;
-      }
-      savedList.forEach((s) => container.appendChild(createCard(s)));
-    }
-
-    function renderXiBuilder() {
-      const sel = document.getElementById("xi-formation");
-      const pitch = document.getElementById("xi-pitch");
-      if (!sel || !pitch) return;
-      const state = getXiState();
-      sel.value = state.formation;
-      pitch.innerHTML = "";
-      (FORMATIONS[state.formation] || FORMATIONS["4-3-3"]).forEach((line) => {
-        const lineEl = document.createElement("div");
-        lineEl.className = "pitch-line";
-        line.forEach((pos) => {
-          const slotKey = `${state.formation}:${pos}`;
-          const slot = document.createElement("div");
-          slot.className = "pitch-slot";
-          const lbl = document.createElement("span");
-          lbl.className = "pitch-pos";
-          lbl.textContent = pos;
-          const input = document.createElement("input");
-          input.type = "text";
-          input.className = "pitch-input";
-          input.placeholder = `${pos} player`;
-          input.value = state.players[slotKey] || "";
-          input.addEventListener("input", (e) => {
-            const current = getXiState();
-            current.players[slotKey] = e.target.value;
-            saveXiState(current);
-          });
-          slot.appendChild(lbl);
-          slot.appendChild(input);
-          lineEl.appendChild(slot);
-        });
-        pitch.appendChild(lineEl);
-      });
-    }
-
-    function renderTrivia() {
-      const box = document.getElementById("trivia-box");
-      if (!box) return;
-      box.innerHTML = "";
-      const pool = activeTriviaComp === "all" ? TRIVIA_QUESTIONS : TRIVIA_QUESTIONS.filter((q) => q.comp === activeTriviaComp);
-      const best = getTriviaBest();
-      const top = document.createElement("div");
-      top.className = "trivia-top";
-      if (triviaIndex >= pool.length) {
-        if (activeTriviaComp === "all") saveTriviaBest(triviaScore);
-        top.innerHTML = `<span>Quiz Complete</span><span>Best All-Round Score: <strong>${getTriviaBest()}/${TRIVIA_QUESTIONS.length}</strong></span>`;
-        box.appendChild(top);
-        const h3 = document.createElement("h3");
-        h3.style.margin = "8px 0";
-        h3.textContent = `You scored ${triviaScore} out of ${pool.length}`;
-        box.appendChild(h3);
-        const restartBtn = document.createElement("button");
-        restartBtn.type = "button";
-        restartBtn.className = "btn";
-        restartBtn.textContent = "Play Again";
-        restartBtn.addEventListener("click", () => { triviaIndex = 0; triviaScore = 0; triviaAnswered = false; renderTrivia(); });
-        box.appendChild(restartBtn);
-        return;
-      }
-      const item = pool[triviaIndex];
-      top.innerHTML = `<span>${item.comp} • Question ${triviaIndex + 1} of ${pool.length} • Score: <strong>${triviaScore}</strong></span><span>Best: <strong>${best}/${TRIVIA_QUESTIONS.length}</strong></span>`;
-      box.appendChild(top);
-      const qEl = document.createElement("h3");
-      qEl.style.margin = "6px 0 10px";
-      qEl.textContent = item.q;
-      box.appendChild(qEl);
-      const optsWrap = document.createElement("div");
-      optsWrap.className = "trivia-options";
-      const feedback = document.createElement("p");
-      feedback.className = "note";
-      const nextBtn = document.createElement("button");
-      nextBtn.type = "button";
-      nextBtn.className = "btn";
-      nextBtn.style.display = "none";
-      nextBtn.textContent = triviaIndex + 1 === pool.length ? "See Final Score" : "Next Question";
-      nextBtn.addEventListener("click", () => { triviaIndex += 1; triviaAnswered = false; renderTrivia(); });
-      item.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "trivia-opt";
-        btn.textContent = optText;
-        btn.addEventListener("click", () => {
-          if (triviaAnswered) return;
-          triviaAnswered = true;
-          optsWrap.querySelectorAll(".trivia-opt").forEach((b, bIdx) => {
-            if (bIdx === item.answer) b.classList.add("correct");
-            else if (bIdx === idx) b.classList.add("wrong");
-          });
-          if (idx === item.answer) {
-            triviaScore += 1;
-            if (activeTriviaComp === "all") saveTriviaBest(triviaScore);
+        topic.items.forEach((item) => {
+          if (state[item] === tier) {
+            rankedCount += 1;
+            zone.appendChild(makeChip(item, true));
           }
-          feedback.textContent = item.explain;
-          nextBtn.style.display = "inline-block";
         });
-        optsWrap.appendChild(btn);
+
+        row.appendChild(label);
+        row.appendChild(zone);
+        board.appendChild(row);
       });
-      box.appendChild(optsWrap);
-      box.appendChild(feedback);
-      box.appendChild(nextBtn);
-    }
 
-    function renderFixtures(day = "all") {
-      activeDayFilter = day;
-      const list = document.getElementById("fixtures-list");
-      list.innerHTML = "";
-      (day === "all" ? FIXTURES : FIXTURES.filter((f) => f.day === day)).forEach((f) => {
-        const row = document.createElement("button");
-        row.type = "button";
-        row.className = "fixture-item";
-        row.addEventListener("click", () => openFixture(f.id));
-        const teams = document.createElement("div");
-        teams.className = "fixture-teams";
-        const t1 = document.createElement("span");
-        t1.className = "team-inline";
-        t1.appendChild(createLogoImg(f.home));
-        t1.appendChild(document.createTextNode(f.home));
-        const t2 = document.createElement("span");
-        t2.className = "team-inline";
-        t2.appendChild(createLogoImg(f.away));
-        t2.appendChild(document.createTextNode(f.away));
-        teams.appendChild(t1);
-        teams.appendChild(t2);
-        const right = document.createElement("div");
-        right.className = "fixture-score";
-        right.innerHTML = `${f.hs} – ${f.as}<span class="fixture-sub">FT • ${f.date}</span>`;
-        row.appendChild(teams);
-        row.appendChild(right);
-        list.appendChild(row);
-      });
-    }
-
-    function renderUpcoming() {
-      const list = document.getElementById("upcoming-list");
-      if (!list) return;
-      list.innerHTML = "";
-      UPCOMING_MW19.forEach((m) => {
-        const card = document.createElement("div");
-        card.className = "upcoming-card";
-        const top = document.createElement("div");
-        top.className = "upcoming-top";
-        const teams = document.createElement("div");
-        teams.className = "fixture-teams";
-        const t1 = document.createElement("span");
-        t1.className = "team-inline";
-        t1.appendChild(createLogoImg(m.home));
-        t1.appendChild(document.createTextNode(m.home));
-        const t2 = document.createElement("span");
-        t2.className = "team-inline";
-        t2.appendChild(createLogoImg(m.away));
-        t2.appendChild(document.createTextNode(m.away));
-        teams.appendChild(t1);
-        teams.appendChild(t2);
-        const info = document.createElement("div");
-        info.className = "kickoff-badge";
-        info.innerHTML = `${m.kickoff}<span class="fixture-sub">${m.venue}</span>`;
-        top.appendChild(teams);
-        top.appendChild(info);
-        card.appendChild(top);
-        card.appendChild(createProbBlock(m));
-        list.appendChild(card);
-      });
-    }
-
-    function renderTable() {
-      const tbody = document.getElementById("table-body");
-      tbody.innerHTML = "";
-      TABLE_ROWS.forEach((r) => {
-        const tr = document.createElement("tr");
-        if (r.pos <= 4) tr.className = "pos-ucl";
-        else if (r.pos === 5) tr.className = "pos-uel";
-        else if (r.pos >= 18) tr.className = "pos-rel";
-        [r.pos, shortName(r.club), r.p, r.w, r.d, r.l, r.gd, r.pts].forEach((val, idx) => {
-          const td = document.createElement("td");
-          if (idx === 1) {
-            const wrap = document.createElement("div");
-            wrap.className = "club-cell";
-            wrap.addEventListener("click", () => openClub(r.club));
-            wrap.appendChild(createLogoImg(r.club));
-            const label = document.createElement("span");
-            label.textContent = val;
-            wrap.appendChild(label);
-            td.appendChild(wrap);
-          } else {
-            td.textContent = val;
-          }
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderClubs() {
-      const grid = document.getElementById("clubs-grid");
-      grid.innerHTML = "";
-      TABLE_ROWS.forEach((r) => {
-        const tile = document.createElement("button");
-        tile.type = "button";
-        tile.className = "club-tile";
-        tile.addEventListener("click", () => openClub(r.club));
-        tile.appendChild(createLogoImg(r.club, true));
-        const name = document.createElement("strong");
-        name.textContent = shortName(r.club);
-        const meta = document.createElement("span");
-        meta.textContent = `#${r.pos} • ${r.pts} pts`;
-        tile.appendChild(name);
-        tile.appendChild(meta);
-        grid.appendChild(tile);
-      });
-    }
-
-    function renderStats() {
-      const scorersEl = document.getElementById("scorers-list");
-      const assistsEl = document.getElementById("assists-list");
-      if (!scorersEl || !assistsEl) return;
-      scorersEl.innerHTML = "";
-      TOP_SCORERS.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "leader-row clickable-row";
-        row.addEventListener("click", () => openPlayer(item.player));
-        const left = document.createElement("div");
-        left.className = "leader-left";
-        const rank = document.createElement("span");
-        rank.className = "leader-rank";
-        rank.textContent = idx + 1;
-        left.appendChild(rank);
-        left.appendChild(createPlayerAvatar(item.player, false));
-        const info = document.createElement("div");
-        info.className = "leader-info";
-        const nm = document.createElement("span");
-        nm.className = "leader-name";
-        nm.textContent = item.player;
-        const cl = document.createElement("span");
-        cl.className = "leader-club";
-        cl.appendChild(createLogoImg(item.club));
-        cl.appendChild(document.createTextNode(shortName(item.club)));
-        info.appendChild(nm);
-        info.appendChild(cl);
-        left.appendChild(info);
-        const val = document.createElement("span");
-        val.className = "leader-val";
-        val.textContent = `${item.goals} G`;
-        row.appendChild(left);
-        row.appendChild(val);
-        scorersEl.appendChild(row);
-      });
-      assistsEl.innerHTML = "";
-      TOP_ASSISTS.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "leader-row clickable-row";
-        row.addEventListener("click", () => openPlayer(item.player));
-        const left = document.createElement("div");
-        left.className = "leader-left";
-        const rank = document.createElement("span");
-        rank.className = "leader-rank";
-        rank.textContent = idx + 1;
-        left.appendChild(rank);
-        left.appendChild(createPlayerAvatar(item.player, false));
-        const info = document.createElement("div");
-        info.className = "leader-info";
-        const nm = document.createElement("span");
-        nm.className = "leader-name";
-        nm.textContent = item.player;
-        const cl = document.createElement("span");
-        cl.className = "leader-club";
-        cl.appendChild(createLogoImg(item.club));
-        cl.appendChild(document.createTextNode(shortName(item.club)));
-        info.appendChild(nm);
-        info.appendChild(cl);
-        left.appendChild(info);
-        const val = document.createElement("span");
-        val.className = "leader-val";
-        val.textContent = `${item.assists} A`;
-        row.appendChild(left);
-        row.appendChild(val);
-        assistsEl.appendChild(row);
-      });
-    }
-
-    function showView(viewName) {
-      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-      const target = document.getElementById(`view-${viewName}`);
-      if (target) target.classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.nav === viewName);
-      });
-      if (viewName === "saved") renderSavedStories();
-      if (viewName === "xi") renderXiBuilder();
-      if (viewName === "trivia") renderTrivia();
-      if (viewName === "uefa") renderUefaHub();
-      if (viewName === "awards") renderAwardsHub();
-      if (viewName === "predictions") renderPredictions();
-      if (viewName === "shop") renderShop();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openClub(clubName) {
-      const plRow = TABLE_ROWS.find((r) => r.club === clubName);
-      const uclRow = UCL_TABLE.find((r) => r.club === clubName);
-      if (!plRow && !uclRow) return;
-      const activeView = document.querySelector(".view.active");
-      if (activeView && activeView.id !== "view-club") previousView = activeView.id.replace("view-", "");
-      const container = document.getElementById("club-content");
-      container.innerHTML = "";
-      const hero = document.createElement("div");
-      hero.className = "match-hero";
-      const box = document.createElement("div");
-      box.className = "match-hero-team";
-      box.appendChild(createLogoImg(clubName, true));
-      box.appendChild(document.createTextNode(clubName));
-      if (plRow) {
-        const posBadge = document.createElement("span");
-        posBadge.className = "tag";
-        posBadge.textContent = `Premier League #${plRow.pos} • ${plRow.pts} pts`;
-        box.appendChild(posBadge);
-      }
-      if (uclRow) {
-        const uclBadge = document.createElement("span");
-        uclBadge.className = "tag tag-uefa";
-        uclBadge.textContent = `UCL League Phase #${uclRow.pos} • ${uclRow.pts} pts`;
-        box.appendChild(uclBadge);
-      }
-      hero.appendChild(box);
-      container.appendChild(hero);
-      const leagueInfo = document.createElement("p");
-      leagueInfo.className = "note";
-      leagueInfo.style.margin = "0 0 8px";
-      if (plRow && uclRow) leagueInfo.textContent = `Domestic League: Premier League (#${plRow.pos}, ${plRow.pts} pts) • Champions League: #${uclRow.pos} (${uclRow.pts} pts)`;
-      else if (plRow) leagueInfo.textContent = `Domestic League: Premier League (#${plRow.pos}, ${plRow.pts} pts)`;
-      else leagueInfo.textContent = `Domestic League: ${uclRow.league} • Champions League: #${uclRow.pos} (${uclRow.pts} pts)`;
-      container.appendChild(leagueInfo);
-      container.appendChild(createFormRow(clubName));
-      const activeRow = plRow || uclRow;
-      const stats = document.createElement("div");
-      stats.className = "stats-grid";
-      [{ l: "Points", v: activeRow.pts }, { l: "Played", v: activeRow.p }, { l: "Won", v: activeRow.w }, { l: "Drawn", v: activeRow.d }, { l: "Lost", v: activeRow.l }, { l: "GD", v: activeRow.gd }].forEach((st) => {
-        const b = document.createElement("div");
-        b.className = "stat-box";
-        b.innerHTML = `<small>${st.l}</small><strong>${st.v}</strong>`;
-        stats.appendChild(b);
-      });
-      container.appendChild(stats);
-      const match = FIXTURES.find((f) => f.home === clubName || f.away === clubName);
-      if (match) {
-        const h = document.createElement("h3");
-        h.textContent = "Latest Matchweek 18 Result";
-        h.style.margin = "16px 0 8px";
-        container.appendChild(h);
-        const mBtn = document.createElement("button");
-        mBtn.type = "button";
-        mBtn.className = "fixture-item";
-        mBtn.addEventListener("click", () => openFixture(match.id));
-        const teams = document.createElement("div");
-        teams.className = "fixture-teams";
-        const t1 = document.createElement("span");
-        t1.className = "team-inline";
-        t1.appendChild(createLogoImg(match.home));
-        t1.appendChild(document.createTextNode(match.home));
-        const t2 = document.createElement("span");
-        t2.className = "team-inline";
-        t2.appendChild(createLogoImg(match.away));
-        t2.appendChild(document.createTextNode(match.away));
-        teams.appendChild(t1);
-        teams.appendChild(t2);
-        const sc = document.createElement("div");
-        sc.className = "fixture-score";
-        sc.innerHTML = `${match.hs} – ${match.as}<span class="fixture-sub">${match.date}</span>`;
-        mBtn.appendChild(teams);
-        mBtn.appendChild(sc);
-        container.appendChild(mBtn);
-      }
-      showView("club");
-    }
-
-    function openFixture(fixtureId) {
-      const f = FIXTURES.find((x) => x.id === fixtureId);
-      if (!f) return;
-      const activeView = document.querySelector(".view.active");
-      if (activeView && activeView.id !== "view-match") previousView = activeView.id.replace("view-", "");
-      const container = document.getElementById("match-content");
-      container.innerHTML = "";
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = `Matchweek 18 • Final • ${f.date}`;
-      container.appendChild(tag);
-      const hero = document.createElement("div");
-      hero.className = "match-hero";
-      const hb = document.createElement("div");
-      hb.className = "match-hero-team";
-      hb.appendChild(createLogoImg(f.home, true));
-      hb.appendChild(document.createTextNode(shortName(f.home)));
-      const score = document.createElement("div");
-      score.className = "match-hero-score";
-      score.textContent = `${f.hs} – ${f.as}`;
-      const ab = document.createElement("div");
-      ab.className = "match-hero-team";
-      ab.appendChild(createLogoImg(f.away, true));
-      ab.appendChild(document.createTextNode(shortName(f.away)));
-      hero.appendChild(hb);
-      hero.appendChild(score);
-      hero.appendChild(ab);
-      container.appendChild(hero);
-      if (f.events && f.events.length) {
-        const evTitle = document.createElement("h3");
-        evTitle.textContent = "Match Events & Notes";
-        evTitle.style.margin = "8px 0 4px";
-        container.appendChild(evTitle);
-        const evList = document.createElement("ul");
-        evList.className = "events-list";
-        f.events.forEach((ev) => {
-          const li = document.createElement("li");
-          li.textContent = ev;
-          evList.appendChild(li);
-        });
-        container.appendChild(evList);
-      }
-      const ul = document.createElement("ul");
-      ul.className = "facts-list";
-      const liVenue = document.createElement("li");
-      liVenue.textContent = `Venue: ${f.venue}`;
-      ul.appendChild(liVenue);
-      if (f.note) {
-        const liNote = document.createElement("li");
-        liNote.textContent = f.note;
-        ul.appendChild(liNote);
-      }
-      const hr = TABLE_ROWS.find((r) => r.club === f.home);
-      const ar = TABLE_ROWS.find((r) => r.club === f.away);
-      if (hr) { const li = document.createElement("li"); li.textContent = `${f.home}: #${hr.pos} in the table (${hr.pts} pts, ${hr.w}W-${hr.d}D-${hr.l}L, GD ${hr.gd}).`; ul.appendChild(li); }
-      if (ar) { const li = document.createElement("li"); li.textContent = `${f.away}: #${ar.pos} in the table (${ar.pts} pts, ${ar.w}W-${ar.d}D-${ar.l}L, GD ${ar.gd}).`; ul.appendChild(li); }
-      container.appendChild(ul);
-      const linkedStories = STORIES.filter((s) => s.matchId === f.id);
-      if (linkedStories.length) {
-        const relTitle = document.createElement("h3");
-        relTitle.textContent = "Related Stories";
-        relTitle.style.margin = "14px 0 8px";
-        container.appendChild(relTitle);
-        const cg = document.createElement("div");
-        cg.className = "cards-grid";
-        cg.style.marginBottom = "14px";
-        linkedStories.forEach((s) => cg.appendChild(createCard(s)));
-        container.appendChild(cg);
-      }
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn";
-      btn.textContent = f.relatedLabel || "View Premier League Table";
-      btn.addEventListener("click", () => showView(f.relatedTab || "table"));
-      container.appendChild(btn);
-      showView("match");
-    }
-
-    function openArticle(storyId) {
-      const story = STORIES.find((s) => s.id === storyId);
-      if (!story) return;
-      const activeView = document.querySelector(".view.active");
-      if (activeView && activeView.id !== "view-article") previousView = activeView.id.replace("view-", "");
-      const container = document.getElementById("article-content");
-      container.innerHTML = "";
-      const h1 = document.createElement("h1");
-      h1.textContent = story.title;
-      h1.style.margin = "8px 0 6px";
-      container.appendChild(createMetaRow(story));
-      container.appendChild(h1);
-      if (story.image) {
-        const img = document.createElement("img");
-        img.className = "article-img";
-        img.src = story.image;
-        img.alt = story.imageAlt || story.title;
-        img.addEventListener("error", () => img.remove());
-        container.appendChild(img);
-      }
-      story.body.forEach((txt) => {
-        const p = document.createElement("p");
-        p.textContent = txt;
-        container.appendChild(p);
-      });
-      showView("article");
-    }
-
-    function runGlobalSearch(query) {
-      const q = (query || "").trim().toLowerCase();
-      if (!q) { showView(previousView || "home"); return; }
-      document.getElementById("search-title").textContent = `Search: "${query.trim()}"`;
-      const container = document.getElementById("search-results");
-      container.innerHTML = "";
-      const matchedPlayers = getAllStatPlayers().filter((p) => p.player.toLowerCase().includes(q) || p.club.toLowerCase().includes(q));
-      const matchedClubs = TABLE_ROWS.filter((r) => r.club.toLowerCase().includes(q));
-      const matchedMatches = FIXTURES.filter((f) => f.home.toLowerCase().includes(q) || f.away.toLowerCase().includes(q));
-      const matchedUpcoming = UPCOMING_MW19.filter((m) => m.home.toLowerCase().includes(q) || m.away.toLowerCase().includes(q));
-      const matchedStories = STORIES.filter((s) => s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q) || s.category.toLowerCase().includes(q) || (s.competition && s.competition.toLowerCase().includes(q)));
-      if (!matchedPlayers.length && !matchedClubs.length && !matchedMatches.length && !matchedUpcoming.length && !matchedStories.length) {
-        container.innerHTML = `<p class="empty-msg">No players, clubs, matches, or stories found for "${query.trim()}".</p>`;
-      } else {
-        if (matchedPlayers.length) {
-          const pCard = document.createElement("div");
-          pCard.className = "stats-card";
-          matchedPlayers.forEach((p) => {
-            const row = document.createElement("div");
-            row.className = "leader-row clickable-row";
-            row.addEventListener("click", () => openPlayer(p.player));
-            const left = document.createElement("div");
-            left.className = "leader-left";
-            left.appendChild(createPlayerAvatar(p.player, false));
-            const info = document.createElement("div");
-            info.className = "leader-info";
-            info.innerHTML = `<span class="leader-name">${p.player}</span><span class="leader-club">${shortName(p.club)} • ${p.role}</span>`;
-            left.appendChild(info);
-            const val = document.createElement("span");
-            val.className = "leader-val";
-            val.textContent = `${p.goals} G • ${p.assists} A (${p.contributions} G+A)`;
-            row.appendChild(left);
-            row.appendChild(val);
-            pCard.appendChild(row);
-          });
-          container.appendChild(pCard);
-        }
-        if (matchedClubs.length) {
-          const grid = document.createElement("div");
-          grid.className = "clubs-grid";
-          grid.style.marginBottom = "18px";
-          matchedClubs.forEach((r) => {
-            const tile = document.createElement("button");
-            tile.type = "button";
-            tile.className = "club-tile";
-            tile.addEventListener("click", () => openClub(r.club));
-            tile.appendChild(createLogoImg(r.club, true));
-            const n = document.createElement("strong");
-            n.textContent = shortName(r.club);
-            const m = document.createElement("span");
-            m.textContent = `#${r.pos} • ${r.pts} pts`;
-            tile.appendChild(n);
-            tile.appendChild(m);
-            grid.appendChild(tile);
-          });
-          container.appendChild(grid);
-        }
-        if (matchedMatches.length) {
-          const list = document.createElement("div");
-          list.className = "fixture-list";
-          list.style.marginBottom = "18px";
-          matchedMatches.forEach((f) => {
-            const row = document.createElement("button");
-            row.type = "button";
-            row.className = "fixture-item";
-            row.addEventListener("click", () => openFixture(f.id));
-            row.innerHTML = `<div class="fixture-teams"><span>${shortName(f.home)} vs ${shortName(f.away)}</span></div><div class="fixture-score">${f.hs} – ${f.as}<span class="fixture-sub">${f.date}</span></div>`;
-            list.appendChild(row);
-          });
-          container.appendChild(list);
-        }
-        if (matchedUpcoming.length) {
-          const uList = document.createElement("div");
-          uList.className = "fixture-list";
-          uList.style.marginBottom = "18px";
-          matchedUpcoming.forEach((m) => {
-            const card = document.createElement("div");
-            card.className = "upcoming-card";
-            card.innerHTML = `<div class="upcoming-top"><div class="fixture-teams"><span>${shortName(m.home)} vs ${shortName(m.away)}</span></div><div class="kickoff-badge">${m.kickoff}<span class="fixture-sub">${m.venue}</span></div></div>`;
-            card.appendChild(createProbBlock(m));
-            uList.appendChild(card);
-          });
-          container.appendChild(uList);
-        }
-        if (matchedStories.length) {
-          const cg = document.createElement("div");
-          cg.className = "cards-grid";
-          matchedStories.forEach((s) => cg.appendChild(createCard(s)));
-          container.appendChild(cg);
-        }
-      }
-      showView("search");
-    }
-
-    document.querySelectorAll("[data-nav]").forEach((el) => {
-      el.addEventListener("click", (e) => {
-        e.preventDefault();
-        previousView = el.dataset.nav;
-        showView(el.dataset.nav);
-      });
-    });
-
-    document.querySelectorAll("#day-filters .filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#day-filters .filter-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        renderFixtures(pill.dataset.day);
-      });
-    });
-
-    document.querySelectorAll("#home-comp-filters .filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#home-comp-filters .filter-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        activeHomeComp = pill.dataset.comp;
-        renderSections();
-      });
-    });
-
-    document.querySelectorAll("#news-comp-filters .filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#news-comp-filters .filter-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        activeNewsComp = pill.dataset.ncomp;
-        renderSections();
-      });
-    });
-
-    document.querySelectorAll("#trivia-comp-filters .filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#trivia-comp-filters .filter-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        activeTriviaComp = pill.dataset.tcomp;
-        triviaIndex = 0;
-        triviaScore = 0;
-        triviaAnswered = false;
-        renderTrivia();
-      });
-    });
-
-    document.getElementById("xi-formation").addEventListener("change", (e) => {
-      const state = getXiState();
-      state.formation = e.target.value;
-      saveXiState(state);
-      renderXiBuilder();
-    });
-
-    document.getElementById("xi-clear-btn").addEventListener("click", () => {
-      const state = getXiState();
-      state.players = {};
-      saveXiState(state);
-      renderXiBuilder();
-    });
-
-    document.getElementById("clear-cart-btn").addEventListener("click", () => {
-      try { localStorage.setItem(CART_KEY, "[]"); } catch (e) {}
-      renderShop();
-    });
-
-    const premRefreshBtn = document.getElementById("prem-refresh-btn");
-    if (premRefreshBtn) {
-      premRefreshBtn.addEventListener("click", () => {
-        renderTable();
-        const note = document.getElementById("prem-updated-note");
-        if (note) {
-          const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          note.textContent = `Standings refreshed locally at ${now}. Tap any club to view form and stats.`;
+      topic.items.forEach((item) => {
+        if (!state[item]) {
+          pool.appendChild(makeChip(item, false));
         }
       });
+
+      if (!pool.children.length) {
+        pool.innerHTML = `<span class="status" style="margin:0;">All items placed in tiers!</span>`;
+      }
+
+      counter.textContent = `${rankedCount} / ${topic.items.length} ranked`;
+      status.textContent = selectedItem
+        ? `Selected "${selectedItem}" — tap a tier row to place it, or tap "Move Selected to Pool".`
+        : "Tap an item to select it, then tap any tier row to place it.";
     }
 
-    const digestBtn = document.getElementById("digest-btn");
-    if (digestBtn) {
-      digestBtn.addEventListener("click", () => {
-        const msg = document.getElementById("digest-msg");
-        if (msg) msg.textContent = "Demo confirmed — no personal info was sent or saved online.";
-      });
-    }
+    const selectEl = document.getElementById("topic-select");
+    Object.entries(TOPICS).forEach(([key, val]) => {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = val.title;
+      selectEl.appendChild(opt);
+    });
 
-    document.getElementById("global-search").addEventListener("input", (e) => runGlobalSearch(e.target.value));
-    document.getElementById("back-btn").addEventListener("click", () => showView(previousView || "home"));
-    document.getElementById("match-back-btn").addEventListener("click", () => showView(previousView || "fixtures"));
-    document.getElementById("club-back-btn").addEventListener("click", () => showView(previousView || "clubs"));
-    document.getElementById("player-back-btn").addEventListener("click", () => showView(previousView || "stats"));
+    selectEl.addEventListener("change", (e) => {
+      currentTopic = e.target.value;
+      selectedItem = null;
+      render();
+    });
 
-    renderMatchStrip();
-    renderLeadStory();
-    renderSections();
-    renderFixtures("all");
-    renderUpcoming();
-    renderTable();
-    renderClubs();
-    renderStats();
-    renderUefaHub();
-    renderAwardsHub();
-    renderXiBuilder();
-    renderTrivia();
-    renderSavedStories();
-    renderPredictions();
-    renderShop();
+    document.getElementById("unplace-btn").addEventListener("click", () => {
+      if (selectedItem) {
+        setPlacement(selectedItem, null);
+      }
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      const all = loadSaved();
+      delete all[currentTopic];
+      saveData(all);
+      selectedItem = null;
+      render();
+    });
+
+    render();
   </script>
 </body>
-</html> 
+</html>
