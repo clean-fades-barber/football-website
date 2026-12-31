@@ -113,7 +113,7 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Club Logos */
+    /* Club Logos & Player Photos */
     .club-logo {
       width: 20px;
       height: 20px;
@@ -125,6 +125,28 @@
       width: 48px;
       height: 48px;
       object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .player-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .player-photo-lg {
+      width: 92px;
+      height: 92px;
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid var(--accent);
+      background: var(--surface-2);
       flex-shrink: 0;
     }
 
@@ -547,6 +569,15 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .leader-row.clickable-row {
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .leader-row.clickable-row:hover {
+      background: var(--surface-2);
+    }
+
     .leader-row:last-child { border-bottom: none; }
 
     .leader-left {
@@ -582,6 +613,9 @@
     .leader-club {
       font-size: 0.76rem;
       color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .leader-val {
@@ -716,6 +750,38 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
+    }
+
+    .player-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .player-hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .player-hero-meta h2 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .player-club-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
     .match-hero {
@@ -934,7 +1000,7 @@
   <header>
     <div class="topbar">
       <a class="brand" href="#home" data-nav="home">FOOTBALL <span>CENTRAL</span></a>
-      <input id="global-search" class="global-search" type="search" placeholder="Search teams, scores, stories..." />
+      <input id="global-search" class="global-search" type="search" placeholder="Search teams, players, scores..." />
     </div>
     <nav class="nav-bar" aria-label="Primary Navigation">
       <button class="nav-btn active" type="button" data-nav="home">Home</button>
@@ -1024,7 +1090,12 @@
 
       <h2 class="section-title">Top Assists (Playmakers)</h2>
       <div id="assists-list" class="stats-card"></div>
-      <p class="note">2026–27 Premier League stats via premierleague.com (around Matchweek 18).</p>
+      <p class="note">2026–27 Premier League stats via premierleague.com (around Matchweek 18). Tap any player to view their profile.</p>
+    </section>
+
+    <section id="view-player" class="view">
+      <button id="player-back-btn" class="btn-secondary" type="button">&larr; Back</button>
+      <div id="player-content" class="detail-box"></div>
     </section>
 
     <section id="view-uefa" class="view">
@@ -1188,21 +1259,35 @@
       "Ipswich Town": ["L", "L", "L", "D", "L"]
     };
 
+    const PLAYER_PHOTOS = {
+      "Erling Haaland": "https://www.mancity.com/meta/media/gswbvotm/erling-haaland-electric-bl.png",
+      "Dominic Calvert-Lewin": "https://images.ctfassets.net/phva2knh4vy5/2H0c0yErhXKuYkF0lIGUOA/08225b26a58cfb1ad0bed5d41b8be8c8/Player_Profile_Dominic_Calvert-Lewin.png",
+      "Nicolas Jackson": "https://static.independent.co.uk/2026/10/24/14/2026-10-24T121910Z_236828696_UP1EMAO0WIA66_RTRMADP_3_SOCCER-ENGLAND-AVL-MCI.JPG",
+      "Harvey Barnes": "https://contentfulproxy.stadion.io/9ec6988xevcz/2FqhnzsbrFn9omYM7vBj8Y/9c5c359ee1407fd108a0ead0c05e1943/harvey-barnes.jpg?fm=webp&fit=fill&f=top&w=1600&h=900",
+      "João Pedro": "https://img.chelseafc.com/image/upload/f_auto,w_1440,c_fill,g_faces,dpr_2.0,q_90/editorial/news/2026/12/28/GettyImages-2311895743.jpg",
+      "Alysson": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTG6t7vNbgWZoSJnvBnOmrNOqe8aMKm2IR3BHEyAXoVJeAvHvf7ia3m1leotaraHW_3sN20UQ42LCHHmCk",
+      "Johan Manzambi": "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTIliOOsuEHyYqCYtSku0zSlhLvoXicL5u3JyoSs-7iVmyMfmk_MY-YT8CyRr4BHuEZ-GkNJ7qE8fyIFYM",
+      "Maxim De Cuyper": "https://cmscdnus.yinzcam.com/Toolbox/fa/FA_BHA/De%20Cuyper.png?__w=475&__h=500",
+      "Joško Gvardiol": "https://www.mancity.com/meta/media/5mifkhls/josko-gvardiol-elec-bl.png",
+      "Declan Rice": "https://cdn.media.amplience.net/i/ArsenalDirect/Rice_2026_sbp?fmt=jpg&$sbp-page-heroimage-small-6024$",
+      "Florian Wirtz": "https://img.uefa.com/imgml/TP/players/1/2027/cutoff/250139445.webp"
+    };
+
     const TOP_SCORERS = [
-      { player: "Erling Haaland", club: "Manchester City", goals: 16 },
-      { player: "Dominic Calvert-Lewin", club: "Leeds United", goals: 10 },
-      { player: "Nicolas Jackson", club: "Aston Villa", goals: 10 },
-      { player: "Harvey Barnes", club: "Newcastle United", goals: 8 },
-      { player: "João Pedro", club: "Chelsea", goals: 8 },
-      { player: "Alysson", club: "Aston Villa", goals: 8 }
+      { player: "Erling Haaland", club: "Manchester City", goals: 16, role: "Forward" },
+      { player: "Dominic Calvert-Lewin", club: "Leeds United", goals: 10, role: "Forward" },
+      { player: "Nicolas Jackson", club: "Aston Villa", goals: 10, role: "Forward" },
+      { player: "Harvey Barnes", club: "Newcastle United", goals: 8, role: "Winger" },
+      { player: "João Pedro", club: "Chelsea", goals: 8, role: "Forward" },
+      { player: "Alysson", club: "Aston Villa", goals: 8, role: "Forward" }
     ];
 
     const TOP_ASSISTS = [
-      { player: "Johan Manzambi", club: "Aston Villa", assists: 8 },
-      { player: "Maxim De Cuyper", club: "Brighton & Hove Albion", assists: 6 },
-      { player: "Joško Gvardiol", club: "Manchester City", assists: 6 },
-      { player: "Declan Rice", club: "Arsenal", assists: 6 },
-      { player: "Florian Wirtz", club: "Liverpool", assists: 6 }
+      { player: "Johan Manzambi", club: "Aston Villa", assists: 8, role: "Midfielder" },
+      { player: "Maxim De Cuyper", club: "Brighton & Hove Albion", assists: 6, role: "Defender" },
+      { player: "Joško Gvardiol", club: "Manchester City", assists: 6, role: "Defender" },
+      { player: "Declan Rice", club: "Arsenal", assists: 6, role: "Midfielder" },
+      { player: "Florian Wirtz", club: "Liverpool", assists: 6, role: "Midfielder" }
     ];
 
     const UPCOMING_MW19 = [
@@ -1494,7 +1579,6 @@
       { pos: 20, club: "Ipswich Town", p: 18, w: 3, d: 4, l: 11, gd: "-21", pts: 13 }
     ];
 
-    /* Added Data: UEFA Hub */
     const UEFA_OVERVIEW = [
       { tag: "Champions League", title: "UEFA Champions League", desc: "36-team league phase where the top 8 qualify automatically for the Round of 16 and places 9–24 enter play-offs." },
       { tag: "Europa League", title: "UEFA Europa League", desc: "Europe's second-tier club competition featuring domestic cup winners and top league finishers across Europe." },
@@ -1509,7 +1593,6 @@
       { rank: "7", name: "Sevilla FC", sub: "All-time UEFA Cup / Europa League titles leader", val: "UEL Record" }
     ];
 
-    /* Added Data: Ballon d'Or Awards Hub */
     const AWARDS_HIGHLIGHTS = [
       { tag: "Men's Ballon d'Or", title: "Individual Season Honour", desc: "Awarded annually by France Football to the top men's player across club and international football." },
       { tag: "Ballon d'Or Féminin", title: "Women's Top Honour", desc: "Celebrates the standout women's footballer in the world each season." },
@@ -1524,7 +1607,6 @@
       { rank: "1956", name: "Inaugural Ceremony", sub: "First Ballon d'Or presented by France Football", val: "Stanley Matthews" }
     ];
 
-    /* Added Feature 1: All-Time XI Squad Builder */
     const XI_STORAGE_KEY = "football_central_xi_v1";
     const FORMATIONS = {
       "4-3-3": [
@@ -1547,7 +1629,6 @@
       ]
     };
 
-    /* Added Feature 2: Football Trivia Quiz (with Competition Tags) */
     const TRIVIA_BEST_KEY = "football_central_trivia_best";
     const TRIVIA_QUESTIONS = [
       {
@@ -1594,7 +1675,6 @@
       }
     ];
 
-    /* Added Feature 3: Saved Reading List */
     const SAVED_STORIES_KEY = "football_central_saved_stories_v1";
 
     let previousView = "home";
@@ -1607,6 +1687,103 @@
     let triviaAnswered = false;
 
     const shortName = (name) => SHORT_NAMES[name] || name;
+
+    function getAllStatPlayers() {
+      const map = new Map();
+      TOP_SCORERS.forEach((s) => {
+        map.set(s.player, {
+          player: s.player,
+          club: s.club,
+          role: s.role || "Attacker",
+          goals: s.goals,
+          assists: 0
+        });
+      });
+      TOP_ASSISTS.forEach((a) => {
+        const existing = map.get(a.player);
+        if (existing) {
+          existing.assists = a.assists;
+          if (a.role) existing.role = a.role;
+        } else {
+          map.set(a.player, {
+            player: a.player,
+            club: a.club,
+            role: a.role || "Midfielder",
+            goals: 0,
+            assists: a.assists
+          });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function createPlayerAvatar(playerName, isLarge = false) {
+      const img = document.createElement("img");
+      img.className = isLarge ? "player-photo-lg" : "player-avatar";
+      img.src = PLAYER_PHOTOS[playerName] || "";
+      img.alt = `${playerName} photo`;
+      img.loading = "lazy";
+      img.addEventListener("error", () => img.remove());
+      return img;
+    }
+
+    function openPlayer(playerName) {
+      const playerObj = getAllStatPlayers().find((p) => p.player === playerName);
+      if (!playerObj) return;
+      const activeView = document.querySelector(".view.active");
+      if (activeView && activeView.id !== "view-player") previousView = activeView.id.replace("view-", "");
+
+      const container = document.getElementById("player-content");
+      container.innerHTML = "";
+
+      const hero = document.createElement("div");
+      hero.className = "player-hero";
+      hero.appendChild(createPlayerAvatar(playerObj.player, true));
+
+      const meta = document.createElement("div");
+      meta.className = "player-hero-meta";
+
+      const badge = document.createElement("span");
+      badge.className = "tag";
+      badge.textContent = `2026–27 Premier League • ${playerObj.role}`;
+
+      const h2 = document.createElement("h2");
+      h2.textContent = playerObj.player;
+
+      const clubRow = document.createElement("div");
+      clubRow.className = "player-club-row";
+      clubRow.appendChild(createLogoImg(playerObj.club));
+      clubRow.appendChild(document.createTextNode(playerObj.club));
+
+      meta.appendChild(badge);
+      meta.appendChild(h2);
+      meta.appendChild(clubRow);
+      hero.appendChild(meta);
+      container.appendChild(hero);
+
+      const statsGrid = document.createElement("div");
+      statsGrid.className = "stats-grid";
+      [
+        { l: "Goals", v: playerObj.goals },
+        { l: "Assists", v: playerObj.assists },
+        { l: "Goal Contributions", v: playerObj.goals + playerObj.assists }
+      ].forEach((st) => {
+        const box = document.createElement("div");
+        box.className = "stat-box";
+        box.innerHTML = `<small>${st.l}</small><strong>${st.v}</strong>`;
+        statsGrid.appendChild(box);
+      });
+      container.appendChild(statsGrid);
+
+      const clubBtn = document.createElement("button");
+      clubBtn.type = "button";
+      clubBtn.className = "btn";
+      clubBtn.textContent = `View ${shortName(playerObj.club)} Club Page`;
+      clubBtn.addEventListener("click", () => openClub(playerObj.club));
+      container.appendChild(clubBtn);
+
+      showView("player");
+    }
 
     function getSavedStoryIds() {
       try {
@@ -2222,9 +2399,8 @@
       scorersEl.innerHTML = "";
       TOP_SCORERS.forEach((item, idx) => {
         const row = document.createElement("div");
-        row.className = "leader-row";
-        row.style.cursor = "pointer";
-        row.addEventListener("click", () => openClub(item.club));
+        row.className = "leader-row clickable-row";
+        row.addEventListener("click", () => openPlayer(item.player));
 
         const left = document.createElement("div");
         left.className = "leader-left";
@@ -2232,7 +2408,7 @@
         rank.className = "leader-rank";
         rank.textContent = idx + 1;
         left.appendChild(rank);
-        left.appendChild(createLogoImg(item.club));
+        left.appendChild(createPlayerAvatar(item.player, false));
 
         const info = document.createElement("div");
         info.className = "leader-info";
@@ -2241,7 +2417,8 @@
         nm.textContent = item.player;
         const cl = document.createElement("span");
         cl.className = "leader-club";
-        cl.textContent = shortName(item.club);
+        cl.appendChild(createLogoImg(item.club));
+        cl.appendChild(document.createTextNode(shortName(item.club)));
         info.appendChild(nm);
         info.appendChild(cl);
         left.appendChild(info);
@@ -2258,9 +2435,8 @@
       assistsEl.innerHTML = "";
       TOP_ASSISTS.forEach((item, idx) => {
         const row = document.createElement("div");
-        row.className = "leader-row";
-        row.style.cursor = "pointer";
-        row.addEventListener("click", () => openClub(item.club));
+        row.className = "leader-row clickable-row";
+        row.addEventListener("click", () => openPlayer(item.player));
 
         const left = document.createElement("div");
         left.className = "leader-left";
@@ -2268,7 +2444,7 @@
         rank.className = "leader-rank";
         rank.textContent = idx + 1;
         left.appendChild(rank);
-        left.appendChild(createLogoImg(item.club));
+        left.appendChild(createPlayerAvatar(item.player, false));
 
         const info = document.createElement("div");
         info.className = "leader-info";
@@ -2277,7 +2453,8 @@
         nm.textContent = item.player;
         const cl = document.createElement("span");
         cl.className = "leader-club";
-        cl.textContent = shortName(item.club);
+        cl.appendChild(createLogoImg(item.club));
+        cl.appendChild(document.createTextNode(shortName(item.club)));
         info.appendChild(nm);
         info.appendChild(cl);
         left.appendChild(info);
@@ -2516,6 +2693,9 @@
       const container = document.getElementById("search-results");
       container.innerHTML = "";
 
+      const matchedPlayers = getAllStatPlayers().filter((p) =>
+        p.player.toLowerCase().includes(q) || p.club.toLowerCase().includes(q)
+      );
       const matchedClubs = TABLE_ROWS.filter((r) => r.club.toLowerCase().includes(q));
       const matchedMatches = FIXTURES.filter((f) => f.home.toLowerCase().includes(q) || f.away.toLowerCase().includes(q));
       const matchedUpcoming = UPCOMING_MW19.filter((m) => m.home.toLowerCase().includes(q) || m.away.toLowerCase().includes(q));
@@ -2526,9 +2706,36 @@
         (s.competition && s.competition.toLowerCase().includes(q))
       );
 
-      if (!matchedClubs.length && !matchedMatches.length && !matchedUpcoming.length && !matchedStories.length) {
-        container.innerHTML = `<p class="empty-msg">No clubs, matches, or stories found for "${query.trim()}".</p>`;
+      if (!matchedPlayers.length && !matchedClubs.length && !matchedMatches.length && !matchedUpcoming.length && !matchedStories.length) {
+        container.innerHTML = `<p class="empty-msg">No players, clubs, matches, or stories found for "${query.trim()}".</p>`;
       } else {
+        if (matchedPlayers.length) {
+          const pCard = document.createElement("div");
+          pCard.className = "stats-card";
+          matchedPlayers.forEach((p) => {
+            const row = document.createElement("div");
+            row.className = "leader-row clickable-row";
+            row.addEventListener("click", () => openPlayer(p.player));
+
+            const left = document.createElement("div");
+            left.className = "leader-left";
+            left.appendChild(createPlayerAvatar(p.player, false));
+
+            const info = document.createElement("div");
+            info.className = "leader-info";
+            info.innerHTML = `<span class="leader-name">${p.player}</span><span class="leader-club">${shortName(p.club)} • ${p.role}</span>`;
+            left.appendChild(info);
+
+            const val = document.createElement("span");
+            val.className = "leader-val";
+            val.textContent = `${p.goals} G • ${p.assists} A`;
+
+            row.appendChild(left);
+            row.appendChild(val);
+            pCard.appendChild(row);
+          });
+          container.appendChild(pCard);
+        }
         if (matchedClubs.length) {
           const grid = document.createElement("div");
           grid.className = "clubs-grid";
@@ -2650,6 +2857,7 @@
     document.getElementById("back-btn").addEventListener("click", () => showView(previousView || "home"));
     document.getElementById("match-back-btn").addEventListener("click", () => showView(previousView || "fixtures"));
     document.getElementById("club-back-btn").addEventListener("click", () => showView(previousView || "clubs"));
+    document.getElementById("player-back-btn").addEventListener("click", () => showView(previousView || "stats"));
 
     renderMatchStrip();
     renderLeadStory();
