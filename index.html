@@ -127,101 +127,6 @@
       flex-shrink: 0;
     }
 
-    /* Favorite Club Pin */
-    .fav-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .fav-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .fav-select {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .fav-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .fav-club-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .fav-fixtures {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .fav-fixtures strong { color: var(--text); }
-
-    /* Countdown Box */
-    .countdown-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .countdown-label {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .countdown-label strong {
-      color: var(--text);
-      display: block;
-      font-size: 0.92rem;
-    }
-
-    .countdown-timer {
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: var(--accent);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 11px;
-      white-space: nowrap;
-    }
-
     /* Matchday Strip */
     .match-strip {
       display: flex;
@@ -471,6 +376,16 @@
       margin-bottom: 14px;
     }
 
+    .fav-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
     /* Fixtures & Upcoming List */
     .fixture-list { display: grid; gap: 10px; }
 
@@ -578,73 +493,92 @@
       white-space: nowrap;
     }
 
-    /* H2H Compare */
-    .h2h-controls {
+    /* Clubs Directory Grid */
+    .clubs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
     }
 
-    .h2h-select-group label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-
-    .h2h-select {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
+    .club-tile {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      border-radius: 12px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      color: var(--text);
+      cursor: pointer;
     }
 
-    .h2h-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .club-tile:hover { border-color: var(--accent); }
+    .club-tile strong { font-size: 0.86rem; line-height: 1.2; }
+    .club-tile span { font-size: 0.74rem; color: var(--muted); }
 
-    @media (max-width: 600px) {
-      .h2h-grid { grid-template-columns: 1fr; }
-    }
-
-    .h2h-col {
-      background: var(--surface-2);
+    /* Stats Leaderboard */
+    .stats-card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .leader-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .leader-row:last-child { border-bottom: none; }
+
+    .leader-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .leader-rank {
+      width: 20px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .leader-info {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      min-width: 0;
     }
 
-    .h2h-team-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
+    .leader-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .leader-club {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .leader-val {
       font-size: 1rem;
+      font-weight: 900;
+      color: var(--accent);
+      white-space: nowrap;
     }
-
-    .h2h-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.86rem;
-    }
-
-    .h2h-row:last-child { border-bottom: none; }
-    .h2h-row span { color: var(--muted); }
 
     /* All-Time XI Pitch Builder */
     .xi-toolbar {
@@ -735,93 +669,6 @@
     .trivia-opt:hover { border-color: var(--accent); }
     .trivia-opt.correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.18); color: #86efac; }
     .trivia-opt.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
-
-    /* Clubs Directory Grid */
-    .clubs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-    }
-
-    .club-tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 7px;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .club-tile:hover { border-color: var(--accent); }
-    .club-tile strong { font-size: 0.86rem; line-height: 1.2; }
-    .club-tile span { font-size: 0.74rem; color: var(--muted); }
-
-    /* Stats Leaderboard */
-    .stats-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 20px;
-    }
-
-    .leader-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .leader-row:last-child { border-bottom: none; }
-
-    .leader-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .leader-rank {
-      width: 20px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--muted);
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .leader-info {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .leader-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .leader-club {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .leader-val {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--accent);
-      white-space: nowrap;
-    }
 
     /* Detail Box */
     .detail-box {
@@ -945,7 +792,7 @@
       display: block;
     }
 
-    /* COMPACT MOBILE-FIRST TABLE (Always shows Club + Pts!) */
+    /* COMPACT MOBILE-FIRST TABLE */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -1055,7 +902,6 @@
       <button class="nav-btn" type="button" data-nav="upcoming">Upcoming (MW19)</button>
       <button class="nav-btn" type="button" data-nav="table">Table</button>
       <button class="nav-btn" type="button" data-nav="clubs">Clubs</button>
-      <button class="nav-btn" type="button" data-nav="h2h">H2H</button>
       <button class="nav-btn" type="button" data-nav="stats">Stats</button>
       <button class="nav-btn" type="button" data-nav="xi">XI Builder</button>
       <button class="nav-btn" type="button" data-nav="trivia">Trivia</button>
@@ -1070,7 +916,6 @@
   <main>
     <section id="view-home" class="view active">
       <div id="match-strip" class="match-strip"></div>
-      <div id="fav-club-pin" class="fav-banner"></div>
       <div id="lead-story"></div>
       <h2 class="section-title">Latest Stories</h2>
       <div id="home-cards" class="cards-grid"></div>
@@ -1089,19 +934,6 @@
 
     <section id="view-upcoming" class="view">
       <h2 class="section-title">Matchweek 19 Fixtures (Jan 1–3, 2027)</h2>
-      <div class="countdown-box">
-        <div class="countdown-label">
-          <strong>Next Kickoff: Leeds United vs Everton</strong>
-          Fri 1 Jan, 20:00 GMT • Elland Road, Leeds
-        </div>
-        <div id="mw19-countdown" class="countdown-timer">Calculating...</div>
-      </div>
-      <div class="filter-row" id="upcoming-day-filters">
-        <button class="filter-pill active" type="button" data-upday="all">All (10)</button>
-        <button class="filter-pill" type="button" data-upday="fri">Fri 1 Jan (1)</button>
-        <button class="filter-pill" type="button" data-upday="sat">Sat 2 Jan (7)</button>
-        <button class="filter-pill" type="button" data-upday="sun">Sun 3 Jan (2)</button>
-      </div>
       <div id="upcoming-list" class="fixture-list"></div>
       <p class="note">Confirmed 2026–27 Premier League Matchweek 19 schedule (GMT). Win probabilities via Forza Football market odds.</p>
     </section>
@@ -1136,24 +968,6 @@
     <section id="view-clubs" class="view">
       <h2 class="section-title">Premier League Clubs</h2>
       <div id="clubs-grid" class="clubs-grid"></div>
-    </section>
-
-    <section id="view-h2h" class="view">
-      <h2 class="section-title">Head-to-Head Club Comparison</h2>
-      <div class="detail-box">
-        <div class="h2h-controls">
-          <div class="h2h-select-group">
-            <label for="h2h-club-a">Club A</label>
-            <select id="h2h-club-a" class="h2h-select"></select>
-          </div>
-          <div class="h2h-select-group">
-            <label for="h2h-club-b">Club B</label>
-            <select id="h2h-club-b" class="h2h-select"></select>
-          </div>
-        </div>
-        <div id="h2h-comparison" class="h2h-grid"></div>
-      </div>
-      <p class="note">Compares current table figures, last-5 form, latest MW18 result, and upcoming MW19 fixture.</p>
     </section>
 
     <section id="view-stats" class="view">
@@ -1192,6 +1006,11 @@
     <section id="view-saved" class="view">
       <h2 class="section-title">Saved Reading List</h2>
       <div id="saved-cards" class="cards-grid"></div>
+    </section>
+
+    <section id="view-club" class="view">
+      <button id="club-back-btn" class="btn-secondary" type="button">&larr; Back</button>
+      <div id="club-content" class="detail-box"></div>
     </section>
 
     <section id="view-news" class="view">
@@ -1311,16 +1130,16 @@
     ];
 
     const UPCOMING_MW19 = [
-      { upday: "fri", home: "Leeds United", away: "Everton", kickoff: "Fri 1 Jan, 20:00 GMT", venue: "Elland Road, Leeds", prob: [51, 27, 22] },
-      { upday: "sat", home: "Brighton & Hove Albion", away: "Manchester United", kickoff: "Sat 2 Jan, 12:30 GMT", venue: "American Express Stadium, Brighton", prob: [58, 23, 19] },
-      { upday: "sat", home: "Arsenal", away: "Ipswich Town", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Emirates Stadium, London", prob: [82, 12, 6] },
-      { upday: "sat", home: "Brentford", away: "Crystal Palace", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Gtech Community Stadium, Brentford", prob: [59, 23, 18] },
-      { upday: "sat", home: "Liverpool", away: "Coventry City", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Anfield, Liverpool", prob: [76, 15, 9] },
-      { upday: "sat", home: "Nottingham Forest", away: "Fulham", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "City Ground, Nottingham", prob: [51, 27, 22] },
-      { upday: "sat", home: "Sunderland", away: "Hull City", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Stadium of Light, Sunderland", prob: [46, 29, 25] },
-      { upday: "sat", home: "AFC Bournemouth", away: "Aston Villa", kickoff: "Sat 2 Jan, 17:30 GMT", venue: "Vitality Stadium, Bournemouth", prob: [43, 26, 31] },
-      { upday: "sun", home: "Chelsea", away: "Newcastle United", kickoff: "Sun 3 Jan, 14:00 GMT", venue: "Stamford Bridge, London", prob: [52, 24, 24] },
-      { upday: "sun", home: "Manchester City", away: "Tottenham Hotspur", kickoff: "Sun 3 Jan, 16:30 GMT", venue: "Etihad Stadium, Manchester", prob: [59, 22, 19] }
+      { home: "Leeds United", away: "Everton", kickoff: "Fri 1 Jan, 20:00 GMT", venue: "Elland Road, Leeds", prob: [51, 27, 22] },
+      { home: "Brighton & Hove Albion", away: "Manchester United", kickoff: "Sat 2 Jan, 12:30 GMT", venue: "American Express Stadium, Brighton", prob: [58, 23, 19] },
+      { home: "Arsenal", away: "Ipswich Town", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Emirates Stadium, London", prob: [82, 12, 6] },
+      { home: "Brentford", away: "Crystal Palace", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Gtech Community Stadium, Brentford", prob: [59, 23, 18] },
+      { home: "Liverpool", away: "Coventry City", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Anfield, Liverpool", prob: [76, 15, 9] },
+      { home: "Nottingham Forest", away: "Fulham", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "City Ground, Nottingham", prob: [51, 27, 22] },
+      { home: "Sunderland", away: "Hull City", kickoff: "Sat 2 Jan, 15:00 GMT", venue: "Stadium of Light, Sunderland", prob: [46, 29, 25] },
+      { home: "AFC Bournemouth", away: "Aston Villa", kickoff: "Sat 2 Jan, 17:30 GMT", venue: "Vitality Stadium, Bournemouth", prob: [43, 26, 31] },
+      { home: "Chelsea", away: "Newcastle United", kickoff: "Sun 3 Jan, 14:00 GMT", venue: "Stamford Bridge, London", prob: [52, 24, 24] },
+      { home: "Manchester City", away: "Tottenham Hotspur", kickoff: "Sun 3 Jan, 16:30 GMT", venue: "Etihad Stadium, Manchester", prob: [59, 22, 19] }
     ];
 
     const STORIES = [
@@ -1563,10 +1382,7 @@
       { pos: 20, club: "Ipswich Town", p: 18, w: 3, d: 4, l: 11, gd: "-21", pts: 13 }
     ];
 
-    const FAV_STORAGE_KEY = "football_central_fav_club";
-    const MW19_FIRST_KICKOFF_MS = Date.UTC(2027, 0, 1, 20, 0, 0);
-
-    /* New Feature 1: All-Time XI Squad Builder */
+    /* Added Feature 1: All-Time XI Squad Builder */
     const XI_STORAGE_KEY = "football_central_xi_v1";
     const FORMATIONS = {
       "4-3-3": [
@@ -1589,7 +1405,7 @@
       ]
     };
 
-    /* New Feature 2: Football Trivia Quiz */
+    /* Added Feature 2: Football Trivia Quiz */
     const TRIVIA_BEST_KEY = "football_central_trivia_best";
     const TRIVIA_QUESTIONS = [
       {
@@ -1624,31 +1440,16 @@
       }
     ];
 
-    /* New Feature 3: Saved Reading List */
+    /* Added Feature 3: Saved Reading List */
     const SAVED_STORIES_KEY = "football_central_saved_stories_v1";
 
     let previousView = "home";
     let activeDayFilter = "all";
-    let activeUpcomingFilter = "all";
     let triviaIndex = 0;
     let triviaScore = 0;
     let triviaAnswered = false;
 
     const shortName = (name) => SHORT_NAMES[name] || name;
-
-    function getSavedFavClub() {
-      try {
-        const saved = localStorage.getItem(FAV_STORAGE_KEY);
-        if (saved && TABLE_ROWS.some((r) => r.club === saved)) return saved;
-      } catch (e) {}
-      return "Liverpool";
-    }
-
-    function setSavedFavClub(clubName) {
-      try {
-        localStorage.setItem(FAV_STORAGE_KEY, clubName);
-      } catch (e) {}
-    }
 
     function getSavedStoryIds() {
       try {
@@ -1805,7 +1606,6 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn";
-      btn.style.marginTop = "0";
       btn.textContent = "Read Story";
       btn.addEventListener("click", () => openArticle(story.id));
       actions.appendChild(btn);
@@ -1817,103 +1617,6 @@
       body.appendChild(actions);
       card.appendChild(body);
       return card;
-    }
-
-    function renderFavClubPin() {
-      const pin = document.getElementById("fav-club-pin");
-      if (!pin) return;
-      const selectedClub = getSavedFavClub();
-      const row = TABLE_ROWS.find((r) => r.club === selectedClub) || TABLE_ROWS[0];
-      const lastMatch = FIXTURES.find((f) => f.home === row.club || f.away === row.club);
-      const nextMatch = UPCOMING_MW19.find((m) => m.home === row.club || m.away === row.club);
-
-      pin.innerHTML = "";
-
-      const top = document.createElement("div");
-      top.className = "fav-header";
-
-      const titleWrap = document.createElement("div");
-      const h2 = document.createElement("span");
-      h2.className = "tag";
-      h2.textContent = "Pinned Club";
-      titleWrap.appendChild(h2);
-
-      const sel = document.createElement("select");
-      sel.className = "fav-select";
-      sel.setAttribute("aria-label", "Choose your favorite club");
-      TABLE_ROWS.forEach((r) => {
-        const opt = document.createElement("option");
-        opt.value = r.club;
-        opt.textContent = r.club;
-        if (r.club === row.club) opt.selected = true;
-        sel.appendChild(opt);
-      });
-      sel.addEventListener("change", (e) => {
-        setSavedFavClub(e.target.value);
-        renderFavClubPin();
-      });
-
-      top.appendChild(titleWrap);
-      top.appendChild(sel);
-      pin.appendChild(top);
-
-      const summary = document.createElement("div");
-      summary.className = "fav-summary";
-
-      const clubInfo = document.createElement("div");
-      clubInfo.className = "fav-club-info";
-      clubInfo.appendChild(createLogoImg(row.club, true));
-
-      const metaBox = document.createElement("div");
-      const nameEl = document.createElement("div");
-      nameEl.style.fontWeight = "800";
-      nameEl.style.fontSize = "0.98rem";
-      nameEl.textContent = `${row.club} (#${row.pos} • ${row.pts} pts)`;
-      metaBox.appendChild(nameEl);
-      metaBox.appendChild(createFormRow(row.club));
-      clubInfo.appendChild(metaBox);
-
-      const fixBox = document.createElement("div");
-      fixBox.className = "fav-fixtures";
-      if (lastMatch) {
-        const d1 = document.createElement("div");
-        d1.innerHTML = `<strong>MW18:</strong> ${shortName(lastMatch.home)} ${lastMatch.hs}–${lastMatch.as} ${shortName(lastMatch.away)} (${lastMatch.date})`;
-        fixBox.appendChild(d1);
-      }
-      if (nextMatch) {
-        const d2 = document.createElement("div");
-        d2.innerHTML = `<strong>Next (MW19):</strong> ${shortName(nextMatch.home)} vs ${shortName(nextMatch.away)} • ${nextMatch.kickoff}`;
-        fixBox.appendChild(d2);
-      }
-
-      const actions = document.createElement("div");
-      const openBtn = document.createElement("button");
-      openBtn.type = "button";
-      openBtn.className = "btn";
-      openBtn.textContent = "Club Page";
-      openBtn.addEventListener("click", () => openClub(row.club));
-      actions.appendChild(openBtn);
-
-      summary.appendChild(clubInfo);
-      summary.appendChild(fixBox);
-      summary.appendChild(actions);
-      pin.appendChild(summary);
-    }
-
-    function updateCountdown() {
-      const el = document.getElementById("mw19-countdown");
-      if (!el) return;
-      const diff = MW19_FIRST_KICKOFF_MS - Date.now();
-      if (diff <= 0) {
-        el.textContent = "MW19 Kickoff Window Open";
-        return;
-      }
-      const totalSeconds = Math.floor(diff / 1000);
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const mins = Math.floor((totalSeconds % 3600) / 60);
-      const secs = totalSeconds % 60;
-      el.textContent = `${days}d ${hours}h ${mins}m ${secs}s`;
     }
 
     function renderMatchStrip() {
@@ -1985,7 +1688,6 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn";
-      btn.style.marginTop = "0";
       btn.textContent = "Read Story";
       btn.addEventListener("click", () => openArticle(lead.id));
       actions.appendChild(btn);
@@ -2188,13 +1890,11 @@
       });
     }
 
-    function renderUpcoming(upday = activeUpcomingFilter) {
-      activeUpcomingFilter = upday;
+    function renderUpcoming() {
       const list = document.getElementById("upcoming-list");
       if (!list) return;
       list.innerHTML = "";
-      const items = upday === "all" ? UPCOMING_MW19 : UPCOMING_MW19.filter((m) => m.upday === upday);
-      items.forEach((m) => {
+      UPCOMING_MW19.forEach((m) => {
         const card = document.createElement("div");
         card.className = "upcoming-card";
 
@@ -2272,76 +1972,6 @@
         tile.appendChild(meta);
         grid.appendChild(tile);
       });
-    }
-
-    function initH2H() {
-      const selA = document.getElementById("h2h-club-a");
-      const selB = document.getElementById("h2h-club-b");
-      if (!selA || !selB) return;
-
-      selA.innerHTML = "";
-      selB.innerHTML = "";
-      TABLE_ROWS.forEach((r, idx) => {
-        const optA = document.createElement("option");
-        optA.value = r.club;
-        optA.textContent = r.club;
-        if (idx === 0) optA.selected = true;
-        selA.appendChild(optA);
-
-        const optB = document.createElement("option");
-        optB.value = r.club;
-        optB.textContent = r.club;
-        if (idx === 3) optB.selected = true;
-        selB.appendChild(optB);
-      });
-
-      selA.addEventListener("change", renderH2H);
-      selB.addEventListener("change", renderH2H);
-      renderH2H();
-    }
-
-    function buildH2HColumn(clubName) {
-      const row = TABLE_ROWS.find((r) => r.club === clubName) || TABLE_ROWS[0];
-      const lastMatch = FIXTURES.find((f) => f.home === row.club || f.away === row.club);
-      const nextMatch = UPCOMING_MW19.find((m) => m.home === row.club || m.away === row.club);
-
-      const col = document.createElement("div");
-      col.className = "h2h-col";
-
-      const head = document.createElement("div");
-      head.className = "h2h-team-head";
-      head.appendChild(createLogoImg(row.club, true));
-      head.appendChild(document.createTextNode(row.club));
-      col.appendChild(head);
-
-      const metrics = [
-        ["Position", `#${row.pos}`],
-        ["Points", `${row.pts}`],
-        ["Record (W-D-L)", `${row.w}-${row.d}-${row.l}`],
-        ["Goal Diff", `${row.gd}`],
-        ["MW18 Result", lastMatch ? `${shortName(lastMatch.home)} ${lastMatch.hs}–${lastMatch.as} ${shortName(lastMatch.away)}` : "—"],
-        ["Next (MW19)", nextMatch ? `${shortName(nextMatch.home)} vs ${shortName(nextMatch.away)} (${nextMatch.kickoff})` : "—"]
-      ];
-
-      metrics.forEach(([k, v]) => {
-        const rEl = document.createElement("div");
-        rEl.className = "h2h-row";
-        rEl.innerHTML = `<span>${k}</span><strong>${v}</strong>`;
-        col.appendChild(rEl);
-      });
-
-      col.appendChild(createFormRow(row.club));
-      return col;
-    }
-
-    function renderH2H() {
-      const selA = document.getElementById("h2h-club-a");
-      const selB = document.getElementById("h2h-club-b");
-      const box = document.getElementById("h2h-comparison");
-      if (!selA || !selB || !box) return;
-      box.innerHTML = "";
-      box.appendChild(buildH2HColumn(selA.value));
-      box.appendChild(buildH2HColumn(selB.value));
     }
 
     function renderStats() {
@@ -2725,14 +2355,6 @@
       });
     });
 
-    document.querySelectorAll("#upcoming-day-filters .filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#upcoming-day-filters .filter-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        renderUpcoming(pill.dataset.upday);
-      });
-    });
-
     document.getElementById("xi-formation").addEventListener("change", (e) => {
       const state = getXiState();
       state.formation = e.target.value;
@@ -2753,20 +2375,16 @@
     document.getElementById("club-back-btn").addEventListener("click", () => showView(previousView || "clubs"));
 
     renderMatchStrip();
-    renderFavClubPin();
     renderLeadStory();
     renderSections();
     renderFixtures("all");
-    renderUpcoming("all");
+    renderUpcoming();
     renderTable();
     renderClubs();
-    initH2H();
     renderStats();
     renderXiBuilder();
     renderTrivia();
     renderSavedStories();
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
