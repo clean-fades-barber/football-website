@@ -421,6 +421,14 @@
     .card h3 { margin: 0; font-size: 1.04rem; line-height: 1.3; }
     .card p { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; }
 
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
     .btn {
       background: var(--accent);
       color: #052e16;
@@ -431,10 +439,25 @@
       font-size: 0.86rem;
       cursor: pointer;
       width: fit-content;
-      margin-top: 4px;
     }
 
     .btn:hover { background: var(--accent-dark); color: #fff; }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost.saved {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
     .btn-secondary {
       background: var(--surface);
@@ -622,6 +645,96 @@
 
     .h2h-row:last-child { border-bottom: none; }
     .h2h-row span { color: var(--muted); }
+
+    /* All-Time XI Pitch Builder */
+    .xi-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pitch-board {
+      background: linear-gradient(180deg, #14532d 0%, #166534 50%, #14532d 100%);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 16px 12px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .pitch-line {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+      justify-items: center;
+    }
+
+    .pitch-slot {
+      width: 100%;
+      max-width: 170px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pitch-pos {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .pitch-input {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Trivia Quiz */
+    .trivia-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .trivia-options {
+      display: grid;
+      gap: 9px;
+      margin: 12px 0;
+    }
+
+    .trivia-opt {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .trivia-opt:hover { border-color: var(--accent); }
+    .trivia-opt.correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .trivia-opt.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
 
     /* Clubs Directory Grid */
     .clubs-grid {
@@ -944,6 +1057,9 @@
       <button class="nav-btn" type="button" data-nav="clubs">Clubs</button>
       <button class="nav-btn" type="button" data-nav="h2h">H2H</button>
       <button class="nav-btn" type="button" data-nav="stats">Stats</button>
+      <button class="nav-btn" type="button" data-nav="xi">XI Builder</button>
+      <button class="nav-btn" type="button" data-nav="trivia">Trivia</button>
+      <button class="nav-btn" type="button" data-nav="saved">Saved</button>
       <button class="nav-btn" type="button" data-nav="news">News</button>
       <button class="nav-btn" type="button" data-nav="liverpool">Liverpool</button>
       <button class="nav-btn" type="button" data-nav="transfers">Transfers</button>
@@ -1049,9 +1165,33 @@
       <p class="note">2026–27 Premier League stats via premierleague.com (around Matchweek 18).</p>
     </section>
 
-    <section id="view-club" class="view">
-      <button id="club-back-btn" class="btn-secondary" type="button">&larr; Back</button>
-      <div id="club-content" class="detail-box"></div>
+    <section id="view-xi" class="view">
+      <h2 class="section-title">All-Time XI Squad Builder</h2>
+      <div class="detail-box">
+        <div class="xi-toolbar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="xi-formation" class="read-time" style="font-weight:700;">Formation:</label>
+            <select id="xi-formation" class="fav-select">
+              <option value="4-3-3">4-3-3</option>
+              <option value="4-4-2">4-4-2</option>
+              <option value="3-5-2">3-5-2</option>
+            </select>
+          </div>
+          <button id="xi-clear-btn" class="btn-ghost" type="button">Clear Squad</button>
+        </div>
+        <div id="xi-pitch" class="pitch-board"></div>
+      </div>
+      <p class="note">Your players and formation save automatically in this browser.</p>
+    </section>
+
+    <section id="view-trivia" class="view">
+      <h2 class="section-title">Football Trivia Quiz</h2>
+      <div id="trivia-box" class="detail-box"></div>
+    </section>
+
+    <section id="view-saved" class="view">
+      <h2 class="section-title">Saved Reading List</h2>
+      <div id="saved-cards" class="cards-grid"></div>
     </section>
 
     <section id="view-news" class="view">
@@ -1426,9 +1566,73 @@
     const FAV_STORAGE_KEY = "football_central_fav_club";
     const MW19_FIRST_KICKOFF_MS = Date.UTC(2027, 0, 1, 20, 0, 0);
 
+    /* New Feature 1: All-Time XI Squad Builder */
+    const XI_STORAGE_KEY = "football_central_xi_v1";
+    const FORMATIONS = {
+      "4-3-3": [
+        ["LW", "ST", "RW"],
+        ["LCM", "CDM", "RCM"],
+        ["LB", "LCB", "RCB", "RB"],
+        ["GK"]
+      ],
+      "4-4-2": [
+        ["LS", "RS"],
+        ["LM", "LCM", "RCM", "RM"],
+        ["LB", "LCB", "RCB", "RB"],
+        ["GK"]
+      ],
+      "3-5-2": [
+        ["LS", "RS"],
+        ["LWB", "LCM", "CAM", "RCM", "RWB"],
+        ["LCB", "CB", "RCB"],
+        ["GK"]
+      ]
+    };
+
+    /* New Feature 2: Football Trivia Quiz */
+    const TRIVIA_BEST_KEY = "football_central_trivia_best";
+    const TRIVIA_QUESTIONS = [
+      {
+        q: "Which country has won the most FIFA Men's World Cup titles?",
+        options: ["Germany", "Brazil", "Argentina", "Italy"],
+        answer: 1,
+        explain: "Brazil leads with 5 World Cup titles (1958, 1962, 1970, 1994, and 2002)."
+      },
+      {
+        q: "How many players are on the pitch per team at kickoff in standard 11-a-side football?",
+        options: ["10", "11", "12", "9"],
+        answer: 1,
+        explain: "Each team starts with 11 players on the pitch, including the goalkeeper."
+      },
+      {
+        q: "Which stadium is the home ground of Liverpool FC?",
+        options: ["Goodison Park", "Etihad Stadium", "Anfield", "Stamford Bridge"],
+        answer: 2,
+        explain: "Anfield has been Liverpool FC's home stadium since the club was founded in 1892."
+      },
+      {
+        q: "How long is a standard football match before stoppage time or extra time?",
+        options: ["80 minutes", "90 minutes", "100 minutes", "75 minutes"],
+        answer: 1,
+        explain: "A standard match consists of two 45-minute halves (90 minutes total)."
+      },
+      {
+        q: "Which player has won the most Ballon d'Or awards in men's football history?",
+        options: ["Cristiano Ronaldo", "Lionel Messi", "Michel Platini", "Johan Cruyff"],
+        answer: 1,
+        explain: "Lionel Messi holds the record with 8 Ballon d'Or awards."
+      }
+    ];
+
+    /* New Feature 3: Saved Reading List */
+    const SAVED_STORIES_KEY = "football_central_saved_stories_v1";
+
     let previousView = "home";
     let activeDayFilter = "all";
     let activeUpcomingFilter = "all";
+    let triviaIndex = 0;
+    let triviaScore = 0;
+    let triviaAnswered = false;
 
     const shortName = (name) => SHORT_NAMES[name] || name;
 
@@ -1443,6 +1647,65 @@
     function setSavedFavClub(clubName) {
       try {
         localStorage.setItem(FAV_STORAGE_KEY, clubName);
+      } catch (e) {}
+    }
+
+    function getSavedStoryIds() {
+      try {
+        const raw = localStorage.getItem(SAVED_STORIES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function toggleSavedStory(storyId) {
+      const ids = getSavedStoryIds();
+      const idx = ids.indexOf(storyId);
+      if (idx >= 0) ids.splice(idx, 1);
+      else ids.push(storyId);
+      try {
+        localStorage.setItem(SAVED_STORIES_KEY, JSON.stringify(ids));
+      } catch (e) {}
+      renderLeadStory();
+      renderSections();
+      renderSavedStories();
+    }
+
+    function getXiState() {
+      try {
+        const raw = localStorage.getItem(XI_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed === "object") {
+          return {
+            formation: FORMATIONS[parsed.formation] ? parsed.formation : "4-3-3",
+            players: parsed.players && typeof parsed.players === "object" ? parsed.players : {}
+          };
+        }
+      } catch (e) {}
+      return { formation: "4-3-3", players: {} };
+    }
+
+    function saveXiState(state) {
+      try {
+        localStorage.setItem(XI_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getTriviaBest() {
+      try {
+        return Number(localStorage.getItem(TRIVIA_BEST_KEY) || "0") || 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function saveTriviaBest(score) {
+      try {
+        if (score > getTriviaBest()) {
+          localStorage.setItem(TRIVIA_BEST_KEY, String(score));
+        }
       } catch (e) {}
     }
 
@@ -1505,6 +1768,19 @@
       return row;
     }
 
+    function createSaveButton(storyId) {
+      const isSaved = getSavedStoryIds().includes(storyId);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = isSaved ? "btn-ghost saved" : "btn-ghost";
+      btn.textContent = isSaved ? "Saved" : "Save";
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleSavedStory(storyId);
+      });
+      return btn;
+    }
+
     function createCard(story) {
       const card = document.createElement("article");
       card.className = "card";
@@ -1523,15 +1799,22 @@
       h3.textContent = story.title;
       const summary = document.createElement("p");
       summary.textContent = story.summary;
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn";
+      btn.style.marginTop = "0";
       btn.textContent = "Read Story";
       btn.addEventListener("click", () => openArticle(story.id));
+      actions.appendChild(btn);
+      actions.appendChild(createSaveButton(story.id));
+
       body.appendChild(createMetaRow(story));
       body.appendChild(h3);
       body.appendChild(summary);
-      body.appendChild(btn);
+      body.appendChild(actions);
       card.appendChild(body);
       return card;
     }
@@ -1696,15 +1979,22 @@
       h1.textContent = lead.title;
       const summary = document.createElement("p");
       summary.textContent = lead.summary;
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn";
+      btn.style.marginTop = "0";
       btn.textContent = "Read Story";
       btn.addEventListener("click", () => openArticle(lead.id));
+      actions.appendChild(btn);
+      actions.appendChild(createSaveButton(lead.id));
+
       body.appendChild(createMetaRow(lead));
       body.appendChild(h1);
       body.appendChild(summary);
-      body.appendChild(btn);
+      body.appendChild(actions);
       card.appendChild(body);
       container.appendChild(card);
     }
@@ -1720,6 +2010,148 @@
         container.innerHTML = "";
         STORIES.filter((s) => s.sections.includes(sec)).forEach((s) => container.appendChild(createCard(s)));
       });
+    }
+
+    function renderSavedStories() {
+      const container = document.getElementById("saved-cards");
+      if (!container) return;
+      const ids = getSavedStoryIds();
+      const savedList = STORIES.filter((s) => ids.includes(s.id));
+      container.innerHTML = "";
+      if (!savedList.length) {
+        container.innerHTML = `<p class="empty-msg">No saved stories yet. Tap "Save" on any story card to keep it here.</p>`;
+        return;
+      }
+      savedList.forEach((s) => container.appendChild(createCard(s)));
+    }
+
+    function renderXiBuilder() {
+      const sel = document.getElementById("xi-formation");
+      const pitch = document.getElementById("xi-pitch");
+      if (!sel || !pitch) return;
+
+      const state = getXiState();
+      sel.value = state.formation;
+      pitch.innerHTML = "";
+
+      const lines = FORMATIONS[state.formation] || FORMATIONS["4-3-3"];
+      lines.forEach((line) => {
+        const lineEl = document.createElement("div");
+        lineEl.className = "pitch-line";
+        line.forEach((pos) => {
+          const slotKey = `${state.formation}:${pos}`;
+          const slot = document.createElement("div");
+          slot.className = "pitch-slot";
+
+          const lbl = document.createElement("span");
+          lbl.className = "pitch-pos";
+          lbl.textContent = pos;
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "pitch-input";
+          input.placeholder = `${pos} player`;
+          input.value = state.players[slotKey] || "";
+          input.addEventListener("input", (e) => {
+            const current = getXiState();
+            current.players[slotKey] = e.target.value;
+            saveXiState(current);
+          });
+
+          slot.appendChild(lbl);
+          slot.appendChild(input);
+          lineEl.appendChild(slot);
+        });
+        pitch.appendChild(lineEl);
+      });
+    }
+
+    function renderTrivia() {
+      const box = document.getElementById("trivia-box");
+      if (!box) return;
+      box.innerHTML = "";
+
+      const best = getTriviaBest();
+      const top = document.createElement("div");
+      top.className = "trivia-top";
+
+      if (triviaIndex >= TRIVIA_QUESTIONS.length) {
+        saveTriviaBest(triviaScore);
+        const updatedBest = getTriviaBest();
+        top.innerHTML = `<span>Quiz Complete</span><span>Best Score: <strong>${updatedBest}/${TRIVIA_QUESTIONS.length}</strong></span>`;
+        box.appendChild(top);
+
+        const h3 = document.createElement("h3");
+        h3.style.margin = "8px 0";
+        h3.textContent = `You scored ${triviaScore} out of ${TRIVIA_QUESTIONS.length}`;
+        box.appendChild(h3);
+
+        const restartBtn = document.createElement("button");
+        restartBtn.type = "button";
+        restartBtn.className = "btn";
+        restartBtn.textContent = "Play Again";
+        restartBtn.addEventListener("click", () => {
+          triviaIndex = 0;
+          triviaScore = 0;
+          triviaAnswered = false;
+          renderTrivia();
+        });
+        box.appendChild(restartBtn);
+        return;
+      }
+
+      const item = TRIVIA_QUESTIONS[triviaIndex];
+      top.innerHTML = `<span>Question ${triviaIndex + 1} of ${TRIVIA_QUESTIONS.length} • Score: <strong>${triviaScore}</strong></span><span>Best: <strong>${best}/${TRIVIA_QUESTIONS.length}</strong></span>`;
+      box.appendChild(top);
+
+      const qEl = document.createElement("h3");
+      qEl.style.margin = "6px 0 10px";
+      qEl.textContent = item.q;
+      box.appendChild(qEl);
+
+      const optsWrap = document.createElement("div");
+      optsWrap.className = "trivia-options";
+
+      const feedback = document.createElement("p");
+      feedback.className = "note";
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "btn";
+      nextBtn.style.display = "none";
+      nextBtn.textContent = triviaIndex + 1 === TRIVIA_QUESTIONS.length ? "See Final Score" : "Next Question";
+      nextBtn.addEventListener("click", () => {
+        triviaIndex += 1;
+        triviaAnswered = false;
+        renderTrivia();
+      });
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "trivia-opt";
+        btn.textContent = optText;
+        btn.addEventListener("click", () => {
+          if (triviaAnswered) return;
+          triviaAnswered = true;
+          const allBtns = optsWrap.querySelectorAll(".trivia-opt");
+          allBtns.forEach((b, bIdx) => {
+            if (bIdx === item.answer) b.classList.add("correct");
+            else if (bIdx === idx) b.classList.add("wrong");
+          });
+          if (idx === item.answer) {
+            triviaScore += 1;
+            saveTriviaBest(triviaScore);
+          }
+          feedback.textContent = item.explain;
+          nextBtn.style.display = "inline-block";
+        });
+        optsWrap.appendChild(btn);
+      });
+
+      box.appendChild(optsWrap);
+      box.appendChild(feedback);
+      box.appendChild(nextBtn);
     }
 
     function renderFixtures(day = "all") {
@@ -1997,6 +2429,9 @@
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.nav === viewName);
       });
+      if (viewName === "saved") renderSavedStories();
+      if (viewName === "xi") renderXiBuilder();
+      if (viewName === "trivia") renderTrivia();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2298,6 +2733,20 @@
       });
     });
 
+    document.getElementById("xi-formation").addEventListener("change", (e) => {
+      const state = getXiState();
+      state.formation = e.target.value;
+      saveXiState(state);
+      renderXiBuilder();
+    });
+
+    document.getElementById("xi-clear-btn").addEventListener("click", () => {
+      const state = getXiState();
+      state.players = {};
+      saveXiState(state);
+      renderXiBuilder();
+    });
+
     document.getElementById("global-search").addEventListener("input", (e) => runGlobalSearch(e.target.value));
     document.getElementById("back-btn").addEventListener("click", () => showView(previousView || "home"));
     document.getElementById("match-back-btn").addEventListener("click", () => showView(previousView || "fixtures"));
@@ -2313,6 +2762,9 @@
     renderClubs();
     initH2H();
     renderStats();
+    renderXiBuilder();
+    renderTrivia();
+    renderSavedStories();
     updateCountdown();
     setInterval(updateCountdown, 1000);
   </script>
