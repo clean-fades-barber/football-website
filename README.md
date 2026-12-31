@@ -1,2 +1,2 @@
 # food-hub
-Football news, Premier League updates and analysis.
+Easy food recipes and famous chefs and their stories 
