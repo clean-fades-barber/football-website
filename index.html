@@ -429,6 +429,68 @@
     .club-tile strong { font-size: 0.86rem; line-height: 1.2; }
     .club-tile span { font-size: 0.74rem; color: var(--muted); }
 
+    /* Stats Leaderboard */
+    .stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .leader-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .leader-row:last-child { border-bottom: none; }
+
+    .leader-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .leader-rank {
+      width: 20px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .leader-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .leader-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .leader-club {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .leader-val {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
     /* Detail Box */
     .detail-box {
       background: var(--surface);
@@ -660,6 +722,7 @@
       <button class="nav-btn" type="button" data-nav="fixtures">Scores</button>
       <button class="nav-btn" type="button" data-nav="table">Table</button>
       <button class="nav-btn" type="button" data-nav="clubs">Clubs</button>
+      <button class="nav-btn" type="button" data-nav="stats">Stats</button>
       <button class="nav-btn" type="button" data-nav="news">News</button>
       <button class="nav-btn" type="button" data-nav="liverpool">Liverpool</button>
       <button class="nav-btn" type="button" data-nav="transfers">Transfers</button>
@@ -716,6 +779,15 @@
     <section id="view-clubs" class="view">
       <h2 class="section-title">Premier League Clubs</h2>
       <div id="clubs-grid" class="clubs-grid"></div>
+    </section>
+
+    <section id="view-stats" class="view">
+      <h2 class="section-title">Top Scorers (Golden Boot)</h2>
+      <div id="scorers-list" class="stats-card"></div>
+
+      <h2 class="section-title">Top Assists (Playmakers)</h2>
+      <div id="assists-list" class="stats-card"></div>
+      <p class="note">Sample 2026–27 leaderboards — tap any club row to open that team's page.</p>
     </section>
 
     <section id="view-club" class="view">
@@ -814,13 +886,29 @@
       "Tottenham Hotspur": ["D", "L", "W", "D", "L"],
       "Nottingham Forest": ["D", "L", "D", "W", "L"],
       "Everton": ["D", "W", "L", "D", "L"],
-      "Manchester United": ["W", "L", "L", "D", "L"],
+      "Manchester United": ["W", "W", "L", "L", "D"],
       "Sunderland": ["L", "W", "D", "L", "D"],
       "Coventry City": ["L", "L", "W", "L", "L"],
       "Fulham": ["L", "D", "L", "D", "L"],
       "Crystal Palace": ["L", "L", "D", "L", "W"],
       "Ipswich Town": ["L", "L", "L", "D", "L"]
     };
+
+    const TOP_SCORERS = [
+      { player: "Florian Wirtz", club: "Liverpool", goals: 14 },
+      { player: "Erling Haaland", club: "Manchester City", goals: 13 },
+      { player: "Bukayo Saka", club: "Arsenal", goals: 11 },
+      { player: "Evan Ferguson", club: "Brighton & Hove Albion", goals: 10 },
+      { player: "Cole Palmer", club: "Chelsea", goals: 9 }
+    ];
+
+    const TOP_ASSISTS = [
+      { player: "Alexis Mac Allister", club: "Liverpool", assists: 9 },
+      { player: "Martin Ødegaard", club: "Arsenal", assists: 8 },
+      { player: "Bryan Mbeumo", club: "Brentford", assists: 7 },
+      { player: "Kevin De Bruyne", club: "Manchester City", assists: 7 },
+      { player: "Dominic Solanke", club: "Tottenham Hotspur", assists: 6 }
+    ];
 
     const STORIES = [
       {
@@ -1293,6 +1381,84 @@
       });
     }
 
+    function renderStats() {
+      const scorersEl = document.getElementById("scorers-list");
+      const assistsEl = document.getElementById("assists-list");
+      if (!scorersEl || !assistsEl) return;
+
+      scorersEl.innerHTML = "";
+      TOP_SCORERS.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "leader-row";
+        row.style.cursor = "pointer";
+        row.addEventListener("click", () => openClub(item.club));
+
+        const left = document.createElement("div");
+        left.className = "leader-left";
+        const rank = document.createElement("span");
+        rank.className = "leader-rank";
+        rank.textContent = idx + 1;
+        left.appendChild(rank);
+        left.appendChild(createLogoImg(item.club));
+
+        const info = document.createElement("div");
+        info.className = "leader-info";
+        const nm = document.createElement("span");
+        nm.className = "leader-name";
+        nm.textContent = item.player;
+        const cl = document.createElement("span");
+        cl.className = "leader-club";
+        cl.textContent = shortName(item.club);
+        info.appendChild(nm);
+        info.appendChild(cl);
+        left.appendChild(info);
+
+        const val = document.createElement("span");
+        val.className = "leader-val";
+        val.textContent = `${item.goals} G`;
+
+        row.appendChild(left);
+        row.appendChild(val);
+        scorersEl.appendChild(row);
+      });
+
+      assistsEl.innerHTML = "";
+      TOP_ASSISTS.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "leader-row";
+        row.style.cursor = "pointer";
+        row.addEventListener("click", () => openClub(item.club));
+
+        const left = document.createElement("div");
+        left.className = "leader-left";
+        const rank = document.createElement("span");
+        rank.className = "leader-rank";
+        rank.textContent = idx + 1;
+        left.appendChild(rank);
+        left.appendChild(createLogoImg(item.club));
+
+        const info = document.createElement("div");
+        info.className = "leader-info";
+        const nm = document.createElement("span");
+        nm.className = "leader-name";
+        nm.textContent = item.player;
+        const cl = document.createElement("span");
+        cl.className = "leader-club";
+        cl.textContent = shortName(item.club);
+        info.appendChild(nm);
+        info.appendChild(cl);
+        left.appendChild(info);
+
+        const val = document.createElement("span");
+        val.className = "leader-val";
+        val.textContent = `${item.assists} A`;
+
+        row.appendChild(left);
+        row.appendChild(val);
+        assistsEl.appendChild(row);
+      });
+    }
+
     function showView(viewName) {
       document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
       const target = document.getElementById(`view-${viewName}`);
@@ -1590,6 +1756,7 @@
     renderFixtures("all");
     renderTable();
     renderClubs();
+    renderStats();
   </script>
 </body>
 </html>
