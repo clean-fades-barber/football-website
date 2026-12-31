@@ -353,7 +353,7 @@
       margin-bottom: 14px;
     }
 
-    /* Fixtures List */
+    /* Fixtures & Upcoming List */
     .fixture-list { display: grid; gap: 10px; }
 
     .fixture-item {
@@ -372,6 +372,18 @@
     }
 
     .fixture-item:hover { border-color: var(--accent); }
+
+    .upcoming-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .fixture-teams {
       display: flex;
@@ -402,6 +414,17 @@
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--muted);
+    }
+
+    .kickoff-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
     }
 
     /* Clubs Directory Grid */
@@ -720,6 +743,7 @@
     <nav class="nav-bar" aria-label="Primary Navigation">
       <button class="nav-btn active" type="button" data-nav="home">Home</button>
       <button class="nav-btn" type="button" data-nav="fixtures">Scores</button>
+      <button class="nav-btn" type="button" data-nav="upcoming">Upcoming (MW19)</button>
       <button class="nav-btn" type="button" data-nav="table">Table</button>
       <button class="nav-btn" type="button" data-nav="clubs">Clubs</button>
       <button class="nav-btn" type="button" data-nav="stats">Stats</button>
@@ -749,6 +773,12 @@
       <p class="note">Tap any match for venue info, match events, table context, and related stories.</p>
     </section>
 
+    <section id="view-upcoming" class="view">
+      <h2 class="section-title">Matchweek 19 Fixtures (Jan 1–3, 2027)</h2>
+      <div id="upcoming-list" class="fixture-list"></div>
+      <p class="note">Confirmed 2026–27 Premier League Matchweek 19 schedule (times shown in UTC).</p>
+    </section>
+
     <section id="view-table" class="view">
       <h2 class="section-title">Premier League Table</h2>
       <div class="table-wrap">
@@ -773,7 +803,7 @@
         <span><i style="background: var(--uel);"></i>Europa League</span>
         <span><i style="background: var(--rel);"></i>Relegation</span>
       </div>
-      <p class="note">2026–27 standings after Matchweek 18 (Dec 30, 2026). Tap any club to view form and stats.</p>
+      <p class="note">Premier League standings view. Tap any club to view form and stats.</p>
     </section>
 
     <section id="view-clubs" class="view">
@@ -787,7 +817,7 @@
 
       <h2 class="section-title">Top Assists (Playmakers)</h2>
       <div id="assists-list" class="stats-card"></div>
-      <p class="note">Sample 2026–27 leaderboards — tap any club row to open that team's page.</p>
+      <p class="note">2026–27 Premier League stats via premierleague.com (around Matchweek 18).</p>
     </section>
 
     <section id="view-club" class="view">
@@ -895,19 +925,33 @@
     };
 
     const TOP_SCORERS = [
-      { player: "Florian Wirtz", club: "Liverpool", goals: 14 },
-      { player: "Erling Haaland", club: "Manchester City", goals: 13 },
-      { player: "Bukayo Saka", club: "Arsenal", goals: 11 },
-      { player: "Evan Ferguson", club: "Brighton & Hove Albion", goals: 10 },
-      { player: "Cole Palmer", club: "Chelsea", goals: 9 }
+      { player: "Erling Haaland", club: "Manchester City", goals: 16 },
+      { player: "Dominic Calvert-Lewin", club: "Leeds United", goals: 10 },
+      { player: "Nicolas Jackson", club: "Aston Villa", goals: 10 },
+      { player: "Harvey Barnes", club: "Newcastle United", goals: 8 },
+      { player: "João Pedro", club: "Chelsea", goals: 8 },
+      { player: "Alysson", club: "Aston Villa", goals: 8 }
     ];
 
     const TOP_ASSISTS = [
-      { player: "Alexis Mac Allister", club: "Liverpool", assists: 9 },
-      { player: "Martin Ødegaard", club: "Arsenal", assists: 8 },
-      { player: "Bryan Mbeumo", club: "Brentford", assists: 7 },
-      { player: "Kevin De Bruyne", club: "Manchester City", assists: 7 },
-      { player: "Dominic Solanke", club: "Tottenham Hotspur", assists: 6 }
+      { player: "Johan Manzambi", club: "Aston Villa", assists: 8 },
+      { player: "Maxim De Cuyper", club: "Brighton & Hove Albion", assists: 6 },
+      { player: "Joško Gvardiol", club: "Manchester City", assists: 6 },
+      { player: "Declan Rice", club: "Arsenal", assists: 6 },
+      { player: "Florian Wirtz", club: "Liverpool", assists: 6 }
+    ];
+
+    const UPCOMING_MW19 = [
+      { home: "Leeds United", away: "Everton", kickoff: "Fri 1 Jan, 20:00 UTC", venue: "Elland Road, Leeds" },
+      { home: "Brighton & Hove Albion", away: "Manchester United", kickoff: "Sat 2 Jan, 12:30 UTC", venue: "American Express Stadium, Brighton" },
+      { home: "Arsenal", away: "Ipswich Town", kickoff: "Sat 2 Jan, 15:00 UTC", venue: "Emirates Stadium, London" },
+      { home: "Brentford", away: "Crystal Palace", kickoff: "Sat 2 Jan, 15:00 UTC", venue: "Gtech Community Stadium, Brentford" },
+      { home: "Liverpool", away: "Coventry City", kickoff: "Sat 2 Jan, 15:00 UTC", venue: "Anfield, Liverpool" },
+      { home: "Nottingham Forest", away: "Fulham", kickoff: "Sat 2 Jan, 15:00 UTC", venue: "City Ground, Nottingham" },
+      { home: "Sunderland", away: "Hull City", kickoff: "Sat 2 Jan, 15:00 UTC", venue: "Stadium of Light, Sunderland" },
+      { home: "AFC Bournemouth", away: "Aston Villa", kickoff: "Sat 2 Jan, 17:30 UTC", venue: "Vitality Stadium, Bournemouth" },
+      { home: "Chelsea", away: "Newcastle United", kickoff: "Sun 3 Jan, 14:00 UTC", venue: "Stamford Bridge, London" },
+      { home: "Manchester City", away: "Tottenham Hotspur", kickoff: "Sun 3 Jan, 16:30 UTC", venue: "Etihad Stadium, Manchester" }
     ];
 
     const STORIES = [
@@ -1333,6 +1377,37 @@
       });
     }
 
+    function renderUpcoming() {
+      const list = document.getElementById("upcoming-list");
+      if (!list) return;
+      list.innerHTML = "";
+      UPCOMING_MW19.forEach((m) => {
+        const card = document.createElement("div");
+        card.className = "upcoming-card";
+
+        const teams = document.createElement("div");
+        teams.className = "fixture-teams";
+        const t1 = document.createElement("span");
+        t1.className = "team-inline";
+        t1.appendChild(createLogoImg(m.home));
+        t1.appendChild(document.createTextNode(m.home));
+        const t2 = document.createElement("span");
+        t2.className = "team-inline";
+        t2.appendChild(createLogoImg(m.away));
+        t2.appendChild(document.createTextNode(m.away));
+        teams.appendChild(t1);
+        teams.appendChild(t2);
+
+        const info = document.createElement("div");
+        info.className = "kickoff-badge";
+        info.innerHTML = `${m.kickoff}<span class="fixture-sub">${m.venue}</span>`;
+
+        card.appendChild(teams);
+        card.appendChild(info);
+        list.appendChild(card);
+      });
+    }
+
     function renderTable() {
       const tbody = document.getElementById("table-body");
       tbody.innerHTML = "";
@@ -1680,9 +1755,10 @@
 
       const matchedClubs = TABLE_ROWS.filter((r) => r.club.toLowerCase().includes(q));
       const matchedMatches = FIXTURES.filter((f) => f.home.toLowerCase().includes(q) || f.away.toLowerCase().includes(q));
+      const matchedUpcoming = UPCOMING_MW19.filter((m) => m.home.toLowerCase().includes(q) || m.away.toLowerCase().includes(q));
       const matchedStories = STORIES.filter((s) => s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q) || s.category.toLowerCase().includes(q));
 
-      if (!matchedClubs.length && !matchedMatches.length && !matchedStories.length) {
+      if (!matchedClubs.length && !matchedMatches.length && !matchedUpcoming.length && !matchedStories.length) {
         container.innerHTML = `<p class="empty-msg">No clubs, matches, or stories found for "${query.trim()}".</p>`;
       } else {
         if (matchedClubs.length) {
@@ -1719,6 +1795,18 @@
           });
           container.appendChild(list);
         }
+        if (matchedUpcoming.length) {
+          const uList = document.createElement("div");
+          uList.className = "fixture-list";
+          uList.style.marginBottom = "18px";
+          matchedUpcoming.forEach((m) => {
+            const card = document.createElement("div");
+            card.className = "upcoming-card";
+            card.innerHTML = `<div class="fixture-teams"><span>${shortName(m.home)} vs ${shortName(m.away)}</span></div><div class="kickoff-badge">${m.kickoff}<span class="fixture-sub">${m.venue}</span></div>`;
+            uList.appendChild(card);
+          });
+          container.appendChild(uList);
+        }
         if (matchedStories.length) {
           const cg = document.createElement("div");
           cg.className = "cards-grid";
@@ -1754,6 +1842,7 @@
     renderLeadStory();
     renderSections();
     renderFixtures("all");
+    renderUpcoming();
     renderTable();
     renderClubs();
     renderStats();
