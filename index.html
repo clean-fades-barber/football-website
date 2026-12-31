@@ -84,6 +84,22 @@
       padding: 12px;
     }
 
+    .card-img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+
+    .chef-img {
+      max-height: 240px;
+      object-position: top center;
+    }
+
     .row-top {
       display: flex;
       justify-content: space-between;
@@ -166,6 +182,8 @@
         genre: "Bakery",
         time: "25 mins",
         servings: "4 flatbreads",
+        img: "images/flatbreads.jpg",
+        imgAlt: "Sliced skillet flatbreads with herbs",
         ingredients: [
           "200g plain flour + extra for dusting",
           "150g plain Greek yogurt or natural yogurt",
@@ -186,6 +204,8 @@
         genre: "Meats",
         time: "15 mins",
         servings: "2 servings",
+        img: "images/steak.jpg",
+        imgAlt: "Pan-seared steak basted with garlic herb butter",
         ingredients: [
           "2 steaks (about 2–2.5cm thick, room temperature)",
           "Salt and black pepper",
@@ -206,6 +226,8 @@
         genre: "Pastries",
         time: "25 mins",
         servings: "4 tarts",
+        img: "images/apple-tarts.jpg",
+        imgAlt: "Golden puff pastry tarts topped with sliced apples",
         ingredients: [
           "1 sheet ready-rolled puff pastry",
           "2 apples, cored and thinly sliced",
@@ -226,18 +248,24 @@
       {
         name: "Marie-Antoine Carême",
         era: "1784–1833 • French Pastry & Grande Cuisine",
+        img: "images/careme.jpg",
+        imgAlt: "Portrait of Marie-Antoine Carême",
         summary: "Starting out working in modest Parisian eateries during turbulent times, Carême rose to become one of the most celebrated chefs and pastry architects of his era, known for intricate sugar and pastry structures and helping shape modern French culinary craft.",
         takeaway: "Great pastry and cooking rely on clean fundamentals, structure, and repetition before decoration."
       },
       {
         name: "Georges Auguste Escoffier",
         era: "1846–1935 • Kitchen Organization & Classics",
+        img: "images/escoffier.jpg",
+        imgAlt: "Portrait of Georges Auguste Escoffier",
         summary: "Escoffier helped bring order and clarity to professional kitchens, introducing structured stations and simplifying heavy classical menus so dishes could be cooked consistently and efficiently.",
         takeaway: "Good prep and clear steps turn chaotic cooking into something calm and repeatable."
       },
       {
         name: "Pierre Hermé",
         era: "Born 1961 • Modern Pâtisserie",
+        img: "images/herme.jpg",
+        imgAlt: "Portrait of Pierre Hermé",
         summary: "Trained in classical French pastry from a young age, Hermé became famous for bold, balanced flavor pairings and elevating everyday treats like macarons with focused technique.",
         takeaway: "Even simple desserts stand out when sweetness, acidity, and texture are kept in balance."
       }
@@ -264,6 +292,19 @@
       render();
     }
 
+    function createCardImage(src, alt, extraClass = "") {
+      if (!src) return null;
+      const img = document.createElement("img");
+      img.className = `card-img ${extraClass}`.trim();
+      img.src = src;
+      img.alt = alt || "";
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+      });
+      return img;
+    }
+
     function renderFilters() {
       const container = document.getElementById("genre-filters");
       container.innerHTML = "";
@@ -286,6 +327,9 @@
       const isSaved = savedIds.includes(recipe.id);
       const card = document.createElement("article");
       card.className = "panel";
+
+      const img = createCardImage(recipe.img, recipe.imgAlt);
+      if (img) card.appendChild(img);
 
       const top = document.createElement("div");
       top.className = "row-top";
@@ -351,6 +395,9 @@
       CHEF_STORIES.forEach((chef) => {
         const card = document.createElement("article");
         card.className = "panel";
+
+        const img = createCardImage(chef.img, chef.imgAlt, "chef-img");
+        if (img) card.appendChild(img);
 
         const h2 = document.createElement("h2");
         h2.textContent = chef.name;
