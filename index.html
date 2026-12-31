@@ -312,6 +312,21 @@
       background: #0b1220;
     }
 
+    .shop-media {
+      width: 100%;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shop-media svg {
+      width: 118px;
+      height: 118px;
+    }
+
     .card-body {
       padding: 14px;
       display: flex;
@@ -1118,6 +1133,14 @@
         <span class="tag" id="cart-badge">Cart: 0 items</span>
       </div>
       <div id="shop-grid" class="cards-grid"></div>
+      <div class="detail-box" style="margin-top:8px;">
+        <div class="meta-row" style="margin-bottom:10px;">
+          <h3 style="margin:0;">Your Demo Cart</h3>
+          <button id="clear-cart-btn" class="btn-ghost" type="button">Clear Cart</button>
+        </div>
+        <div id="cart-items-list"></div>
+        <div id="cart-total" style="margin-top:10px;font-weight:800;color:var(--accent);"></div>
+      </div>
       <p class="note">Demo showcase only — no real checkout or payments are active on this page.</p>
     </section>
 
@@ -1722,9 +1745,53 @@
     const CART_KEY = "fc_shop_cart_v1";
 
     const SHOP_ITEMS = [
-      { id: "kit-2627", name: "2026–27 Home Match Shirt (Demo)", price: "£75.00", tag: "Apparel", desc: "Lightweight replica jersey concept." },
-      { id: "scarf-fc", name: "Football Central Knit Scarf (Demo)", price: "£20.00", tag: "Accessories", desc: "Double-sided supporter scarf." },
-      { id: "ball-pro", name: "Matchweek Training Ball (Demo)", price: "£30.00", tag: "Equipment", desc: "All-weather size 5 training ball." }
+      {
+        id: "kit-2627",
+        name: "2026–27 Home Match Shirt (Demo)",
+        price: 75,
+        tag: "Apparel",
+        desc: "Lightweight replica jersey concept.",
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Match Shirt">
+          <path d="M35 20 L15 36 L26 54 L36 46 L36 100 L84 100 L84 46 L94 54 L105 36 L85 20 L70 28 L50 28 Z" fill="#16a34a" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M48 28 Q60 40 72 28" fill="none" stroke="#f8fafc" stroke-width="3"/>
+          <text x="60" y="72" text-anchor="middle" fill="#052e16" font-size="20" font-weight="900">FC</text>
+        </svg>`
+      },
+      {
+        id: "scarf-fc",
+        name: "Football Central Knit Scarf (Demo)",
+        price: 20,
+        tag: "Accessories",
+        desc: "Double-sided supporter scarf.",
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Knit Scarf">
+          <rect x="14" y="42" width="92" height="32" rx="6" fill="#22c55e" stroke="#f8fafc" stroke-width="3"/>
+          <rect x="28" y="42" width="12" height="32" fill="#0f172a"/>
+          <rect x="54" y="42" width="12" height="32" fill="#0f172a"/>
+          <rect x="80" y="42" width="12" height="32" fill="#0f172a"/>
+          <line x1="14" y1="48" x2="6" y2="48" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <line x1="14" y1="58" x2="6" y2="58" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <line x1="14" y1="68" x2="6" y2="68" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <line x1="106" y1="48" x2="114" y2="48" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <line x1="106" y1="58" x2="114" y2="58" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <line x1="106" y1="68" x2="114" y2="68" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: "ball-pro",
+        name: "Matchweek Training Ball (Demo)",
+        price: 30,
+        tag: "Equipment",
+        desc: "All-weather size 5 training ball.",
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Football">
+          <circle cx="60" cy="60" r="44" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+          <polygon points="60,40 76,52 70,71 50,71 44,52" fill="#0f172a"/>
+          <line x1="60" y1="40" x2="60" y2="17" stroke="#0f172a" stroke-width="3"/>
+          <line x1="76" y1="52" x2="100" y2="45" stroke="#0f172a" stroke-width="3"/>
+          <line x1="70" y1="71" x2="86" y2="95" stroke="#0f172a" stroke-width="3"/>
+          <line x1="50" y1="71" x2="34" y2="95" stroke="#0f172a" stroke-width="3"/>
+          <line x1="44" y1="52" x2="20" y2="45" stroke="#0f172a" stroke-width="3"/>
+        </svg>`
+      }
     ];
 
     let previousView = "home";
@@ -1925,24 +1992,34 @@
     }
 
     function getCart() {
-      try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch (e) { return []; }
+      try {
+        const parsed = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
     }
 
     function renderShop() {
       const grid = document.getElementById("shop-grid");
       const badge = document.getElementById("cart-badge");
-      if (!grid || !badge) return;
+      const cartList = document.getElementById("cart-items-list");
+      const cartTotal = document.getElementById("cart-total");
+      if (!grid || !badge || !cartList || !cartTotal) return;
+
       const cart = getCart();
       badge.textContent = `Cart: ${cart.length} item${cart.length === 1 ? "" : "s"}`;
+
       grid.innerHTML = "";
       SHOP_ITEMS.forEach((item) => {
         const card = document.createElement("article");
         card.className = "card";
         card.innerHTML = `
+          <div class="shop-media">${item.svg}</div>
           <div class="card-body">
             <div class="meta-row">
               <span class="tag">${item.tag}</span>
-              <strong style="color:var(--accent);">${item.price}</strong>
+              <strong style="color:var(--accent);">£${item.price.toFixed(2)}</strong>
             </div>
             <h3>${item.name}</h3>
             <p>${item.desc}</p>
@@ -1958,6 +2035,42 @@
         });
         grid.appendChild(card);
       });
+
+      cartList.innerHTML = "";
+      if (!cart.length) {
+        cartList.innerHTML = `<p class="empty-msg" style="margin:0;">Your demo cart is empty. Add an item above to preview it here.</p>`;
+        cartTotal.textContent = "";
+        return;
+      }
+
+      const counts = {};
+      cart.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
+
+      let total = 0;
+      Object.entries(counts).forEach(([id, qty]) => {
+        const item = SHOP_ITEMS.find((x) => x.id === id);
+        if (!item) return;
+        total += item.price * qty;
+
+        const row = document.createElement("div");
+        row.className = "leader-row";
+        row.innerHTML = `
+          <div class="leader-info">
+            <span class="leader-name">${item.name} × ${qty}</span>
+            <span class="leader-club">£${(item.price * qty).toFixed(2)}</span>
+          </div>
+          <button type="button" class="btn-ghost">Remove</button>`;
+        row.querySelector("button").addEventListener("click", () => {
+          const next = getCart();
+          const idx = next.indexOf(id);
+          if (idx >= 0) next.splice(idx, 1);
+          try { localStorage.setItem(CART_KEY, JSON.stringify(next)); } catch (e) {}
+          renderShop();
+        });
+        cartList.appendChild(row);
+      });
+
+      cartTotal.textContent = `Demo Total: £${total.toFixed(2)}`;
     }
 
     function createLogoImg(teamName, isLarge = false) {
@@ -2969,6 +3082,11 @@
       state.players = {};
       saveXiState(state);
       renderXiBuilder();
+    });
+
+    document.getElementById("clear-cart-btn").addEventListener("click", () => {
+      try { localStorage.setItem(CART_KEY, "[]"); } catch (e) {}
+      renderShop();
     });
 
     const digestBtn = document.getElementById("digest-btn");
