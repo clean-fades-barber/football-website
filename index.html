@@ -17,6 +17,7 @@
       --ucl: #3b82f6;
       --uel: #f59e0b;
       --rel: #ef4444;
+      --gold: #eab308;
     }
 
     * { box-sizing: border-box; }
@@ -318,6 +319,16 @@
       border-radius: 999px;
     }
 
+    .tag-gold {
+      color: #fde047;
+      background: rgba(234, 179, 8, 0.16);
+    }
+
+    .tag-uefa {
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+    }
+
     .read-time {
       font-size: 0.76rem;
       color: var(--muted);
@@ -578,6 +589,35 @@
       font-weight: 900;
       color: var(--accent);
       white-space: nowrap;
+    }
+
+    /* Ballon d'Or / UEFA Hub Cards */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .award-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .award-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .award-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     /* All-Time XI Pitch Builder */
@@ -903,6 +943,8 @@
       <button class="nav-btn" type="button" data-nav="table">Table</button>
       <button class="nav-btn" type="button" data-nav="clubs">Clubs</button>
       <button class="nav-btn" type="button" data-nav="stats">Stats</button>
+      <button class="nav-btn" type="button" data-nav="uefa">UEFA</button>
+      <button class="nav-btn" type="button" data-nav="awards">Awards</button>
       <button class="nav-btn" type="button" data-nav="xi">XI Builder</button>
       <button class="nav-btn" type="button" data-nav="trivia">Trivia</button>
       <button class="nav-btn" type="button" data-nav="saved">Saved</button>
@@ -918,6 +960,12 @@
       <div id="match-strip" class="match-strip"></div>
       <div id="lead-story"></div>
       <h2 class="section-title">Latest Stories</h2>
+      <div class="filter-row" id="home-comp-filters">
+        <button class="filter-pill active" type="button" data-comp="all">All</button>
+        <button class="filter-pill" type="button" data-comp="Premier League">Premier League</button>
+        <button class="filter-pill" type="button" data-comp="UEFA">UEFA</button>
+        <button class="filter-pill" type="button" data-comp="Ballon d'Or">Ballon d'Or</button>
+      </div>
       <div id="home-cards" class="cards-grid"></div>
     </section>
 
@@ -979,6 +1027,22 @@
       <p class="note">2026–27 Premier League stats via premierleague.com (around Matchweek 18).</p>
     </section>
 
+    <section id="view-uefa" class="view">
+      <h2 class="section-title">UEFA Competitions Hub</h2>
+      <div id="uefa-overview" class="awards-grid"></div>
+      <h2 class="section-title">European Format &amp; Trophy Archive</h2>
+      <div id="uefa-list" class="stats-card"></div>
+      <p class="note">UEFA Champions League, Europa League, Conference League, and Women's Champions League overview.</p>
+    </section>
+
+    <section id="view-awards" class="view">
+      <h2 class="section-title">Ballon d'Or Awards Hub</h2>
+      <div id="awards-grid" class="awards-grid"></div>
+      <h2 class="section-title">Ballon d'Or History &amp; Records</h2>
+      <div id="awards-records" class="stats-card"></div>
+      <p class="note">Major honours overview covering Men's &amp; Women's Ballon d'Or, Kopa Trophy, and Yashin Trophy.</p>
+    </section>
+
     <section id="view-xi" class="view">
       <h2 class="section-title">All-Time XI Squad Builder</h2>
       <div class="detail-box">
@@ -1000,6 +1064,12 @@
 
     <section id="view-trivia" class="view">
       <h2 class="section-title">Football Trivia Quiz</h2>
+      <div class="filter-row" id="trivia-comp-filters">
+        <button class="filter-pill active" type="button" data-tcomp="all">All</button>
+        <button class="filter-pill" type="button" data-tcomp="Premier League">Premier League</button>
+        <button class="filter-pill" type="button" data-tcomp="UEFA">UEFA</button>
+        <button class="filter-pill" type="button" data-tcomp="Ballon d'Or">Ballon d'Or</button>
+      </div>
       <div id="trivia-box" class="detail-box"></div>
     </section>
 
@@ -1015,6 +1085,12 @@
 
     <section id="view-news" class="view">
       <h2 class="section-title">Football News</h2>
+      <div class="filter-row" id="news-comp-filters">
+        <button class="filter-pill active" type="button" data-ncomp="all">All</button>
+        <button class="filter-pill" type="button" data-ncomp="Premier League">Premier League</button>
+        <button class="filter-pill" type="button" data-ncomp="UEFA">UEFA</button>
+        <button class="filter-pill" type="button" data-ncomp="Ballon d'Or">Ballon d'Or</button>
+      </div>
       <div id="news-cards" class="cards-grid"></div>
     </section>
 
@@ -1147,6 +1223,7 @@
         id: "liverpool-villa-comeback",
         title: "Liverpool rally from two down to defeat Aston Villa 5–2",
         category: "Match Report",
+        competition: "Premier League",
         readTime: "2 min read",
         sections: ["home", "news", "liverpool"],
         matchId: "mw18-avl-liv",
@@ -1164,6 +1241,7 @@
         id: "messi-inter-miami",
         title: "Messi’s move to Inter Miami",
         category: "Featured",
+        competition: "Ballon d'Or",
         readTime: "2 min read",
         sections: ["home", "news"],
         image: "IMG_1165.jpeg",
@@ -1178,6 +1256,7 @@
         id: "anfield",
         title: "Anfield",
         category: "Liverpool",
+        competition: "Premier League",
         readTime: "2 min read",
         sections: ["home", "liverpool"],
         matchId: "mw18-avl-liv",
@@ -1193,6 +1272,7 @@
         id: "transfer-window-explainer",
         title: "Transfer window explainer",
         category: "Transfers",
+        competition: "UEFA",
         readTime: "3 min read",
         sections: ["home", "transfers"],
         image: "",
@@ -1207,6 +1287,7 @@
         id: "modern-midfielder",
         title: "Modern midfielder",
         category: "Analysis",
+        competition: "UEFA",
         readTime: "3 min read",
         sections: ["home", "analysis"],
         matchId: "mw18-avl-liv",
@@ -1222,6 +1303,7 @@
         id: "premier-league-popularity",
         title: "Premier League popularity",
         category: "Analysis",
+        competition: "Premier League",
         readTime: "2 min read",
         sections: ["home", "news", "analysis"],
         image: "",
@@ -1230,6 +1312,36 @@
         body: [
           "Fast tempo, squad depth across mid-table clubs, and weekly high-stakes matchups keep the Premier League front and center for global fans.",
           "Even outside the title race, tight battles for European spots and survival keep matches meaningful late into the season."
+        ]
+      },
+      {
+        id: "uefa-league-phase-guide",
+        title: "How the UEFA Champions League league phase works",
+        category: "UEFA",
+        competition: "UEFA",
+        readTime: "2 min read",
+        sections: ["home", "news", "analysis"],
+        image: "",
+        imageAlt: "",
+        summary: "From 36 clubs in a single table to automatic Round of 16 spots and the two-legged knockout play-offs.",
+        body: [
+          "Under the 36-team league phase format, every club plays eight different opponents — four at home and four away — instead of a traditional four-team group.",
+          "The top eight teams advance directly to the Round of 16, while teams finishing 9th to 24th enter a two-legged knockout play-off round."
+        ]
+      },
+      {
+        id: "ballon-dor-criteria-guide",
+        title: "Ballon d'Or awards explained: Kopa, Yashin & main trophies",
+        category: "Ballon d'Or",
+        competition: "Ballon d'Or",
+        readTime: "2 min read",
+        sections: ["home", "news"],
+        image: "",
+        imageAlt: "",
+        summary: "A quick breakdown of the Men's & Women's Ballon d'Or plus the awards for best young player and goalkeeper.",
+        body: [
+          "Presented annually by France Football, the Ballon d'Or honours the standout footballers across club and international competitions.",
+          "Alongside the Men's and Women's Ballon d'Or, the ceremony awards the Kopa Trophy (best under-21 player) and the Yashin Trophy (best goalkeeper)."
         ]
       }
     ];
@@ -1382,6 +1494,36 @@
       { pos: 20, club: "Ipswich Town", p: 18, w: 3, d: 4, l: 11, gd: "-21", pts: 13 }
     ];
 
+    /* Added Data: UEFA Hub */
+    const UEFA_OVERVIEW = [
+      { tag: "Champions League", title: "UEFA Champions League", desc: "36-team league phase where the top 8 qualify automatically for the Round of 16 and places 9–24 enter play-offs." },
+      { tag: "Europa League", title: "UEFA Europa League", desc: "Europe's second-tier club competition featuring domestic cup winners and top league finishers across Europe." },
+      { tag: "Conference League", title: "UEFA Conference League", desc: "Gives clubs from a wide range of European associations a pathway to continental silverware." },
+      { tag: "UWCL", title: "Women's Champions League", desc: "Europe's premier women's club tournament showcasing the continent's top squads." }
+    ];
+
+    const UEFA_ARCHIVE = [
+      { rank: "15", name: "Real Madrid", sub: "All-time European Cup / Champions League titles leader", val: "UCL Record" },
+      { rank: "7", name: "AC Milan", sub: "Second all-time in European Cup / Champions League titles", val: "7 Titles" },
+      { rank: "6", name: "Liverpool & Bayern Munich", sub: "Joint-third all-time in European Cup / Champions League titles", val: "6 Titles" },
+      { rank: "7", name: "Sevilla FC", sub: "All-time UEFA Cup / Europa League titles leader", val: "UEL Record" }
+    ];
+
+    /* Added Data: Ballon d'Or Awards Hub */
+    const AWARDS_HIGHLIGHTS = [
+      { tag: "Men's Ballon d'Or", title: "Individual Season Honour", desc: "Awarded annually by France Football to the top men's player across club and international football." },
+      { tag: "Ballon d'Or Féminin", title: "Women's Top Honour", desc: "Celebrates the standout women's footballer in the world each season." },
+      { tag: "Kopa Trophy", title: "Best Young Player (U21)", desc: "Recognises the best performing player aged under 21, voted by former Ballon d'Or winners." },
+      { tag: "Yashin Trophy", title: "Best Goalkeeper", desc: "Honours the world's top goalkeeper across the season, named after Lev Yashin." }
+    ];
+
+    const AWARDS_RECORDS = [
+      { rank: "1", name: "Lionel Messi", sub: "All-time men's Ballon d'Or record holder", val: "8 Awards" },
+      { rank: "2", name: "Cristiano Ronaldo", sub: "Second all-time in men's Ballon d'Or wins", val: "5 Awards" },
+      { rank: "3", name: "Michel Platini / Johan Cruyff / Marco van Basten", sub: "Three-time men's Ballon d'Or winners", val: "3 Awards" },
+      { rank: "1956", name: "Inaugural Ceremony", sub: "First Ballon d'Or presented by France Football", val: "Stanley Matthews" }
+    ];
+
     /* Added Feature 1: All-Time XI Squad Builder */
     const XI_STORAGE_KEY = "football_central_xi_v1";
     const FORMATIONS = {
@@ -1405,38 +1547,50 @@
       ]
     };
 
-    /* Added Feature 2: Football Trivia Quiz */
+    /* Added Feature 2: Football Trivia Quiz (with Competition Tags) */
     const TRIVIA_BEST_KEY = "football_central_trivia_best";
     const TRIVIA_QUESTIONS = [
       {
-        q: "Which country has won the most FIFA Men's World Cup titles?",
-        options: ["Germany", "Brazil", "Argentina", "Italy"],
+        comp: "Ballon d'Or",
+        q: "Which player has won the most Ballon d'Or awards in men's football history?",
+        options: ["Cristiano Ronaldo", "Lionel Messi", "Michel Platini", "Johan Cruyff"],
         answer: 1,
-        explain: "Brazil leads with 5 World Cup titles (1958, 1962, 1970, 1994, and 2002)."
+        explain: "Lionel Messi holds the record with 8 Ballon d'Or awards."
       },
       {
-        q: "How many players are on the pitch per team at kickoff in standard 11-a-side football?",
-        options: ["10", "11", "12", "9"],
-        answer: 1,
-        explain: "Each team starts with 11 players on the pitch, including the goalkeeper."
+        comp: "UEFA",
+        q: "Which club holds the all-time record for the most European Cup / UEFA Champions League titles?",
+        options: ["AC Milan", "Liverpool", "Real Madrid", "Bayern Munich"],
+        answer: 2,
+        explain: "Real Madrid leads all clubs with 15 European Cup / UEFA Champions League titles."
       },
       {
+        comp: "Premier League",
         q: "Which stadium is the home ground of Liverpool FC?",
         options: ["Goodison Park", "Etihad Stadium", "Anfield", "Stamford Bridge"],
         answer: 2,
         explain: "Anfield has been Liverpool FC's home stadium since the club was founded in 1892."
       },
       {
-        q: "How long is a standard football match before stoppage time or extra time?",
-        options: ["80 minutes", "90 minutes", "100 minutes", "75 minutes"],
+        comp: "UEFA",
+        q: "Which club has won the most UEFA Cup / Europa League titles?",
+        options: ["Inter Milan", "Sevilla FC", "Juventus", "Atletico Madrid"],
         answer: 1,
-        explain: "A standard match consists of two 45-minute halves (90 minutes total)."
+        explain: "Sevilla FC holds the record with 7 UEFA Cup / Europa League titles."
       },
       {
-        q: "Which player has won the most Ballon d'Or awards in men's football history?",
-        options: ["Cristiano Ronaldo", "Lionel Messi", "Michel Platini", "Johan Cruyff"],
+        comp: "Ballon d'Or",
+        q: "Which Ballon d'Or ceremony trophy honours the best goalkeeper in the world?",
+        options: ["Kopa Trophy", "Yashin Trophy", "Gerd Müller Trophy", "Sócrates Award"],
         answer: 1,
-        explain: "Lionel Messi holds the record with 8 Ballon d'Or awards."
+        explain: "The Yashin Trophy is awarded to the best goalkeeper and is named after Lev Yashin."
+      },
+      {
+        comp: "Premier League",
+        q: "How many players are on the pitch per team at kickoff in standard 11-a-side football?",
+        options: ["10", "11", "12", "9"],
+        answer: 1,
+        explain: "Each team starts with 11 players on the pitch, including the goalkeeper."
       }
     ];
 
@@ -1445,6 +1599,9 @@
 
     let previousView = "home";
     let activeDayFilter = "all";
+    let activeHomeComp = "all";
+    let activeNewsComp = "all";
+    let activeTriviaComp = "all";
     let triviaIndex = 0;
     let triviaScore = 0;
     let triviaAnswered = false;
@@ -1559,7 +1716,10 @@
       const row = document.createElement("div");
       row.className = "meta-row";
       const tag = document.createElement("span");
-      tag.className = "tag";
+      let extraClass = "";
+      if (story.competition === "Ballon d'Or") extraClass = " tag-gold";
+      else if (story.competition === "UEFA") extraClass = " tag-uefa";
+      tag.className = `tag${extraClass}`;
       tag.textContent = story.category;
       const rt = document.createElement("span");
       rt.className = "read-time";
@@ -1704,13 +1864,89 @@
     function renderSections() {
       const homeContainer = document.getElementById("home-cards");
       homeContainer.innerHTML = "";
-      STORIES.slice(1).forEach((s) => homeContainer.appendChild(createCard(s)));
+      const homeItems = STORIES.slice(1).filter((s) => activeHomeComp === "all" || s.competition === activeHomeComp);
+      if (!homeItems.length) {
+        homeContainer.innerHTML = `<p class="empty-msg">No stories found for ${activeHomeComp}.</p>`;
+      } else {
+        homeItems.forEach((s) => homeContainer.appendChild(createCard(s)));
+      }
 
-      ["news", "liverpool", "transfers", "analysis"].forEach((sec) => {
+      const newsContainer = document.getElementById("news-cards");
+      if (newsContainer) {
+        newsContainer.innerHTML = "";
+        const newsItems = STORIES.filter((s) => s.sections.includes("news") && (activeNewsComp === "all" || s.competition === activeNewsComp));
+        if (!newsItems.length) {
+          newsContainer.innerHTML = `<p class="empty-msg">No news found for ${activeNewsComp}.</p>`;
+        } else {
+          newsItems.forEach((s) => newsContainer.appendChild(createCard(s)));
+        }
+      }
+
+      ["liverpool", "transfers", "analysis"].forEach((sec) => {
         const container = document.getElementById(`${sec}-cards`);
         if (!container) return;
         container.innerHTML = "";
         STORIES.filter((s) => s.sections.includes(sec)).forEach((s) => container.appendChild(createCard(s)));
+      });
+    }
+
+    function renderUefaHub() {
+      const overviewEl = document.getElementById("uefa-overview");
+      const listEl = document.getElementById("uefa-list");
+      if (!overviewEl || !listEl) return;
+
+      overviewEl.innerHTML = "";
+      UEFA_OVERVIEW.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "award-card";
+        card.innerHTML = `<span class="tag tag-uefa">${item.tag}</span><h3>${item.title}</h3><p>${item.desc}</p>`;
+        overviewEl.appendChild(card);
+      });
+
+      listEl.innerHTML = "";
+      UEFA_ARCHIVE.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "leader-row";
+        row.innerHTML = `
+          <div class="leader-left">
+            <span class="leader-rank">${item.rank}</span>
+            <div class="leader-info">
+              <span class="leader-name">${item.name}</span>
+              <span class="leader-club">${item.sub}</span>
+            </div>
+          </div>
+          <span class="leader-val" style="color:#93c5fd;">${item.val}</span>`;
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderAwardsHub() {
+      const gridEl = document.getElementById("awards-grid");
+      const recEl = document.getElementById("awards-records");
+      if (!gridEl || !recEl) return;
+
+      gridEl.innerHTML = "";
+      AWARDS_HIGHLIGHTS.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "award-card";
+        card.innerHTML = `<span class="tag tag-gold">${item.tag}</span><h3>${item.title}</h3><p>${item.desc}</p>`;
+        gridEl.appendChild(card);
+      });
+
+      recEl.innerHTML = "";
+      AWARDS_RECORDS.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "leader-row";
+        row.innerHTML = `
+          <div class="leader-left">
+            <span class="leader-rank">${item.rank}</span>
+            <div class="leader-info">
+              <span class="leader-name">${item.name}</span>
+              <span class="leader-club">${item.sub}</span>
+            </div>
+          </div>
+          <span class="leader-val" style="color:#fde047;">${item.val}</span>`;
+        recEl.appendChild(row);
       });
     }
 
@@ -1773,19 +2009,23 @@
       if (!box) return;
       box.innerHTML = "";
 
+      const pool = activeTriviaComp === "all"
+        ? TRIVIA_QUESTIONS
+        : TRIVIA_QUESTIONS.filter((q) => q.comp === activeTriviaComp);
+
       const best = getTriviaBest();
       const top = document.createElement("div");
       top.className = "trivia-top";
 
-      if (triviaIndex >= TRIVIA_QUESTIONS.length) {
-        saveTriviaBest(triviaScore);
+      if (triviaIndex >= pool.length) {
+        if (activeTriviaComp === "all") saveTriviaBest(triviaScore);
         const updatedBest = getTriviaBest();
-        top.innerHTML = `<span>Quiz Complete</span><span>Best Score: <strong>${updatedBest}/${TRIVIA_QUESTIONS.length}</strong></span>`;
+        top.innerHTML = `<span>Quiz Complete</span><span>Best All-Round Score: <strong>${updatedBest}/${TRIVIA_QUESTIONS.length}</strong></span>`;
         box.appendChild(top);
 
         const h3 = document.createElement("h3");
         h3.style.margin = "8px 0";
-        h3.textContent = `You scored ${triviaScore} out of ${TRIVIA_QUESTIONS.length}`;
+        h3.textContent = `You scored ${triviaScore} out of ${pool.length}`;
         box.appendChild(h3);
 
         const restartBtn = document.createElement("button");
@@ -1802,8 +2042,8 @@
         return;
       }
 
-      const item = TRIVIA_QUESTIONS[triviaIndex];
-      top.innerHTML = `<span>Question ${triviaIndex + 1} of ${TRIVIA_QUESTIONS.length} • Score: <strong>${triviaScore}</strong></span><span>Best: <strong>${best}/${TRIVIA_QUESTIONS.length}</strong></span>`;
+      const item = pool[triviaIndex];
+      top.innerHTML = `<span>${item.comp} • Question ${triviaIndex + 1} of ${pool.length} • Score: <strong>${triviaScore}</strong></span><span>Best: <strong>${best}/${TRIVIA_QUESTIONS.length}</strong></span>`;
       box.appendChild(top);
 
       const qEl = document.createElement("h3");
@@ -1821,7 +2061,7 @@
       nextBtn.type = "button";
       nextBtn.className = "btn";
       nextBtn.style.display = "none";
-      nextBtn.textContent = triviaIndex + 1 === TRIVIA_QUESTIONS.length ? "See Final Score" : "Next Question";
+      nextBtn.textContent = triviaIndex + 1 === pool.length ? "See Final Score" : "Next Question";
       nextBtn.addEventListener("click", () => {
         triviaIndex += 1;
         triviaAnswered = false;
@@ -1843,7 +2083,7 @@
           });
           if (idx === item.answer) {
             triviaScore += 1;
-            saveTriviaBest(triviaScore);
+            if (activeTriviaComp === "all") saveTriviaBest(triviaScore);
           }
           feedback.textContent = item.explain;
           nextBtn.style.display = "inline-block";
@@ -2062,6 +2302,8 @@
       if (viewName === "saved") renderSavedStories();
       if (viewName === "xi") renderXiBuilder();
       if (viewName === "trivia") renderTrivia();
+      if (viewName === "uefa") renderUefaHub();
+      if (viewName === "awards") renderAwardsHub();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2277,7 +2519,12 @@
       const matchedClubs = TABLE_ROWS.filter((r) => r.club.toLowerCase().includes(q));
       const matchedMatches = FIXTURES.filter((f) => f.home.toLowerCase().includes(q) || f.away.toLowerCase().includes(q));
       const matchedUpcoming = UPCOMING_MW19.filter((m) => m.home.toLowerCase().includes(q) || m.away.toLowerCase().includes(q));
-      const matchedStories = STORIES.filter((s) => s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q) || s.category.toLowerCase().includes(q));
+      const matchedStories = STORIES.filter((s) =>
+        s.title.toLowerCase().includes(q) ||
+        s.summary.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q) ||
+        (s.competition && s.competition.toLowerCase().includes(q))
+      );
 
       if (!matchedClubs.length && !matchedMatches.length && !matchedUpcoming.length && !matchedStories.length) {
         container.innerHTML = `<p class="empty-msg">No clubs, matches, or stories found for "${query.trim()}".</p>`;
@@ -2355,6 +2602,36 @@
       });
     });
 
+    document.querySelectorAll("#home-comp-filters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#home-comp-filters .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeHomeComp = pill.dataset.comp;
+        renderSections();
+      });
+    });
+
+    document.querySelectorAll("#news-comp-filters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#news-comp-filters .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeNewsComp = pill.dataset.ncomp;
+        renderSections();
+      });
+    });
+
+    document.querySelectorAll("#trivia-comp-filters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#trivia-comp-filters .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeTriviaComp = pill.dataset.tcomp;
+        triviaIndex = 0;
+        triviaScore = 0;
+        triviaAnswered = false;
+        renderTrivia();
+      });
+    });
+
     document.getElementById("xi-formation").addEventListener("change", (e) => {
       const state = getXiState();
       state.formation = e.target.value;
@@ -2382,6 +2659,8 @@
     renderTable();
     renderClubs();
     renderStats();
+    renderUefaHub();
+    renderAwardsHub();
     renderXiBuilder();
     renderTrivia();
     renderSavedStories();
