@@ -495,6 +495,45 @@
       color: var(--text);
     }
 
+    .form-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .form-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .form-w { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+    .form-d { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid #64748b; }
+    .form-l { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+
+    .events-list {
+      list-style: none;
+      margin: 8px 0 16px;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .events-list li {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+    }
+
     .facts-list {
       margin: 10px 0 16px;
       padding-left: 18px;
@@ -644,7 +683,7 @@
         <button class="filter-pill" type="button" data-day="tue">Tue 29 Dec (3)</button>
       </div>
       <div id="fixtures-list" class="fixture-list"></div>
-      <p class="note">Tap any match for full venue info, match notes, and table context.</p>
+      <p class="note">Tap any match for venue info, match events, table context, and related stories.</p>
     </section>
 
     <section id="view-table" class="view">
@@ -671,7 +710,7 @@
         <span><i style="background: var(--uel);"></i>Europa League</span>
         <span><i style="background: var(--rel);"></i>Relegation</span>
       </div>
-      <p class="note">2026–27 standings after Matchweek 18 (Dec 30, 2026). Tap any club to open its team page.</p>
+      <p class="note">2026–27 standings after Matchweek 18 (Dec 30, 2026). Tap any club to view form and stats.</p>
     </section>
 
     <section id="view-clubs" class="view">
@@ -760,6 +799,29 @@
       "Hull City": "Hull"
     };
 
+    const TEAM_FORM = {
+      "Arsenal": ["W", "W", "D", "W", "W"],
+      "Manchester City": ["D", "W", "W", "L", "D"],
+      "Brighton & Hove Albion": ["D", "W", "L", "W", "W"],
+      "Liverpool": ["W", "D", "W", "W", "L"],
+      "Leeds United": ["W", "W", "D", "L", "W"],
+      "Brentford": ["W", "D", "W", "D", "W"],
+      "Chelsea": ["W", "L", "W", "W", "L"],
+      "Aston Villa": ["L", "W", "D", "W", "W"],
+      "Newcastle United": ["D", "L", "W", "D", "W"],
+      "AFC Bournemouth": ["W", "D", "L", "W", "D"],
+      "Hull City": ["L", "D", "W", "L", "W"],
+      "Tottenham Hotspur": ["D", "L", "W", "D", "L"],
+      "Nottingham Forest": ["D", "L", "D", "W", "L"],
+      "Everton": ["D", "W", "L", "D", "L"],
+      "Manchester United": ["W", "L", "L", "D", "L"],
+      "Sunderland": ["L", "W", "D", "L", "D"],
+      "Coventry City": ["L", "L", "W", "L", "L"],
+      "Fulham": ["L", "D", "L", "D", "L"],
+      "Crystal Palace": ["L", "L", "D", "L", "W"],
+      "Ipswich Town": ["L", "L", "L", "D", "L"]
+    };
+
     const STORIES = [
       {
         id: "messi-inter-miami",
@@ -781,6 +843,7 @@
         category: "Liverpool",
         readTime: "2 min read",
         sections: ["home", "liverpool"],
+        matchId: "mw18-avl-liv",
         image: "IMG_1166.jpeg",
         imageAlt: "Anfield stadium atmosphere and stands",
         summary: "Inside one of world football’s most famous grounds and what makes matchdays at Anfield distinct.",
@@ -809,6 +872,7 @@
         category: "Analysis",
         readTime: "3 min read",
         sections: ["home", "analysis"],
+        matchId: "mw18-avl-liv",
         image: "",
         imageAlt: "",
         summary: "Why today’s top midfielders are judged on press resistance, passing angles, and box-to-box work rate.",
@@ -834,16 +898,128 @@
     ];
 
     const FIXTURES = [
-      { id: "mw18-avl-liv", day: "wed", home: "Aston Villa", away: "Liverpool", hs: 2, as: 5, date: "Wed 30 Dec", venue: "Villa Park, Birmingham", note: "Liverpool scored five unanswered second-half goals to overturn a 2–0 deficit at Villa Park.", relatedTab: "liverpool", relatedLabel: "Open Liverpool Hub" },
-      { id: "mw18-ful-ars", day: "wed", home: "Fulham", away: "Arsenal", hs: 1, as: 2, date: "Wed 30 Dec", venue: "Craven Cottage, London", note: "Arsenal edged Fulham 2–1 at Craven Cottage to stay top of the table." },
-      { id: "mw18-ips-che", day: "wed", home: "Ipswich Town", away: "Chelsea", hs: 0, as: 4, date: "Wed 30 Dec", venue: "Portman Road Stadium, Ipswich", note: "Chelsea claimed a 4–0 away win at Portman Road." },
-      { id: "mw18-cry-bou", day: "wed", home: "Crystal Palace", away: "AFC Bournemouth", hs: 0, as: 2, date: "Wed 30 Dec", venue: "Selhurst Park Stadium, London", note: "AFC Bournemouth won 2–0 at Selhurst Park." },
-      { id: "mw18-cov-bre", day: "wed", home: "Coventry City", away: "Brentford", hs: 1, as: 3, date: "Wed 30 Dec", venue: "Coventry Building Society Arena, Coventry", note: "Brentford earned a 3–1 road victory against Coventry City." },
-      { id: "mw18-mun-sun", day: "wed", home: "Manchester United", away: "Sunderland", hs: 2, as: 0, date: "Wed 30 Dec", venue: "Old Trafford, Stretford", note: "Manchester United defeated Sunderland 2–0 at Old Trafford." },
-      { id: "mw18-new-nfo", day: "wed", home: "Newcastle United", away: "Nottingham Forest", hs: 2, as: 2, date: "Wed 30 Dec", venue: "St. James Park, Newcastle upon Tyne", note: "Newcastle United and Nottingham Forest shared the points in a 2–2 draw." },
-      { id: "mw18-eve-mci", day: "tue", home: "Everton", away: "Manchester City", hs: 0, as: 0, date: "Tue 29 Dec", venue: "Hill Dickinson Stadium, Liverpool", note: "Finished goalless on Tuesday night in Liverpool." },
-      { id: "mw18-hul-lee", day: "tue", home: "Hull City", away: "Leeds United", hs: 0, as: 5, date: "Tue 29 Dec", venue: "MKM Stadium, Kingston upon Hull", note: "Leeds United won 5–0 away at Hull City." },
-      { id: "mw18-tot-bha", day: "tue", home: "Tottenham Hotspur", away: "Brighton & Hove Albion", hs: 1, as: 1, date: "Tue 29 Dec", venue: "Tottenham Hotspur Stadium, London", note: "Ended level at 1–1 in North London." }
+      {
+        id: "mw18-avl-liv",
+        day: "wed",
+        home: "Aston Villa",
+        away: "Liverpool",
+        hs: 2,
+        as: 5,
+        date: "Wed 30 Dec",
+        venue: "Villa Park, Birmingham",
+        note: "Liverpool scored five unanswered second-half goals to overturn a 2–0 deficit at Villa Park.",
+        events: ["21' Goal — Pau Torres (Aston Villa)", "26' Penalty Goal — John McGinn (Aston Villa)", "40' Red Card — Tyrone Mings (Aston Villa)", "45+8' Goal — Trey Nyoni (Liverpool)", "62' Goal — Alexis Mac Allister (Liverpool)", "71' Goal — Federico Chiesa (Liverpool)", "87' Goal — Lewis Koumas (Liverpool)", "89' Goal — Florian Wirtz (Liverpool)"],
+        relatedTab: "liverpool",
+        relatedLabel: "Open Liverpool Hub"
+      },
+      {
+        id: "mw18-ful-ars",
+        day: "wed",
+        home: "Fulham",
+        away: "Arsenal",
+        hs: 1,
+        as: 2,
+        date: "Wed 30 Dec",
+        venue: "Craven Cottage, London",
+        note: "Arsenal edged Fulham 2–1 at Craven Cottage to stay top of the table.",
+        events: ["Full-Time Summary: Fulham 1–2 Arsenal at Craven Cottage"]
+      },
+      {
+        id: "mw18-ips-che",
+        day: "wed",
+        home: "Ipswich Town",
+        away: "Chelsea",
+        hs: 0,
+        as: 4,
+        date: "Wed 30 Dec",
+        venue: "Portman Road Stadium, Ipswich",
+        note: "Chelsea claimed a 4–0 away win at Portman Road.",
+        events: ["Full-Time Summary: Ipswich Town 0–4 Chelsea at Portman Road"]
+      },
+      {
+        id: "mw18-cry-bou",
+        day: "wed",
+        home: "Crystal Palace",
+        away: "AFC Bournemouth",
+        hs: 0,
+        as: 2,
+        date: "Wed 30 Dec",
+        venue: "Selhurst Park Stadium, London",
+        note: "AFC Bournemouth won 2–0 at Selhurst Park.",
+        events: ["Full-Time Summary: Crystal Palace 0–2 AFC Bournemouth at Selhurst Park"]
+      },
+      {
+        id: "mw18-cov-bre",
+        day: "wed",
+        home: "Coventry City",
+        away: "Brentford",
+        hs: 1,
+        as: 3,
+        date: "Wed 30 Dec",
+        venue: "Coventry Building Society Arena, Coventry",
+        note: "Brentford earned a 3–1 road victory against Coventry City.",
+        events: ["Full-Time Summary: Coventry City 1–3 Brentford at CBS Arena"]
+      },
+      {
+        id: "mw18-mun-sun",
+        day: "wed",
+        home: "Manchester United",
+        away: "Sunderland",
+        hs: 2,
+        as: 0,
+        date: "Wed 30 Dec",
+        venue: "Old Trafford, Stretford",
+        note: "Manchester United defeated Sunderland 2–0 at Old Trafford.",
+        events: ["Full-Time Summary: Manchester United 2–0 Sunderland at Old Trafford"]
+      },
+      {
+        id: "mw18-new-nfo",
+        day: "wed",
+        home: "Newcastle United",
+        away: "Nottingham Forest",
+        hs: 2,
+        as: 2,
+        date: "Wed 30 Dec",
+        venue: "St. James Park, Newcastle upon Tyne",
+        note: "Newcastle United and Nottingham Forest shared the points in a 2–2 draw.",
+        events: ["Full-Time Summary: Newcastle United 2–2 Nottingham Forest at St. James Park"]
+      },
+      {
+        id: "mw18-eve-mci",
+        day: "tue",
+        home: "Everton",
+        away: "Manchester City",
+        hs: 0,
+        as: 0,
+        date: "Tue 29 Dec",
+        venue: "Hill Dickinson Stadium, Liverpool",
+        note: "Finished goalless on Tuesday night in Liverpool.",
+        events: ["Full-Time Summary: Everton 0–0 Manchester City at Hill Dickinson Stadium"]
+      },
+      {
+        id: "mw18-hul-lee",
+        day: "tue",
+        home: "Hull City",
+        away: "Leeds United",
+        hs: 0,
+        as: 5,
+        date: "Tue 29 Dec",
+        venue: "MKM Stadium, Kingston upon Hull",
+        note: "Leeds United won 5–0 away at Hull City.",
+        events: ["Full-Time Summary: Hull City 0–5 Leeds United at MKM Stadium"]
+      },
+      {
+        id: "mw18-tot-bha",
+        day: "tue",
+        home: "Tottenham Hotspur",
+        away: "Brighton & Hove Albion",
+        hs: 1,
+        as: 1,
+        date: "Tue 29 Dec",
+        venue: "Tottenham Hotspur Stadium, London",
+        note: "Ended level at 1–1 in North London.",
+        events: ["Full-Time Summary: Tottenham Hotspur 1–1 Brighton & Hove Albion"]
+      }
     ];
 
     const TABLE_ROWS = [
@@ -882,6 +1058,23 @@
       img.loading = "lazy";
       img.addEventListener("error", () => img.remove());
       return img;
+    }
+
+    function createFormRow(clubName) {
+      const form = TEAM_FORM[clubName] || [];
+      const row = document.createElement("div");
+      row.className = "form-row";
+      const lbl = document.createElement("span");
+      lbl.className = "read-time";
+      lbl.textContent = "Last 5 form:";
+      row.appendChild(lbl);
+      form.forEach((res) => {
+        const pill = document.createElement("span");
+        pill.className = `form-pill form-${res.toLowerCase()}`;
+        pill.textContent = res;
+        row.appendChild(pill);
+      });
+      return row;
     }
 
     function createMetaRow(story) {
@@ -1132,6 +1325,8 @@
       hero.appendChild(box);
       container.appendChild(hero);
 
+      container.appendChild(createFormRow(row.club));
+
       const stats = document.createElement("div");
       stats.className = "stats-grid";
       [
@@ -1215,6 +1410,22 @@
       hero.appendChild(ab);
       container.appendChild(hero);
 
+      if (f.events && f.events.length) {
+        const evTitle = document.createElement("h3");
+        evTitle.textContent = "Match Events & Notes";
+        evTitle.style.margin = "8px 0 4px";
+        container.appendChild(evTitle);
+
+        const evList = document.createElement("ul");
+        evList.className = "events-list";
+        f.events.forEach((ev) => {
+          const li = document.createElement("li");
+          li.textContent = ev;
+          evList.appendChild(li);
+        });
+        container.appendChild(evList);
+      }
+
       const ul = document.createElement("ul");
       ul.className = "facts-list";
       const liVenue = document.createElement("li");
@@ -1238,6 +1449,20 @@
         ul.appendChild(li);
       }
       container.appendChild(ul);
+
+      const linkedStories = STORIES.filter((s) => s.matchId === f.id);
+      if (linkedStories.length) {
+        const relTitle = document.createElement("h3");
+        relTitle.textContent = "Related Stories";
+        relTitle.style.margin = "14px 0 8px";
+        container.appendChild(relTitle);
+
+        const cg = document.createElement("div");
+        cg.className = "cards-grid";
+        cg.style.marginBottom = "14px";
+        linkedStories.forEach((s) => cg.appendChild(createCard(s)));
+        container.appendChild(cg);
+      }
 
       const btn = document.createElement("button");
       btn.type = "button";
