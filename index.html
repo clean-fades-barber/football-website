@@ -1009,6 +1009,8 @@
       <button class="nav-btn" type="button" data-nav="table">Table</button>
       <button class="nav-btn" type="button" data-nav="clubs">Clubs</button>
       <button class="nav-btn" type="button" data-nav="stats">Stats</button>
+      <button class="nav-btn" type="button" data-nav="predictions">Predictions</button>
+      <button class="nav-btn" type="button" data-nav="shop">Shop</button>
       <button class="nav-btn" type="button" data-nav="uefa">UEFA</button>
       <button class="nav-btn" type="button" data-nav="awards">Awards</button>
       <button class="nav-btn" type="button" data-nav="xi">XI Builder</button>
@@ -1033,6 +1035,17 @@
         <button class="filter-pill" type="button" data-comp="Ballon d'Or">Ballon d'Or</button>
       </div>
       <div id="home-cards" class="cards-grid"></div>
+
+      <div class="detail-box" style="margin-top:20px;">
+        <span class="tag">Weekly Digest Demo</span>
+        <h3 style="margin:8px 0 6px;">Get Matchweek Previews &amp; Top Stats</h3>
+        <p class="note" style="margin:0 0 12px;">Preview layout for a future fan digest (local demo only — no personal details are sent or saved).</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="digest-input" class="global-search" type="text" placeholder="Demo nickname (optional)" style="max-width:260px;" />
+          <button id="digest-btn" class="btn" type="button">Preview Signup</button>
+        </div>
+        <p id="digest-msg" class="note"></p>
+      </div>
     </section>
 
     <section id="view-fixtures" class="view">
@@ -1091,6 +1104,21 @@
       <h2 class="section-title">Top Assists (Playmakers)</h2>
       <div id="assists-list" class="stats-card"></div>
       <p class="note">2026–27 Premier League stats via premierleague.com and FotMob. Tap any player to view goals, assists, and total goal contributions.</p>
+    </section>
+
+    <section id="view-predictions" class="view">
+      <h2 class="section-title">Matchweek 19 Score Predictions</h2>
+      <p class="note">Predict exact scores for the upcoming round. Your picks save locally in this browser.</p>
+      <div id="predictions-list" class="fixture-list" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="view-shop" class="view">
+      <div class="meta-row" style="margin-bottom:12px;">
+        <h2 class="section-title" style="margin:0;">Football Central Fan Shop (Demo)</h2>
+        <span class="tag" id="cart-badge">Cart: 0 items</span>
+      </div>
+      <div id="shop-grid" class="cards-grid"></div>
+      <p class="note">Demo showcase only — no real checkout or payments are active on this page.</p>
     </section>
 
     <section id="view-player" class="view">
@@ -1273,7 +1301,6 @@
       "Florian Wirtz": "https://img.uefa.com/imgml/TP/players/1/2027/cutoff/250139445.webp"
     };
 
-    // Verified 2026-27 Premier League stats via premierleague.com and FotMob
     const PLAYER_SEASON_STATS = {
       "Erling Haaland": { club: "Manchester City", role: "Forward", goals: 16, assists: 1 },
       "Dominic Calvert-Lewin": { club: "Leeds United", role: "Forward", goals: 11, assists: 1 },
@@ -1691,6 +1718,14 @@
     ];
 
     const SAVED_STORIES_KEY = "football_central_saved_stories_v1";
+    const PRED_KEY = "fc_mw19_predictions_v1";
+    const CART_KEY = "fc_shop_cart_v1";
+
+    const SHOP_ITEMS = [
+      { id: "kit-2627", name: "2026–27 Home Match Shirt (Demo)", price: "£75.00", tag: "Apparel", desc: "Lightweight replica jersey concept." },
+      { id: "scarf-fc", name: "Football Central Knit Scarf (Demo)", price: "£20.00", tag: "Accessories", desc: "Double-sided supporter scarf." },
+      { id: "ball-pro", name: "Matchweek Training Ball (Demo)", price: "£30.00", tag: "Equipment", desc: "All-weather size 5 training ball." }
+    ];
 
     let previousView = "home";
     let activeDayFilter = "all";
@@ -1845,6 +1880,84 @@
           localStorage.setItem(TRIVIA_BEST_KEY, String(score));
         }
       } catch (e) {}
+    }
+
+    function getPredictions() {
+      try { return JSON.parse(localStorage.getItem(PRED_KEY) || "{}"); } catch (e) { return {}; }
+    }
+
+    function renderPredictions() {
+      const list = document.getElementById("predictions-list");
+      if (!list) return;
+      const saved = getPredictions();
+      list.innerHTML = "";
+      UPCOMING_MW19.forEach((m, idx) => {
+        const key = `${m.home}-${m.away}`;
+        const pick = saved[key] || { h: "", a: "" };
+        const card = document.createElement("div");
+        card.className = "upcoming-card";
+        card.innerHTML = `
+          <div class="upcoming-top">
+            <strong>${shortName(m.home)} vs ${shortName(m.away)}</strong>
+            <span class="fixture-sub">${m.kickoff}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <input type="number" min="0" max="15" value="${pick.h}" data-pidx="${idx}" data-side="h"
+              class="pitch-input" style="width:62px;text-align:center;" placeholder="0" aria-label="${m.home} score" />
+            <span style="font-weight:800;color:var(--muted);">–</span>
+            <input type="number" min="0" max="15" value="${pick.a}" data-pidx="${idx}" data-side="a"
+              class="pitch-input" style="width:62px;text-align:center;" placeholder="0" aria-label="${m.away} score" />
+            <span class="read-time">${pick.h !== "" && pick.a !== "" ? "Saved" : "Enter score"}</span>
+          </div>`;
+        card.querySelectorAll("input").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            const all = getPredictions();
+            const cur = all[key] || { h: "", a: "" };
+            cur[inp.dataset.side] = inp.value;
+            all[key] = cur;
+            try { localStorage.setItem(PRED_KEY, JSON.stringify(all)); } catch (e) {}
+            const status = card.querySelector(".read-time");
+            if (status) status.textContent = cur.h !== "" && cur.a !== "" ? "Saved" : "Enter score";
+          });
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch (e) { return []; }
+    }
+
+    function renderShop() {
+      const grid = document.getElementById("shop-grid");
+      const badge = document.getElementById("cart-badge");
+      if (!grid || !badge) return;
+      const cart = getCart();
+      badge.textContent = `Cart: ${cart.length} item${cart.length === 1 ? "" : "s"}`;
+      grid.innerHTML = "";
+      SHOP_ITEMS.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="tag">${item.tag}</span>
+              <strong style="color:var(--accent);">${item.price}</strong>
+            </div>
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="card-actions">
+              <button type="button" class="btn">Add to Demo Cart</button>
+            </div>
+          </div>`;
+        card.querySelector("button").addEventListener("click", () => {
+          const next = getCart();
+          next.push(item.id);
+          try { localStorage.setItem(CART_KEY, JSON.stringify(next)); } catch (e) {}
+          renderShop();
+        });
+        grid.appendChild(card);
+      });
     }
 
     function createLogoImg(teamName, isLarge = false) {
@@ -2484,6 +2597,8 @@
       if (viewName === "trivia") renderTrivia();
       if (viewName === "uefa") renderUefaHub();
       if (viewName === "awards") renderAwardsHub();
+      if (viewName === "predictions") renderPredictions();
+      if (viewName === "shop") renderShop();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2856,6 +2971,14 @@
       renderXiBuilder();
     });
 
+    const digestBtn = document.getElementById("digest-btn");
+    if (digestBtn) {
+      digestBtn.addEventListener("click", () => {
+        const msg = document.getElementById("digest-msg");
+        if (msg) msg.textContent = "Demo confirmed — no personal info was sent or saved online.";
+      });
+    }
+
     document.getElementById("global-search").addEventListener("input", (e) => runGlobalSearch(e.target.value));
     document.getElementById("back-btn").addEventListener("click", () => showView(previousView || "home"));
     document.getElementById("match-back-btn").addEventListener("click", () => showView(previousView || "fixtures"));
@@ -2875,6 +2998,8 @@
     renderXiBuilder();
     renderTrivia();
     renderSavedStories();
+    renderPredictions();
+    renderShop();
   </script>
 </body>
 </html>
