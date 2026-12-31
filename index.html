@@ -26,7 +26,7 @@
     }
 
     .wrap {
-      max-width: 880px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
@@ -51,15 +51,16 @@
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    select, button {
+    select, button, input[type="text"] {
       font-family: inherit;
       font-size: 0.88rem;
       border-radius: 8px;
-      cursor: pointer;
     }
+
+    select, button { cursor: pointer; }
 
     select {
       background: var(--surface);
@@ -85,6 +86,39 @@
       font-weight: 600;
     }
 
+    .hot-take-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .hot-take-top {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hot-take-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fca5a5;
+    }
+
+    .hot-take-input {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+    }
+
     .status {
       font-size: 0.85rem;
       color: var(--muted);
@@ -100,7 +134,7 @@
     .tier-row {
       display: grid;
       grid-template-columns: 56px 1fr;
-      min-height: 86px;
+      min-height: 112px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -129,7 +163,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
+      align-items: flex-start;
       align-content: flex-start;
     }
 
@@ -149,43 +183,40 @@
       margin-bottom: 10px;
     }
 
-    .pic-chip {
-      position: relative;
-      width: 74px;
-      height: 74px;
-      padding: 0;
+    .item-card {
+      width: 90px;
+      padding: 6px;
       border-radius: 10px;
       border: 2px solid var(--border);
       background: var(--surface-2);
-      overflow: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
 
-    .pool-box .pic-chip { background: var(--surface); }
+    .pool-box .item-card { background: var(--surface); }
 
-    .pic-chip img {
-      width: 100%;
-      height: 100%;
+    .item-card img {
+      width: 76px;
+      height: 76px;
+      border-radius: 8px;
       object-fit: cover;
       display: block;
+      background: #1e293b;
     }
 
-    .pic-fallback {
-      display: none;
-      padding: 4px;
-      font-size: 0.72rem;
+    .item-name {
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--text);
-      text-align: center;
       line-height: 1.15;
+      color: var(--text);
+      word-break: break-word;
     }
 
-    .pic-chip.broken img { display: none; }
-    .pic-chip.broken .pic-fallback { display: block; }
-
-    .pic-chip.selected {
+    .item-card.selected {
       border-color: var(--accent);
       box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
       transform: translateY(-2px);
@@ -208,33 +239,164 @@
 
     <div class="controls">
       <select id="topic-select" aria-label="Choose topic"></select>
-      <button id="unplace-btn" class="btn-ghost" type="button">Move Selected to Pool</button>
+      <button id="unplace-btn" class="btn-ghost" type="button">Move to Pool</button>
+      <button id="copy-btn" class="btn-ghost" type="button">Copy My List</button>
       <button id="reset-btn" class="btn" type="button">Reset Topic</button>
     </div>
 
-    <div id="status" class="status">Tap a picture below, then tap any tier row to place it.</div>
+    <div class="hot-take-box">
+      <div class="hot-take-top">
+        <span class="hot-take-badge">Hot Take</span>
+        <select id="preset-select" aria-label="Pick a preset hot take"></select>
+      </div>
+      <input
+        id="hot-take-input"
+        class="hot-take-input"
+        type="text"
+        maxlength="110"
+        placeholder="Pick one above or type your own hot take..."
+      />
+    </div>
+
+    <div id="status" class="status">Tap a picture card below, then tap any tier row to place it.</div>
 
     <div id="board" class="board"></div>
 
     <div class="pool-box">
-      <div class="pool-title">Unranked Pictures</div>
+      <div class="pool-title">Unranked Items</div>
       <div id="pool" class="tier-items" style="padding:0;"></div>
     </div>
 
     <p class="hint">
-      Add new topics inside <code>TOPICS</code> using <code>{ label: "Simple Name", img: "URL or local path" }</code>.
-      If an image URL fails to load, the label automatically shows instead.
+      Every card has a built-in picture on top and its name right underneath. You can also set a custom image URL in <code>img</code> inside <code>TOPICS</code> anytime.
     </p>
   </div>
 
   <script>
     const TIERS = ["S", "A", "B", "C", "D", "F"];
-    const STORAGE_KEY = "tier_maker_v3";
+    const STORAGE_KEY = "tier_maker_v6";
 
-    // Simple, everyday labels so visitors understand them at a glance
+    function svgToDataUrl(svg) {
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+    }
+
+    function makePlayerPic(initials, shirtColor, trimColor, numberText) {
+      return svgToDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+          <rect width="160" height="160" rx="22" fill="#0f172a"/>
+          <circle cx="80" cy="44" r="21" fill="#fde68a"/>
+          <path d="M59 40c0-13 9-21 21-21s21 8 21 21c-6-5-14-7-21-7s-15 2-21 7z" fill="#1e293b"/>
+          <path d="M40 138c0-26 17-44 40-44s40 18 40 44z" fill="${shirtColor}"/>
+          <path d="M66 94h28l-14 14z" fill="${trimColor}"/>
+          <text x="80" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#ffffff">${numberText}</text>
+          <rect x="14" y="132" width="44" height="18" rx="6" fill="${trimColor}"/>
+          <text x="36" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#0b1120">${initials}</text>
+        </svg>
+      `);
+    }
+
+    function makeSnackPic(bagColor, stripeColor, tagText, shapeKind) {
+      const innerShape = shapeKind === "ring"
+        ? `<circle cx="80" cy="78" r="24" fill="none" stroke="${stripeColor}" stroke-width="11"/>`
+        : shapeKind === "triangle"
+          ? `<polygon points="80,50 112,106 48,106" fill="${stripeColor}"/>`
+          : `<ellipse cx="80" cy="78" rx="30" ry="20" fill="${stripeColor}"/>`;
+
+      return svgToDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+          <rect width="160" height="160" rx="22" fill="#111827"/>
+          <rect x="30" y="22" width="100" height="116" rx="14" fill="${bagColor}"/>
+          <rect x="26" y="22" width="108" height="12" rx="4" fill="#e2e8f0" fill-opacity="0.35"/>
+          <rect x="26" y="126" width="108" height="12" rx="4" fill="#e2e8f0" fill-opacity="0.35"/>
+          ${innerShape}
+          <rect x="38" y="106" width="84" height="20" rx="6" fill="#0b1120" fill-opacity="0.72"/>
+          <text x="80" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#ffffff">${tagText}</text>
+        </svg>
+      `);
+    }
+
+    function makeGamePic(screenBg, accentColor, iconKind, badgeText) {
+      const iconSvg = iconKind === "crosshair"
+        ? `<circle cx="80" cy="74" r="24" fill="none" stroke="${accentColor}" stroke-width="5"/>
+           <line x1="80" y1="42" x2="80" y2="106" stroke="${accentColor}" stroke-width="4"/>
+           <line x1="48" y1="74" x2="112" y2="74" stroke="${accentColor}" stroke-width="4"/>`
+        : iconKind === "pitch"
+          ? `<rect x="44" y="48" width="72" height="52" rx="6" fill="none" stroke="${accentColor}" stroke-width="4"/>
+             <line x1="80" y1="48" x2="80" y2="100" stroke="${accentColor}" stroke-width="3"/>
+             <circle cx="80" cy="74" r="11" fill="none" stroke="${accentColor}" stroke-width="3"/>`
+          : iconKind === "book"
+            ? `<rect x="46" y="48" width="34" height="50" rx="4" fill="${accentColor}" fill-opacity="0.85"/>
+               <rect x="80" y="48" width="34" height="50" rx="4" fill="#f8fafc" fill-opacity="0.85"/>`
+            : iconKind === "wheel"
+              ? `<circle cx="80" cy="74" r="25" fill="none" stroke="${accentColor}" stroke-width="8"/>
+                 <line x1="56" y1="74" x2="104" y2="74" stroke="${accentColor}" stroke-width="5"/>
+                 <line x1="80" y1="74" x2="80" y2="98" stroke="${accentColor}" stroke-width="5"/>`
+              : iconKind === "ghost"
+                ? `<path d="M56 102V74a24 24 0 0 1 48 0v28l-8-6-8 6-8-6-8 6-8-6z" fill="${accentColor}"/>
+                   <circle cx="71" cy="72" r="4" fill="#0b1120"/>
+                   <circle cx="89" cy="72" r="4" fill="#0b1120"/>`
+                : `<circle cx="64" cy="74" r="10" fill="${accentColor}"/>
+                   <circle cx="96" cy="74" r="10" fill="#facc15"/>`;
+
+      return svgToDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+          <rect width="160" height="160" rx="22" fill="#0f172a"/>
+          <rect x="24" y="24" width="112" height="92" rx="12" fill="${screenBg}" stroke="#334155" stroke-width="3"/>
+          ${iconSvg}
+          <rect x="64" y="116" width="32" height="10" rx="3" fill="#475569"/>
+          <rect x="46" y="126" width="68" height="7" rx="3" fill="#64748b"/>
+          <text x="80" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#e2e8f0">${badgeText}</text>
+        </svg>
+      `);
+    }
+
+    function getBuiltInPic(topicKey, item, index) {
+      if (topicKey === "football_legends") {
+        const configs = [
+          ["LM", "#2563eb", "#f9a8d4", "10"],
+          ["CR", "#e11d48", "#facc15", "7"],
+          ["ZZ", "#f8fafc", "#2563eb", "5"],
+          ["RD", "#16a34a", "#facc15", "10"],
+          ["TH", "#dc2626", "#f8fafc", "14"],
+          ["KD", "#38bdf8", "#f8fafc", "17"]
+        ];
+        const [ini, shirt, trim, num] = configs[index % configs.length];
+        return makePlayerPic(ini, shirt, trim, num);
+      }
+
+      if (topicKey === "uk_snacks") {
+        const configs = [
+          ["#dc2626", "#facc15", "CHILLI", "triangle"],
+          ["#2563eb", "#93c5fd", "S&V", "oval"],
+          ["#f97316", "#fde047", "WOTSITS", "ring"],
+          ["#7f1d1d", "#fb923c", "STEAK", "oval"],
+          ["#15803d", "#bef264", "MONSTER", "ring"],
+          ["#ea580c", "#fef08a", "JAFFA", "oval"]
+        ];
+        const [bag, stripe, tag, shape] = configs[index % configs.length];
+        return makeSnackPic(bag, stripe, tag, shape);
+      }
+
+      const gameConfigs = [
+        ["#1e1b4b", "#f87171", "crosshair", "SHOOTERS"],
+        ["#052e16", "#4ade80", "pitch", "FOOTBALL"],
+        ["#172554", "#60a5fa", "book", "STORY"],
+        ["#431407", "#fb923c", "wheel", "RACING"],
+        ["#3b0764", "#c084fc", "party", "PARTY"],
+        ["#18181b", "#f43f5e", "ghost", "HORROR"]
+      ];
+      const [bg, acc, kind, badge] = gameConfigs[index % gameConfigs.length];
+      return makeGamePic(bg, acc, kind, badge);
+    }
+
     const TOPICS = {
       football_legends: {
         title: "Football Legends",
+        hotTakes: [
+          "Prime Ronaldinho is more fun to watch than anyone",
+          "De Bruyne is the best passer in this list",
+          "Henry is the easiest pick for S tier here"
+        ],
         items: [
           { label: "Messi", img: "" },
           { label: "Ronaldo", img: "" },
@@ -246,6 +408,11 @@
       },
       uk_snacks: {
         title: "Crisps & Snacks",
+        hotTakes: [
+          "Salt & Vinegar clears every other crisp here",
+          "Wotsits fall off after the first handful",
+          "Jaffa Cakes deserve their own tier"
+        ],
         items: [
           { label: "Chilli Doritos", img: "" },
           { label: "Salt & Vinegar", img: "" },
@@ -257,6 +424,11 @@
       },
       game_types: {
         title: "Game Types",
+        hotTakes: [
+          "Party games beat sweat-fest shooters every time",
+          "Story games are way better with a good ending",
+          "Racing games get boring fastest"
+        ],
         items: [
           { label: "Shooting Games", img: "" },
           { label: "Football Games", img: "" },
@@ -285,53 +457,84 @@
       } catch (e) {}
     }
 
-    function getTopicState() {
+    function getTopicRecord() {
       const all = loadSaved();
       const validItems = TOPICS[currentTopic].items;
-      const raw = all[currentTopic] || {};
+      const saved = all[currentTopic] || {};
       const placements = {};
 
       validItems.forEach((item) => {
-        placements[item.label] = TIERS.includes(raw[item.label]) ? raw[item.label] : null;
+        const tierVal = saved.placements && saved.placements[item.label];
+        placements[item.label] = TIERS.includes(tierVal) ? tierVal : null;
       });
-      return placements;
+
+      const defaultTake = TOPICS[currentTopic].hotTakes[0] || "";
+      const hotTake = typeof saved.hotTake === "string" ? saved.hotTake : defaultTake;
+
+      return { placements, hotTake };
+    }
+
+    function saveTopicRecord(placements, hotTake) {
+      const all = loadSaved();
+      all[currentTopic] = { placements, hotTake };
+      saveData(all);
     }
 
     function setPlacement(label, tierOrNull) {
-      const all = loadSaved();
-      const current = getTopicState();
-      current[label] = tierOrNull;
-      all[currentTopic] = current;
-      saveData(all);
+      const record = getTopicRecord();
+      record.placements[label] = tierOrNull;
+      saveTopicRecord(record.placements, record.hotTake);
       selectedLabel = null;
       render();
     }
 
-    function makePicChip(item) {
+    function syncHotTakeControls() {
+      const topic = TOPICS[currentTopic];
+      const record = getTopicRecord();
+      const presetEl = document.getElementById("preset-select");
+      const inputEl = document.getElementById("hot-take-input");
+
+      presetEl.innerHTML = "";
+      const customOpt = document.createElement("option");
+      customOpt.value = "__custom__";
+      customOpt.textContent = "Preset Hot Takes...";
+      presetEl.appendChild(customOpt);
+
+      topic.hotTakes.forEach((take) => {
+        const opt = document.createElement("option");
+        opt.value = take;
+        opt.textContent = take;
+        if (record.hotTake === take) {
+          opt.selected = true;
+        }
+        presetEl.appendChild(opt);
+      });
+
+      inputEl.value = record.hotTake;
+    }
+
+    function makeItemCard(item, index) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "pic-chip" + (selectedLabel === item.label ? " selected" : "");
-      btn.title = item.label;
+      btn.className = "item-card" + (selectedLabel === item.label ? " selected" : "");
       btn.setAttribute("aria-label", item.label);
 
-      const fallback = document.createElement("span");
-      fallback.className = "pic-fallback";
-      fallback.textContent = item.label;
+      const guaranteedSrc = getBuiltInPic(currentTopic, item, index);
+      const img = document.createElement("img");
+      img.src = (item.img && item.img.trim()) ? item.img.trim() : guaranteedSrc;
+      img.alt = item.label;
+      img.addEventListener("error", () => {
+        if (img.src !== guaranteedSrc) {
+          img.src = guaranteedSrc;
+        }
+      });
 
-      if (item.img) {
-        const img = document.createElement("img");
-        img.src = item.img;
-        img.alt = item.label;
-        img.loading = "lazy";
-        img.addEventListener("error", () => {
-          btn.classList.add("broken");
-        });
-        btn.appendChild(img);
-      } else {
-        btn.classList.add("broken");
-      }
+      const name = document.createElement("span");
+      name.className = "item-name";
+      name.textContent = item.label;
 
-      btn.appendChild(fallback);
+      btn.appendChild(img);
+      btn.appendChild(name);
 
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -344,7 +547,7 @@
 
     function render() {
       const topic = TOPICS[currentTopic];
-      const state = getTopicState();
+      const { placements } = getTopicRecord();
       const board = document.getElementById("board");
       const pool = document.getElementById("pool");
       const counter = document.getElementById("counter");
@@ -371,10 +574,10 @@
           }
         });
 
-        topic.items.forEach((item) => {
-          if (state[item.label] === tier) {
+        topic.items.forEach((item, idx) => {
+          if (placements[item.label] === tier) {
             rankedCount += 1;
-            zone.appendChild(makePicChip(item));
+            zone.appendChild(makeItemCard(item, idx));
           }
         });
 
@@ -383,20 +586,20 @@
         board.appendChild(row);
       });
 
-      topic.items.forEach((item) => {
-        if (!state[item.label]) {
-          pool.appendChild(makePicChip(item));
+      topic.items.forEach((item, idx) => {
+        if (!placements[item.label]) {
+          pool.appendChild(makeItemCard(item, idx));
         }
       });
 
       if (!pool.children.length) {
-        pool.innerHTML = `<span class="status" style="margin:0;">All pictures placed in tiers!</span>`;
+        pool.innerHTML = `<span class="status" style="margin:0;">All items placed in tiers!</span>`;
       }
 
       counter.textContent = `${rankedCount} / ${topic.items.length} ranked`;
       status.textContent = selectedLabel
-        ? `Selected "${selectedLabel}" — tap a tier row to place it, or tap "Move Selected to Pool".`
-        : "Tap a picture to select it, then tap any tier row to place it.";
+        ? `Selected "${selectedLabel}" — tap a tier row to place it, or tap "Move to Pool".`
+        : "Tap a picture card to select it, then tap any tier row to place it.";
     }
 
     const selectEl = document.getElementById("topic-select");
@@ -410,7 +613,22 @@
     selectEl.addEventListener("change", (e) => {
       currentTopic = e.target.value;
       selectedLabel = null;
+      syncHotTakeControls();
       render();
+    });
+
+    document.getElementById("preset-select").addEventListener("change", (e) => {
+      if (e.target.value === "__custom__") return;
+      const record = getTopicRecord();
+      record.hotTake = e.target.value;
+      saveTopicRecord(record.placements, record.hotTake);
+      document.getElementById("hot-take-input").value = record.hotTake;
+    });
+
+    document.getElementById("hot-take-input").addEventListener("input", (e) => {
+      const record = getTopicRecord();
+      record.hotTake = e.target.value;
+      saveTopicRecord(record.placements, record.hotTake);
     });
 
     document.getElementById("unplace-btn").addEventListener("click", () => {
@@ -419,14 +637,39 @@
       }
     });
 
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const topic = TOPICS[currentTopic];
+      const { placements, hotTake } = getTopicRecord();
+      const lines = TIERS.map((t) => {
+        const picks = topic.items
+          .filter((item) => placements[item.label] === t)
+          .map((item) => item.label);
+        return picks.length ? `${t}: ${picks.join(", ")}` : null;
+      }).filter(Boolean);
+
+      const takePart = hotTake.trim() ? `Hot take: "${hotTake.trim()}" — ` : "";
+      const listPart = lines.length ? lines.join(" | ") : "No items ranked yet.";
+      const text = `${topic.title}: ${takePart}${listPart}`;
+
+      const status = document.getElementById("status");
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = `Copied: "${text}"`;
+      } catch (e) {
+        status.textContent = text;
+      }
+    });
+
     document.getElementById("reset-btn").addEventListener("click", () => {
       const all = loadSaved();
       delete all[currentTopic];
       saveData(all);
       selectedLabel = null;
+      syncHotTakeControls();
       render();
     });
 
+    syncHotTakeControls();
     render();
   </script>
 </body>
