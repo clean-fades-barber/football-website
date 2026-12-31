@@ -118,6 +118,16 @@
       white-space: nowrap;
     }
 
+    .flag-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--card-2);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
     h2 {
       margin: 0 0 4px;
       font-size: 1.02rem;
@@ -159,11 +169,12 @@
   <div class="app">
     <header>
       <h1>COOKING <span>HUB</span></h1>
-      <p class="subtitle">Simple recipes by genre plus stories from famous chefs.</p>
+      <p class="subtitle">Simple recipes by genre, world classics by country, plus chef stories.</p>
     </header>
 
     <div class="nav-tabs">
       <button id="tab-recipes" class="active" type="button">Recipes</button>
+      <button id="tab-world" type="button">World Classics</button>
       <button id="tab-stories" type="button">Chef Stories</button>
       <button id="tab-saved" type="button">Saved (<span id="saved-count">0</span>)</button>
     </div>
@@ -245,6 +256,133 @@
       }
     ];
 
+    const WORLD_CLASSICS = [
+      {
+        id: "spanish-garlic-shrimp",
+        country: "Spain",
+        flag: "🇪🇸",
+        dish: "Gambas al Ajillo (Garlic Chili Shrimp)",
+        origin: "Originates from Spanish tavern culture, where olive oil, garlic, and dried chili are sizzled in a clay dish and mopped up with crusty bread.",
+        time: "12 mins",
+        servings: "3 servings",
+        ingredients: [
+          "300g peeled raw shrimp or prawns",
+          "4 tbsp extra-virgin olive oil",
+          "4 garlic cloves, thinly sliced",
+          "1/2 tsp dried chili flakes or 1 small dried red chili",
+          "Salt, squeeze of lemon juice, and chopped parsley"
+        ],
+        steps: [
+          "Warm the olive oil in a skillet over medium heat and add the sliced garlic and chili flakes for 45 seconds until fragrant.",
+          "Add the shrimp and a pinch of salt; cook 1–2 minutes per side until pink and just opaque.",
+          "Finish with a squeeze of lemon and fresh parsley, then serve straight from the pan with bread."
+        ]
+      },
+      {
+        id: "mexican-pico-tacos",
+        country: "Mexico",
+        flag: "🇲🇽",
+        dish: "Crispy Black Bean & Avocado Tacos",
+        origin: "Rooted in Mexican tortilla and street-food traditions combining nixtamalized corn masa with bright lime, herbs, and seasoned beans.",
+        time: "15 mins",
+        servings: "4 tacos",
+        ingredients: [
+          "6 small corn tortillas",
+          "1 can (400g) black beans, drained and rinsed",
+          "1 ripe avocado, diced, plus 1/2 lime",
+          "1/2 tsp ground cumin + salt and black pepper",
+          "Chopped fresh coriander and diced onion"
+        ],
+        steps: [
+          "Warm the black beans in a skillet with cumin, salt, pepper, and a splash of water for 3–4 minutes until creamy.",
+          "Toast or warm the corn tortillas in a dry pan until pliable with light char spots.",
+          "Spoon beans into each tortilla and top with avocado, lime juice, onion, and coriander."
+        ]
+      },
+      {
+        id: "japanese-tamagoyaki",
+        country: "Japan",
+        flag: "🇯🇵",
+        dish: "Tamagoyaki (Rolled Japanese Omelette)",
+        origin: "A staple of Japanese home cooking and bento boxes, traditionally rolled in a rectangular pan for a tender, lightly sweet-savory layer.",
+        time: "10 mins",
+        servings: "2 servings",
+        ingredients: [
+          "3 large eggs",
+          "1 tbsp dashi (or water) + 1 tsp soy sauce",
+          "1 tsp sugar or mirin",
+          "1 tsp neutral oil"
+        ],
+        steps: [
+          "Whisk the eggs gently with dashi, soy sauce, and sugar without creating too many bubbles.",
+          "Lightly oil a small frying pan over medium-low heat and pour in a thin layer of egg.",
+          "As the bottom sets and top is still soft, roll it into a log toward one side, oil the empty space, pour more egg, and repeat."
+        ]
+      },
+      {
+        id: "peruvian-citrus-ceviche",
+        country: "Peru",
+        flag: "🇵🇪",
+        dish: "Quick Peruvian-Style Citrus White Fish",
+        origin: "Inspired by Peru's coastal ceviche tradition, where sharp citrus juice, chili heat, red onion, and fresh herbs brighten firm white fish.",
+        time: "15 mins",
+        servings: "2 servings",
+        ingredients: [
+          "250g fresh firm white fish fillet (like cod or sea bass), diced small",
+          "3 tbsp fresh lime juice",
+          "1/4 red onion, very thinly sliced",
+          "1 small mild or hot chili, finely chopped, plus fresh coriander",
+          "Salt and sliced sweet potato or tortilla chips to serve"
+        ],
+        steps: [
+          "Toss the diced fish with salt and lime juice in a cold bowl for 5–8 minutes until the edges turn opaque.",
+          "Stir in the red onion, chili, and coriander just before serving so they stay crisp and fresh.",
+          "Serve immediately alongside sweet potato slices or chips."
+        ]
+      },
+      {
+        id: "brazilian-brigadeiro",
+        country: "Brazil",
+        flag: "🇧🇷",
+        dish: "Brigadeiro (Brazilian Chocolate Truffles)",
+        origin: "A beloved Brazilian party treat made from sweetened condensed milk, cocoa, and butter cooked gently until fudgy.",
+        time: "20 mins",
+        servings: "12–14 truffles",
+        ingredients: [
+          "1 tin (395g) sweetened condensed milk",
+          "2 tbsp unsweetened cocoa powder",
+          "1 tbsp unsalted butter",
+          "Chocolate sprinkles for coating"
+        ],
+        steps: [
+          "Stir condensed milk, cocoa powder, and butter in a non-stick saucepan over low heat.",
+          "Cook and stir constantly for 8–12 minutes until thick enough that a spoon leaves a clear path briefly.",
+          "Cool on a lightly buttered plate, roll into small balls with buttered hands, and coat in sprinkles."
+        ]
+      },
+      {
+        id: "vietnamese-garlic-noodles",
+        country: "Vietnam",
+        flag: "🇻🇳",
+        dish: "Savory Garlic & Herb Rice Noodles",
+        origin: "Draws on Vietnamese pantry staples—rice noodles, aromatic garlic, lime, and fresh herbs—for a fast, vibrant bowl.",
+        time: "15 mins",
+        servings: "2 servings",
+        ingredients: [
+          "150g flat or medium rice noodles",
+          "1 tbsp oil + 3 minced garlic cloves",
+          "1 tbsp soy sauce or fish sauce + 1 tsp lime juice",
+          "1 tsp brown sugar or honey",
+          "Fresh mint, basil, or coriander and crushed peanuts"
+        ],
+        steps: [
+          "Soak or boil the rice noodles according to the packet until tender, then drain and rinse briefly.",
+          "Sauté garlic in oil over medium heat for 30 seconds, then stir in soy/fish sauce, lime juice, and sugar.",
+          "Toss noodles through the sauce until coated, top with herbs and crushed peanuts, and serve warm."
+        ]
+      }
+    ];
+
     const CHEF_STORIES = [
       {
         name: "Gordon Ramsay",
@@ -317,7 +455,7 @@
     function renderFilters() {
       const container = document.getElementById("genre-filters");
       container.innerHTML = "";
-      if (activeTab === "stories") return;
+      if (activeTab === "stories" || activeTab === "world") return;
 
       GENRES.forEach((genre) => {
         const btn = document.createElement("button");
@@ -399,6 +537,78 @@
       return card;
     }
 
+    function renderWorldClassics(savedIds) {
+      const container = document.getElementById("content");
+      WORLD_CLASSICS.forEach((item) => {
+        const isSaved = savedIds.includes(item.id);
+        const card = document.createElement("article");
+        card.className = "panel";
+
+        const top = document.createElement("div");
+        top.className = "row-top";
+
+        const titleWrap = document.createElement("div");
+        const h2 = document.createElement("h2");
+        h2.textContent = item.dish;
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = `${item.time} • ${item.servings}`;
+        titleWrap.appendChild(h2);
+        titleWrap.appendChild(meta);
+
+        const right = document.createElement("div");
+        right.style.display = "flex";
+        right.style.gap = "6px";
+        right.style.alignItems = "center";
+
+        const flagBadge = document.createElement("span");
+        flagBadge.className = "flag-badge";
+        flagBadge.textContent = `${item.flag} ${item.country}`;
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.textContent = isSaved ? "Saved" : "Save";
+        if (isSaved) saveBtn.className = "active";
+        saveBtn.addEventListener("click", () => toggleSaved(item.id));
+
+        right.appendChild(flagBadge);
+        right.appendChild(saveBtn);
+
+        top.appendChild(titleWrap);
+        top.appendChild(right);
+        card.appendChild(top);
+
+        const originBox = document.createElement("div");
+        originBox.className = "story-quote";
+        originBox.textContent = `${item.flag} ${item.country} origin: ${item.origin}`;
+        card.appendChild(originBox);
+
+        const ingHeading = document.createElement("h3");
+        ingHeading.textContent = "Ingredients";
+        const ingList = document.createElement("ul");
+        item.ingredients.forEach((ing) => {
+          const li = document.createElement("li");
+          li.textContent = ing;
+          ingList.appendChild(li);
+        });
+
+        const stepHeading = document.createElement("h3");
+        stepHeading.textContent = "Steps";
+        const stepList = document.createElement("ol");
+        item.steps.forEach((st) => {
+          const li = document.createElement("li");
+          li.textContent = st;
+          stepList.appendChild(li);
+        });
+
+        card.appendChild(ingHeading);
+        card.appendChild(ingList);
+        card.appendChild(stepHeading);
+        card.appendChild(stepList);
+        container.appendChild(card);
+      });
+    }
+
     function renderStories() {
       const container = document.getElementById("content");
       CHEF_STORIES.forEach((chef) => {
@@ -438,6 +648,7 @@
       document.getElementById("saved-count").textContent = savedIds.length;
 
       document.getElementById("tab-recipes").className = activeTab === "recipes" ? "active" : "";
+      document.getElementById("tab-world").className = activeTab === "world" ? "active" : "";
       document.getElementById("tab-stories").className = activeTab === "stories" ? "active" : "";
       document.getElementById("tab-saved").className = activeTab === "saved" ? "active" : "";
 
@@ -451,7 +662,24 @@
         return;
       }
 
-      let items = RECIPES;
+      if (activeTab === "world") {
+        renderWorldClassics(savedIds);
+        return;
+      }
+
+      const worldSavedAsRecipes = WORLD_CLASSICS.map((w) => ({
+        id: w.id,
+        title: w.dish,
+        genre: `${w.flag} ${w.country}`,
+        time: w.time,
+        servings: w.servings,
+        img: "",
+        imgAlt: "",
+        ingredients: w.ingredients,
+        steps: w.steps
+      }));
+
+      let items = activeTab === "saved" ? [...RECIPES, ...worldSavedAsRecipes] : RECIPES;
       if (activeTab === "saved") {
         items = items.filter((r) => savedIds.includes(r.id));
       }
@@ -465,7 +693,7 @@
         empty.style.color = "var(--muted)";
         empty.style.fontSize = "0.86rem";
         empty.textContent = activeTab === "saved"
-          ? "No saved recipes in this view yet. Tap Save on any recipe."
+          ? "No saved recipes in this view yet. Tap Save on any recipe or world classic."
           : "No recipes in this filter yet.";
         container.appendChild(empty);
         return;
@@ -478,6 +706,11 @@
 
     document.getElementById("tab-recipes").addEventListener("click", () => {
       activeTab = "recipes";
+      render();
+    });
+
+    document.getElementById("tab-world").addEventListener("click", () => {
+      activeTab = "world";
       render();
     });
 
