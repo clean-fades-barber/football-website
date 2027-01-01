@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cooking Hub — Recipes & Chef Stories</title>
+  <title>How Things Work — Multi-Level Encyclopedia</title>
   <style>
     :root {
-      --bg: #111317;
-      --card: #1a1e26;
-      --card-2: #222834;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #f59e0b;
-      --border: #2e3545;
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1c2536;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0b0f17;
+      --border: #2a3548;
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; }
@@ -22,723 +24,600 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 14px 12px 48px;
+      line-height: 1.6;
     }
 
     .app {
-      max-width: 720px;
+      max-width: 1000px;
       margin: 0 auto;
+      padding: 20px 14px 60px;
     }
 
-    header {
-      margin-bottom: 14px;
+    header.site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
     }
 
-    h1 {
-      margin: 0 0 4px;
+    .brand {
       font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
     }
 
-    h1 span { color: var(--accent); }
+    .brand span { color: var(--accent); }
 
-    .subtitle {
-      margin: 0;
+    .tagline {
+      margin: 2px 0 0;
       font-size: 0.85rem;
       color: var(--muted);
     }
 
-    .nav-tabs, .filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    button {
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border-radius: 8px;
-      padding: 7px 11px;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-    }
-
-    button.active {
-      background: var(--accent);
-      color: #111317;
-      border-color: var(--accent);
-    }
-
-    .list {
+    .layout {
       display: grid;
-      gap: 10px;
+      grid-template-columns: 240px 1fr;
+      gap: 18px;
+      align-items: start;
     }
 
-    .panel {
-      background: var(--card);
+    /* Sidebar Topic Selector */
+    .sidebar {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius);
       padding: 12px;
     }
 
-    .card-img {
-      display: block;
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-    }
-
-    .chef-img {
-      height: auto;
-      max-height: none;
-      object-fit: contain;
-    }
-
-    .row-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .badge {
+    .sidebar-title {
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--card-2);
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .flag-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--card-2);
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    h2 {
-      margin: 0 0 4px;
-      font-size: 1.02rem;
-    }
-
-    .meta {
-      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
+      margin: 0 0 8px 6px;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .topic-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .topic-btn:hover {
+      background: var(--surface-2);
+    }
+
+    .topic-btn.active {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+
+    .topic-btn-name {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .topic-btn-cat {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Main Topic Page */
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .topic-meta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .topic-title {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      line-height: 1.25;
+    }
+
+    .topic-summary {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Level Tabs */
+    .level-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .level-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 10px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .level-tab:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .level-tab.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    /* Content Area */
+    .explanation-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .level-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
       margin-bottom: 8px;
     }
 
-    h3 {
-      margin: 10px 0 5px;
-      font-size: 0.86rem;
-      color: var(--accent);
+    .explanation-panel h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
     }
 
-    ul, ol {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.85rem;
-      line-height: 1.45;
+    .explanation-panel p {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
     }
 
-    li { margin-bottom: 4px; }
+    .explanation-panel ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      font-size: 0.92rem;
+    }
 
-    .story-quote {
-      margin-top: 8px;
-      padding: 8px 10px;
+    .explanation-panel li {
+      margin-bottom: 7px;
+    }
+
+    .technical-box {
+      margin: 14px 0;
+      padding: 12px 14px;
+      background: var(--bg);
       border-left: 3px solid var(--accent);
-      background: var(--card-2);
       border-radius: 6px;
-      font-size: 0.82rem;
-      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 720px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .level-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .topic-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .topic-btn {
+        width: auto;
+        flex: 1 1 calc(50% - 6px);
+      }
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <header>
-      <h1>COOKING <span>HUB</span></h1>
-      <p class="subtitle">Clear recipes by genre, world classics by country, plus chef stories.</p>
+    <header class="site-header">
+      <div>
+        <h1 class="brand">HOW THINGS <span>WORK</span></h1>
+        <p class="tagline">Pick a topic, then choose your depth from Simple to Expert.</p>
+      </div>
     </header>
 
-    <div class="nav-tabs">
-      <button id="tab-recipes" class="active" type="button">Recipes</button>
-      <button id="tab-world" type="button">World Classics</button>
-      <button id="tab-stories" type="button">Chef Stories</button>
-      <button id="tab-saved" type="button">Saved (<span id="saved-count">0</span>)</button>
-    </div>
+    <div class="layout">
+      <aside class="sidebar" aria-label="Topics">
+        <div class="sidebar-title">Topics</div>
+        <div id="topic-list" class="topic-list"></div>
+      </aside>
 
-    <div id="genre-filters" class="filters"></div>
-    <div id="content" class="list"></div>
+      <main class="topic-card" id="topic-card">
+        <div class="topic-meta" id="topic-category"></div>
+        <h2 class="topic-title" id="topic-title"></h2>
+        <p class="topic-summary" id="topic-summary"></p>
+
+        <nav class="level-tabs" role="tablist" aria-label="Explanation level">
+          <button class="level-tab active" role="tab" aria-selected="true" data-level="simple" type="button">SIMPLE</button>
+          <button class="level-tab" role="tab" aria-selected="false" data-level="standard" type="button">STANDARD</button>
+          <button class="level-tab" role="tab" aria-selected="false" data-level="advanced" type="button">ADVANCED</button>
+          <button class="level-tab" role="tab" aria-selected="false" data-level="expert" type="button">EXPERT</button>
+        </nav>
+
+        <section id="explanation-panel" class="explanation-panel" role="tabpanel"></section>
+      </main>
+    </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "cooking_hub_saved_v1";
-    const GENRES = ["All", "Bakery", "Meats", "Pastries"];
-
-    const RECIPES = [
+    const TOPICS = [
       {
-        id: "flaky-butter-croissants",
-        title: "Flaky Butter Croissants",
-        genre: "Bakery",
-        time: "45 mins active (+ chill/rise)",
-        servings: "6–8 croissants",
-        img: "IMG_1188.jpeg",
-        imgAlt: "Golden flaky butter croissants on baking trays",
-        ingredients: [
-          "500g plain or strong white flour (plus extra for dusting)",
-          "50g granulated sugar and 1 1/2 tsp fine salt",
-          "14g instant or dried yeast + 300ml cold milk or water",
-          "300g cold unsalted butter (for layering)",
-          "1 beaten egg (for a shiny golden glaze)"
-        ],
-        steps: [
-          "Mix the flour, sugar, salt, yeast, and cold liquid in a bowl until a rough dough forms, shape into a flat rectangle, wrap, and chill for 30 minutes.",
-          "Place the cold butter between parchment sheets and flatten with a rolling pin into a neat rectangle about half the size of your dough.",
-          "Roll the dough out, lay the butter in the center, fold the dough over to seal it in, roll into a long strip, fold into thirds like a letter, and chill for 20 minutes between folds.",
-          "Roll out the layered dough, cut into tall triangles, roll each triangle from the wide base up to the tip, and let rise until puffy and light.",
-          "Brush with beaten egg and bake at 200°C (180°C fan) for 15–18 minutes until deep golden brown, then cool on a rack."
-        ]
+        id: "electricity",
+        title: "Electricity",
+        category: "Physics & Engineering",
+        summary: "How electrical energy moves through wires to power lights, phones, and machines.",
+        levels: {
+          simple: {
+            label: "Level 1 • Beginner",
+            heading: "Simple Definition",
+            paragraphs: [
+              "Electricity is a flow of tiny invisible particles moving through wires. When those particles move, they carry energy that can turn on lights, spin fans, and charge phones."
+            ],
+            bullets: [
+              "A battery or wall outlet pushes electricity through a loop called a circuit.",
+              "If the loop breaks (like flipping a switch off), the electricity stops moving.",
+              "Materials like copper let electricity pass easily, while plastic and rubber block it to keep us safe."
+            ]
+          },
+          standard: {
+            label: "Level 2 • Everyday Science",
+            heading: "Standard Definition",
+            paragraphs: [
+              "Electricity is the movement of electric charge—usually electrons—through a conducting material. A power source creates an electrical push called voltage, which drives electrons around a closed circuit to deliver energy to devices."
+            ],
+            bullets: [
+              "Voltage (volts, V): The electrical pressure or difference in potential that pushes charge.",
+              "Current (amperes, A): How much electric charge flows past a point each second.",
+              "Resistance (ohms, Ω): How strongly a material slows down the flow of current.",
+              "Everyday example: A lightbulb filament has resistance; as current passes through it, electrical energy turns into light and heat."
+            ]
+          },
+          advanced: {
+            label: "Level 3 • Technical Mechanism",
+            heading: "Advanced Definition",
+            paragraphs: [
+              "In metallic conductors, electricity arises from the net drift of delocalized conduction-band electrons superimposed on rapid random thermal motion. When an electric field E is applied across a conductor, electrons experience a force F = -eE and drift slowly opposite the field direction, while the electromagnetic energy signal itself propagates near the speed of light in the medium."
+            ],
+            bullets: [
+              "Conductivity & Band Theory: Metals have overlapping valence and conduction bands, allowing free charge carriers; insulators have large band gaps (>3 eV), and semiconductors sit in between.",
+              "Direct vs. Alternating Current: DC maintains unidirectional charge flow (e.g., batteries), whereas AC reverses polarity sinusoidally (e.g., 50 Hz in the UK/Europe, 60 Hz in North America) so transformers can easily step voltage up or down for efficient long-distance transmission.",
+              "Reactive Elements: Capacitors store energy in electric fields (I = C·dV/dt) and inductors store energy in magnetic fields (V = L·dI/dt), introducing phase shifts between voltage and current in AC circuits."
+            ]
+          },
+          expert: {
+            label: "Level 4 • Research & Engineering",
+            heading: "Expert Insights",
+            paragraphs: [
+              "Classical circuit theory is a lumped-element approximation of Maxwell's equations valid when circuit dimensions are much smaller than the electromagnetic wavelength. At high frequencies or across continental grids, energy transfer is rigorously described via the Poynting vector S = (1/μ₀)(E × B) flowing in the dielectric space surrounding the conductors rather than strictly inside the wire core."
+            ],
+            formula: "V = I · R   |   P = I² · R   |   ∇ × E = -∂B/∂t   |   ∇ × B = μ₀J + μ₀ε₀(∂E/∂t)",
+            bullets: [
+              "Grid Transmission Optimization: Because resistive line losses scale as I²R, stepping transmission voltage up (e.g., 400 kV on the UK National Grid) drastically lowers current for the same delivered power P = VI.",
+              "Skin Effect: At high AC frequencies, eddy currents confine charge density near the conductor surface at a characteristic skin depth δ = √(2ρ / ωμ), increasing effective resistance.",
+              "Quantum & Superconducting Limits: Below a material's critical temperature T_c, electrons form Cooper pairs that condense into a coherent quantum state with zero DC electrical resistance and expel magnetic flux (Meissner effect)."
+            ]
+          }
+        }
       },
       {
-        id: "pan-seared-steak",
-        title: "Pan-Seared Steak with Garlic Butter",
-        genre: "Meats",
-        time: "15 mins",
-        servings: "2 servings",
-        img: "IMG_1189.jpeg",
-        imgAlt: "Pan-seared steak topped with herb butter and garlic",
-        ingredients: [
-          "2 steaks (about 2–2.5cm thick, taken out of the fridge 20–30 mins ahead)",
-          "Fine salt and freshly ground black pepper",
-          "1 tbsp high-heat cooking oil",
-          "30g unsalted butter",
-          "3–4 garlic cloves (crushed or halved) + a few fresh thyme or rosemary sprigs"
-        ],
-        steps: [
-          "Pat both sides of each steak completely dry with kitchen paper (dry meat browns much better), then season generously with salt and pepper.",
-          "Heat the oil in a heavy frying pan over high heat until hot, lay the steaks down away from you, and sear undisturbed for 2–3 minutes per side for medium.",
-          "Turn the heat down to medium, drop in the butter, garlic, and herbs, tilt the pan slightly, and spoon the melted foaming butter over the steaks for 1 minute.",
-          "Lift the steaks onto a warm plate or board and rest for 5 minutes before slicing so the juices stay inside."
-        ]
+        id: "gravity",
+        title: "Gravity",
+        category: "Physics & Astronomy",
+        summary: "Why objects fall to the ground and how planets stay in orbit around the Sun.",
+        levels: {
+          simple: {
+            label: "Level 1 • Beginner",
+            heading: "Simple Definition",
+            paragraphs: [
+              "Gravity is the invisible pull that keeps your feet on the ground and makes dropped objects fall down. Anything that has mass—like Earth, the Moon, or even you—has gravity."
+            ],
+            bullets: [
+              "Earth is huge, so its pull is strong enough to hold people, oceans, and air in place.",
+              "The Moon has less mass than Earth, so astronauts can jump higher there.",
+              "Gravity also keeps the Moon moving around Earth and Earth moving around the Sun."
+            ]
+          },
+          standard: {
+            label: "Level 2 • Everyday Science",
+            heading: "Standard Definition",
+            paragraphs: [
+              "Gravity is an attractive force between any two objects that have mass. The strength of gravity depends on two things: how heavy (massive) the objects are, and how far apart they are."
+            ],
+            bullets: [
+              "Mass vs. Weight: Mass is the amount of matter in an object (measured in kg), while weight is the gravitational pull on that mass (measured in newtons, N).",
+              "Inverse-Square Drop-Off: If you double the distance between two objects, the gravitational pull between them drops to one-quarter as strong.",
+              "Orbits: A satellite stays in orbit because it moves sideways fast enough that as gravity pulls it toward Earth, the curved surface drops away beneath it."
+            ]
+          },
+          advanced: {
+            label: "Level 3 • Technical Mechanism",
+            heading: "Advanced Definition",
+            paragraphs: [
+              "Newtonian mechanics models gravity as a central, conservative force proportional to the product of two masses and inversely proportional to the square of their separation. For planetary systems, this yields elliptical Keplerian orbits where specific orbital energy and angular momentum are conserved."
+            ],
+            formula: "F = G · (m₁ · m₂) / r²    where G ≈ 6.674 × 10⁻¹¹ m³·kg⁻¹·s⁻²",
+            bullets: [
+              "Gravitational Potential: The gravitational field can be expressed as the negative gradient of a scalar potential Φ(r) = -GM/r, meaning work done against gravity depends only on endpoints.",
+              "Equivalence Principle: Gravitational mass (coupling to the field) equals inertial mass (resistance to acceleration), causing all objects in a vacuum to accelerate identically at g ≈ 9.81 m/s² near Earth's surface.",
+              "Tidal Forces: Because gravitational strength varies with r, opposite sides of an extended body feel slightly different pulls, stretching oceans and locking moons into synchronous rotation."
+            ]
+          },
+          expert: {
+            label: "Level 4 • Research & Engineering",
+            heading: "Expert Insights",
+            paragraphs: [
+              "Einstein's General Theory of Relativity replaces the Newtonian force model with geometry: mass-energy and momentum curve four-dimensional spacetime, and freely falling bodies follow straightest-possible paths (geodesics) through that curved manifold. This framework is essential for extreme densities and precision engineering such as satellite navigation."
+            ],
+            formula: "G_μν + Λg_μν = (8πG / c⁴) · T_μν",
+            bullets: [
+              "Relativistic Time Dilation in GPS: Atomic clocks aboard GPS satellites tick faster by ~45 μs/day due to weaker gravitational potential and slower by ~7 μs/day due to orbital velocity (special relativity), requiring a net ~38 μs/day correction to prevent ~10 km/day positioning drift.",
+              "Gravitational Waves: Accelerating asymmetric masses (like binary black hole mergers) emit ripples in spacetime curvature traveling at c, first directly observed by LIGO in 2015.",
+              "Unresolved Frontiers: Reconciling General Relativity with Quantum Mechanics (quantum gravity) and explaining flat galactic rotation curves (dark matter) remain central open problems in modern physics."
+            ]
+          }
+        }
       },
       {
-        id: "caramel-pudding",
-        title: "Caramel Pudding",
-        genre: "Pastries",
-        time: "45 mins (includes baking)",
-        servings: "4 servings",
-        img: "IMG_1190.jpeg",
-        imgAlt: "Smooth caramel pudding custard on a white plate",
-        ingredients: [
-          "120g granulated sugar (for the caramel base)",
-          "400ml whole milk + 100ml single or double cream",
-          "3 large eggs + 1 extra egg yolk",
-          "60g caster sugar + 1 tsp vanilla extract"
-        ],
-        steps: [
-          "Heat the oven to 160°C (140°C fan) and set out 4 ramekins or small heatproof dishes inside a deep roasting tin.",
-          "Warm the 120g sugar in a small pan over medium heat without stirring until melted into a rich amber syrup, then pour quickly into the bottom of each dish and tilt to coat.",
-          "Warm the milk, cream, and vanilla gently until steaming (do not boil), while whisking the eggs, yolk, and 60g sugar in a bowl until combined.",
-          "Pour the warm milk slowly into the egg mixture while whisking so the eggs do not scramble, strain if desired, and divide into the caramel dishes.",
-          "Pour hot tap water into the roasting tin around the dishes until halfway up their sides, bake for 30–35 minutes until just set with a gentle jiggle in the center, chill well, and run a knife around the edge to flip onto plates."
-        ]
+        id: "internet",
+        title: "The Internet",
+        category: "Computing & Networks",
+        summary: "How a message or video travels across the world to reach your screen in seconds.",
+        levels: {
+          simple: {
+            label: "Level 1 • Beginner",
+            heading: "Simple Definition",
+            paragraphs: [
+              "The internet is a giant web of connected computers, phones, and cables all over the world. When you open a website or send a message, information travels through those cables and Wi-Fi signals to reach the right screen."
+            ],
+            bullets: [
+              "Every device gets its own address so data knows where to go.",
+              "Big messages and videos are chopped into tiny pieces, sent quickly, and put back together at the other end.",
+              "Undersea cables carry most internet traffic between countries and continents."
+            ]
+          },
+          standard: {
+            label: "Level 2 • Everyday Science",
+            heading: "Standard Definition",
+            paragraphs: [
+              "The internet is a global network of networks that exchanges data using shared rules called protocols. When you visit a web address, your browser asks a server for the page's files and displays them."
+            ],
+            bullets: [
+              "DNS (Domain Name System): Acts like a phonebook, turning human-readable names like example.com into numeric IP addresses.",
+              "Packet Switching: Files are broken into small packets that can travel along different paths through routers and reassemble in order at the destination.",
+              "Servers & Clients: Your phone or laptop is the client requesting data; the remote computer storing the website is the server."
+            ]
+          },
+          advanced: {
+            label: "Level 3 • Technical Mechanism",
+            heading: "Advanced Definition",
+            paragraphs: [
+              "Internet communication is organized into layered abstractions (the TCP/IP stack). Each layer encapsulates the payload from the layer above with its own header—separating physical signal transmission, local link framing, global IP routing, reliable transport, and application semantics."
+            ],
+            bullets: [
+              "IP Routing & BGP: Routers forward packets hop-by-hop using forwarding tables. Between Autonomous Systems (ISPs, universities, cloud networks), the Border Gateway Protocol (BGP) exchanges reachability prefixes.",
+              "TCP Reliability: Transmission Control Protocol guarantees ordered, lossless delivery using sequence numbers, acknowledgments (ACKs), checksums, and retransmission timers.",
+              "TLS Encryption: HTTPS wraps HTTP inside Transport Layer Security, using asymmetric cryptography (e.g., ECDHE) to agree on session keys and symmetric ciphers (e.g., AES-GCM) for fast encrypted data transfer."
+            ]
+          },
+          expert: {
+            label: "Level 4 • Research & Engineering",
+            heading: "Expert Insights",
+            paragraphs: [
+              "Modern internet performance is bounded by the bandwidth-delay product (BDP), bufferbloat, and congestion control dynamics. Research and deployment focus on reducing tail latency across lossy wireless links and fiber backbones while preserving fairness among competing flows."
+            ],
+            formula: "BDP = Bandwidth × RTT    |    Throughput ≈ (MSS / RTT) · (C / √p)  (Mathis TCP approximation)",
+            bullets: [
+              "Congestion Control Evolution: Classic loss-based algorithms (CUBIC) back off only after packet drops fill router queues; modern BBR estimates bottleneck bandwidth and minimum round-trip time to keep queues shallow.",
+              "QUIC & HTTP/3: Moving transport from kernel-space TCP to UDP-based QUIC eliminates head-of-line blocking across multiplexed streams and merges connection + TLS 1.3 handshakes into 1-RTT (or 0-RTT).",
+              "Anycast & Edge CDNs: Content Delivery Networks announce identical IP prefixes from globally distributed Points of Presence (PoPs), letting BGP route users to the topologically closest server to minimize propagation delay."
+            ]
+          }
+        }
+      },
+      {
+        id: "vaccines",
+        title: "Vaccines",
+        category: "Biology & Medicine",
+        summary: "How vaccines safely train your immune system to recognize and fight diseases.",
+        levels: {
+          simple: {
+            label: "Level 1 • Beginner",
+            heading: "Simple Definition",
+            paragraphs: [
+              "A vaccine is like a practice drill for your body's defense team (your immune system). It teaches your body what a germ looks like without giving you the full sickness, so your body can fight it off quickly if you ever meet the real germ later."
+            ],
+            bullets: [
+              "Vaccines help stop dangerous diseases before they make you very sick.",
+              "Your body remembers what it learned so protection can last for a long time.",
+              "When most people in a community are protected, germs have a much harder time spreading."
+            ]
+          },
+          standard: {
+            label: "Level 2 • Everyday Science",
+            heading: "Standard Definition",
+            paragraphs: [
+              "Vaccines introduce a harmless piece or weakened version of a pathogen (such as a virus or bacterium) into the body. This triggers an immune response that produces specialized proteins called antibodies and long-lived memory cells."
+            ],
+            bullets: [
+              "Antigens: Distinctive shapes on a germ's surface that tell the immune system something foreign is present.",
+              "Antibodies: Y-shaped proteins that lock onto antigens to neutralize them or mark them for cleanup.",
+              "Herd Immunity: High vaccination coverage breaks chains of transmission, indirectly protecting people who cannot be vaccinated (such as newborns or people with weakened immune systems)."
+            ]
+          },
+          advanced: {
+            label: "Level 3 • Technical Mechanism",
+            heading: "Advanced Definition",
+            paragraphs: [
+              "Vaccination harnesses both the innate and adaptive immune systems. Antigen-presenting cells (APCs) such as dendritic cells engulf vaccine antigens, process them into peptides, and display them on Major Histocompatibility Complex (MHC) class I or II molecules to activate naive T cells in secondary lymphoid organs."
+            ],
+            bullets: [
+              "Humoral Immunity: Activated B cells undergo clonal expansion and somatic hypermutation inside germinal centers, differentiating into antibody-secreting plasma cells and memory B cells.",
+              "Cellular Immunity: Helper T cells (CD4+) coordinate cytokine signaling, while cytotoxic T lymphocytes (CD8+) eliminate host cells displaying intracellular pathogen peptides on MHC class I.",
+              "Platform Differences: Inactivated and subunit vaccines primarily stimulate humoral responses (often enhanced by adjuvants), whereas live-attenuated, viral-vector, and mRNA vaccines generate endogenous antigen synthesis that robustly engages both CD4+ and CD8+ T-cell arms."
+            ]
+          },
+          expert: {
+            label: "Level 4 • Research & Engineering",
+            heading: "Expert Insights",
+            paragraphs: [
+              "Quantitative epidemiology evaluates vaccination programs through the basic reproduction number (R₀) and effective reproduction number (R_e). Structural vaccinology and lipid nanoparticle (LNP) engineering allow rapid design of stabilized conformational antigens and targeted intracellular delivery."
+            ],
+            formula: "HIT = 1 - (1 / R₀)    |    V_c = (1 - 1/R₀) / VE",
+            bullets: [
+              "Herd Immunity Threshold (HIT): For a pathogen with R₀ ≈ 15 (e.g., measles), uninterrupted transmission control requires HIT ≈ 93.3% effective immunity; accounting for vaccine efficacy (VE < 1) pushes required coverage V_c even higher.",
+              "mRNA-LNP Formulation: Nucleoside-modified mRNA (e.g., N1-methylpseudouridine substitution) attenuates Toll-like receptor (TLR7/8) innate sensing, reducing excessive reactogenicity and boosting translation of prefusion-stabilized antigens.",
+              "Correlates of Protection & Drift: Establishing validated immune correlates (such as neutralizing antibody titers) accelerates regulatory bridging trials, while antigenic drift in RNA viruses necessitates periodic strain updates and multivalent platform strategies."
+            ]
+          }
+        }
       }
     ];
 
-    const WORLD_CLASSICS = [
-      {
-        id: "spanish-garlic-shrimp",
-        country: "Spain",
-        flag: "🇪🇸",
-        dish: "Gambas al Ajillo (Garlic Chili Shrimp)",
-        origin: "Originates from Spanish tavern culture, where olive oil, garlic, and dried chili are sizzled in a clay dish and mopped up with crusty bread.",
-        time: "12 mins",
-        servings: "3 servings",
-        img: "IMG_1191.jpeg",
-        imgAlt: "Gambas al Ajillo shrimp in garlicky chili oil",
-        ingredients: [
-          "300g peeled raw shrimp or prawns (pat dry)",
-          "4 tbsp extra-virgin olive oil",
-          "4 garlic cloves, thinly sliced",
-          "1/2 tsp dried chili flakes or 1 small dried red chili",
-          "Salt, 1 tbsp fresh lemon juice, and 2 tbsp chopped parsley"
-        ],
-        steps: [
-          "Pour the olive oil into a skillet or heatproof dish over medium heat, add the sliced garlic and chili, and cook for 45–60 seconds until fragrant and lightly golden (do not burn the garlic).",
-          "Add the shrimp and a pinch of salt in a single layer; cook for 1–2 minutes per side until pink, curled, and opaque all the way through.",
-          "Take off the heat, stir in the lemon juice and chopped parsley, and serve right away with crusty bread to soak up the oil."
-        ]
-      },
-      {
-        id: "mexican-pico-tacos",
-        country: "Mexico",
-        flag: "🇲🇽",
-        dish: "Crispy Black Bean & Avocado Tacos",
-        origin: "Rooted in Mexican tortilla and street-food traditions combining corn masa with bright lime, herbs, and seasoned beans.",
-        time: "15 mins",
-        servings: "4 tacos",
-        img: "IMG_1192.jpeg",
-        imgAlt: "Black bean and avocado tacos with lime and dip",
-        ingredients: [
-          "6 small corn tortillas",
-          "1 can (400g) black beans, drained and rinsed",
-          "1 ripe avocado, sliced or diced, plus half a lime",
-          "1/2 tsp ground cumin, salt, and black pepper",
-          "2 tbsp chopped fresh coriander and 2 tbsp finely diced onion"
-        ],
-        steps: [
-          "Put the drained black beans in a pan over medium heat with ground cumin, a pinch of salt and pepper, and 2 tbsp water; cook for 3–4 minutes, lightly mashing a few beans so it stays creamy.",
-          "Heat a dry frying pan over medium-high heat and warm each corn tortilla for 20–30 seconds per side until soft and lightly spotted.",
-          "Spoon warm beans into each tortilla, top with avocado, onion, coriander, and a squeeze of lime juice, and serve immediately."
-        ]
-      },
-      {
-        id: "japanese-tamagoyaki",
-        country: "Japan",
-        flag: "🇯🇵",
-        dish: "Tamagoyaki (Rolled Japanese Omelette)",
-        origin: "A staple of Japanese home cooking and bento boxes, traditionally rolled in a rectangular pan for tender, lightly sweet-savory layers.",
-        time: "10 mins",
-        servings: "2 servings",
-        img: "IMG_1193.jpeg",
-        imgAlt: "Sliced rolled Japanese omelette tamagoyaki on a plate",
-        ingredients: [
-          "3 large eggs",
-          "1 tbsp dashi (or water) + 1 tsp soy sauce",
-          "1 tsp sugar or mirin",
-          "1 tsp neutral cooking oil"
-        ],
-        steps: [
-          "Crack the eggs into a bowl and whisk gently with the dashi (or water), soy sauce, and sugar just until blended without whipping up lots of foam.",
-          "Brush or wipe a small frying pan with the oil over medium-low heat and pour in a thin layer of egg mixture, tilting to cover the bottom.",
-          "Once the bottom sets while the top is still slightly soft, fold/roll the egg gently from one side to the other, push it back to the starting edge, add a tiny splash of oil, pour another thin layer of egg, and roll again.",
-          "Repeat until all egg mixture is used, let cool for 2 minutes so it holds its shape, and slice into bite-sized pieces."
-        ]
-      },
-      {
-        id: "peruvian-citrus-ceviche",
-        country: "Peru",
-        flag: "🇵🇪",
-        dish: "Quick Peruvian-Style Citrus White Fish",
-        origin: "Inspired by Peru's coastal ceviche tradition, where sharp citrus juice, chili heat, onion, and fresh herbs brighten firm white fish.",
-        time: "15 mins",
-        servings: "2 servings",
-        img: "IMG_1194.jpeg",
-        imgAlt: "Citrus white fish ceviche with herbs and diced toppings",
-        ingredients: [
-          "250g very fresh firm white fish fillet (such as cod or sea bass), cut into bite-sized cubes",
-          "3–4 tbsp fresh lime juice",
-          "1/4 red onion, very thinly sliced",
-          "1 small chili (finely chopped) + 2 tbsp chopped fresh coriander",
-          "Salt, plus sliced sweet potato or tortilla chips to serve"
-        ],
-        steps: [
-          "Place the cubed fish in a chilled bowl, sprinkle with a pinch of salt, and pour over the lime juice so the fish is mostly covered.",
-          "Chill and toss once or twice for 5–8 minutes until the outside of the fish turns firm and opaque.",
-          "Stir in the thinly sliced red onion, chopped chili, and coriander right before serving so they stay crisp, then serve with sweet potato slices or chips."
-        ]
-      },
-      {
-        id: "brazilian-brigadeiro",
-        country: "Brazil",
-        flag: "🇧🇷",
-        dish: "Brigadeiro (Brazilian Chocolate Truffles)",
-        origin: "A beloved Brazilian party treat made from sweetened condensed milk, cocoa, and butter cooked gently until fudgy.",
-        time: "20 mins",
-        servings: "12–14 truffles",
-        img: "IMG_1195.jpeg",
-        imgAlt: "Brigadeiro chocolate truffles coated with toppings on a plate",
-        ingredients: [
-          "1 tin (395g) sweetened condensed milk",
-          "2 tbsp unsweetened cocoa powder",
-          "1 tbsp unsalted butter",
-          "Chocolate sprinkles, shredded coconut, or chopped nuts for coating"
-        ],
-        steps: [
-          "Add the sweetened condensed milk, cocoa powder, and butter to a non-stick saucepan over low heat and stir until smooth.",
-          "Keep stirring constantly with a spatula or wooden spoon for 8–12 minutes (reaching all corners so nothing sticks or burns) until the mixture thickens and pulls cleanly from the pan when tilted.",
-          "Spread onto a lightly buttered plate and cool until safe to handle, then roll small balls between lightly buttered palms and coat in your topping."
-        ]
-      },
-      {
-        id: "vietnamese-garlic-noodles",
-        country: "Vietnam",
-        flag: "🇻🇳",
-        dish: "Savory Garlic & Herb Rice Noodles",
-        origin: "Draws on Vietnamese pantry staples—rice noodles, aromatic garlic, lime, and fresh herbs—for a fast, vibrant bowl.",
-        time: "15 mins",
-        servings: "2 servings",
-        img: "IMG_1196.jpeg",
-        imgAlt: "Bowl of garlic rice noodles topped with green scallions",
-        ingredients: [
-          "150g flat or medium rice noodles",
-          "1 tbsp cooking oil + 3 garlic cloves, finely minced",
-          "1 tbsp soy sauce or fish sauce + 1 tsp fresh lime juice",
-          "1 tsp brown sugar or honey",
-          "Handful of fresh herbs (mint, basil, or coriander) + 1 tbsp crushed roasted peanuts"
-        ],
-        steps: [
-          "Cook or soak the rice noodles according to the packet instructions until just tender, then drain well and rinse briefly with cool water so they do not clump.",
-          "Heat the oil in a pan over medium heat, add the minced garlic for 30 seconds until fragrant, and stir in the soy/fish sauce, lime juice, and sugar.",
-          "Toss the drained noodles into the pan for 1–2 minutes until evenly coated and hot, then top with fresh herbs and crushed peanuts."
-        ]
-      }
-    ];
+    let activeTopicId = TOPICS[0].id;
+    let activeLevel = "simple";
 
-    const CHEF_STORIES = [
-      {
-        name: "Gordon Ramsay",
-        era: "Born 1966 • British Chef, Restaurateur & TV Personality",
-        img: "IMG_1176.jpeg",
-        imgAlt: "Portrait of Gordon Ramsay",
-        summary: "Born in Scotland and raised in England, Ramsay originally pursued youth football before a knee injury pushed him toward catering and professional kitchens. He trained under tough mentors in London and Paris, eventually earning multiple Michelin stars and building a global restaurant group. Beyond restaurants and TV, he also runs hands-on cooking hubs and clubs—like the Gordon Ramsay Academy and his Supper Club / test-kitchen sessions—where new dishes are tested, refined, and shared with home cooks so techniques actually work outside a restaurant kitchen.",
-        takeaway: "Test recipes repeatedly, keep ingredients fresh, and taste everything before it hits the plate."
-      },
-      {
-        name: "Marie-Antoine Carême",
-        era: "1784–1833 • French Pastry & Grande Cuisine",
-        img: "IMG_1177.jpeg",
-        imgAlt: "Portrait of Marie-Antoine Carême",
-        summary: "Starting out working in modest Parisian eateries during turbulent times, Carême rose to become one of the most celebrated chefs and pastry architects of his era, known for intricate sugar and pastry structures and helping shape modern French culinary craft.",
-        takeaway: "Great pastry and cooking rely on clean fundamentals, structure, and repetition before decoration."
-      },
-      {
-        name: "Georges Auguste Escoffier",
-        era: "1846–1935 • Kitchen Organization & Classics",
-        img: "IMG_1178.jpeg",
-        imgAlt: "Portrait of Georges Auguste Escoffier",
-        summary: "Escoffier helped bring order and clarity to professional kitchens, introducing structured stations and simplifying heavy classical menus so dishes could be cooked consistently and efficiently.",
-        takeaway: "Good prep and clear steps turn chaotic cooking into something calm and repeatable."
-      },
-      {
-        name: "Pierre Hermé",
-        era: "Born 1961 • Modern Pâtisserie",
-        img: "IMG_1179.jpeg",
-        imgAlt: "Portrait of Pierre Hermé",
-        summary: "Trained in classical French pastry from a young age, Hermé became famous for bold, balanced flavor pairings and elevating everyday treats like macarons with focused technique.",
-        takeaway: "Even simple desserts stand out when sweetness, acidity, and texture are kept in balance."
-      }
-    ];
+    const topicListEl = document.getElementById("topic-list");
+    const topicCatEl = document.getElementById("topic-category");
+    const topicTitleEl = document.getElementById("topic-title");
+    const topicSummaryEl = document.getElementById("topic-summary");
+    const panelEl = document.getElementById("explanation-panel");
+    const levelTabs = document.querySelectorAll(".level-tab");
 
-    let activeTab = "recipes";
-    let activeGenre = "All";
-
-    function loadSaved() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function toggleSaved(id) {
-      const current = loadSaved();
-      const exists = current.includes(id);
-      const next = exists ? current.filter((x) => x !== id) : [...current, id];
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch (e) {}
-      render();
-    }
-
-    function createCardImage(src, alt, extraClass = "") {
-      if (!src) return null;
-      const img = document.createElement("img");
-      img.className = `card-img ${extraClass}`.trim();
-      img.src = src;
-      img.alt = alt || "";
-      img.loading = "lazy";
-      img.addEventListener("error", () => {
-        img.style.display = "none";
-      });
-      return img;
-    }
-
-    function renderFilters() {
-      const container = document.getElementById("genre-filters");
-      container.innerHTML = "";
-      if (activeTab === "stories" || activeTab === "world") return;
-
-      GENRES.forEach((genre) => {
+    function renderSidebar() {
+      topicListEl.innerHTML = "";
+      TOPICS.forEach((topic) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.textContent = genre;
-        btn.className = activeGenre === genre ? "active" : "";
+        btn.className = `topic-btn ${topic.id === activeTopicId ? "active" : ""}`.trim();
+        btn.innerHTML = `
+          <span class="topic-btn-name">${topic.title}</span>
+          <span class="topic-btn-cat">${topic.category}</span>
+        `;
         btn.addEventListener("click", () => {
-          activeGenre = genre;
+          activeTopicId = topic.id;
+          activeLevel = "simple";
           render();
         });
-        container.appendChild(btn);
+        topicListEl.appendChild(btn);
       });
     }
 
-    function renderRecipeCard(recipe, savedIds) {
-      const isSaved = savedIds.includes(recipe.id);
-      const card = document.createElement("article");
-      card.className = "panel";
+    function renderLevelTabs() {
+      levelTabs.forEach((tab) => {
+        const isActive = tab.dataset.level === activeLevel;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+    }
 
-      const img = createCardImage(recipe.img, recipe.imgAlt);
-      if (img) card.appendChild(img);
-
-      const top = document.createElement("div");
-      top.className = "row-top";
-
-      const titleWrap = document.createElement("div");
-      const h2 = document.createElement("h2");
-      h2.textContent = recipe.title;
-      const meta = document.createElement("div");
-      meta.className = "meta";
-      meta.textContent = `${recipe.time} • ${recipe.servings}`;
-      titleWrap.appendChild(h2);
-      titleWrap.appendChild(meta);
-
-      const right = document.createElement("div");
-      right.style.display = "flex";
-      right.style.gap = "6px";
-      right.style.alignItems = "center";
+    function renderExplanation(topic) {
+      const data = topic.levels[activeLevel];
+      panelEl.innerHTML = "";
 
       const badge = document.createElement("span");
-      badge.className = "badge";
-      badge.textContent = recipe.genre;
+      badge.className = "level-badge";
+      badge.textContent = data.label;
+      panelEl.appendChild(badge);
 
-      const saveBtn = document.createElement("button");
-      saveBtn.type = "button";
-      saveBtn.textContent = isSaved ? "Saved" : "Save";
-      if (isSaved) saveBtn.className = "active";
-      saveBtn.addEventListener("click", () => toggleSaved(recipe.id));
+      const h2 = document.createElement("h2");
+      h2.textContent = data.heading;
+      panelEl.appendChild(h2);
 
-      right.appendChild(badge);
-      right.appendChild(saveBtn);
-
-      top.appendChild(titleWrap);
-      top.appendChild(right);
-      card.appendChild(top);
-
-      const ingHeading = document.createElement("h3");
-      ingHeading.textContent = "Ingredients";
-      const ingList = document.createElement("ul");
-      recipe.ingredients.forEach((ing) => {
-        const li = document.createElement("li");
-        li.textContent = ing;
-        ingList.appendChild(li);
-      });
-
-      const stepHeading = document.createElement("h3");
-      stepHeading.textContent = "Steps";
-      const stepList = document.createElement("ol");
-      recipe.steps.forEach((st) => {
-        const li = document.createElement("li");
-        li.textContent = st;
-        stepList.appendChild(li);
-      });
-
-      card.appendChild(ingHeading);
-      card.appendChild(ingList);
-      card.appendChild(stepHeading);
-      card.appendChild(stepList);
-      return card;
-    }
-
-    function renderWorldClassics(savedIds) {
-      const container = document.getElementById("content");
-      WORLD_CLASSICS.forEach((item) => {
-        const isSaved = savedIds.includes(item.id);
-        const card = document.createElement("article");
-        card.className = "panel";
-
-        const img = createCardImage(item.img, item.imgAlt);
-        if (img) card.appendChild(img);
-
-        const top = document.createElement("div");
-        top.className = "row-top";
-
-        const titleWrap = document.createElement("div");
-        const h2 = document.createElement("h2");
-        h2.textContent = item.dish;
-        const meta = document.createElement("div");
-        meta.className = "meta";
-        meta.textContent = `${item.time} • ${item.servings}`;
-        titleWrap.appendChild(h2);
-        titleWrap.appendChild(meta);
-
-        const right = document.createElement("div");
-        right.style.display = "flex";
-        right.style.gap = "6px";
-        right.style.alignItems = "center";
-
-        const flagBadge = document.createElement("span");
-        flagBadge.className = "flag-badge";
-        flagBadge.textContent = `${item.flag} ${item.country}`;
-
-        const saveBtn = document.createElement("button");
-        saveBtn.type = "button";
-        saveBtn.textContent = isSaved ? "Saved" : "Save";
-        if (isSaved) saveBtn.className = "active";
-        saveBtn.addEventListener("click", () => toggleSaved(item.id));
-
-        right.appendChild(flagBadge);
-        right.appendChild(saveBtn);
-
-        top.appendChild(titleWrap);
-        top.appendChild(right);
-        card.appendChild(top);
-
-        const originBox = document.createElement("div");
-        originBox.className = "story-quote";
-        originBox.textContent = `${item.flag} ${item.country} origin: ${item.origin}`;
-        card.appendChild(originBox);
-
-        const ingHeading = document.createElement("h3");
-        ingHeading.textContent = "Ingredients";
-        const ingList = document.createElement("ul");
-        item.ingredients.forEach((ing) => {
-          const li = document.createElement("li");
-          li.textContent = ing;
-          ingList.appendChild(li);
-        });
-
-        const stepHeading = document.createElement("h3");
-        stepHeading.textContent = "Steps";
-        const stepList = document.createElement("ol");
-        item.steps.forEach((st) => {
-          const li = document.createElement("li");
-          li.textContent = st;
-          stepList.appendChild(li);
-        });
-
-        card.appendChild(ingHeading);
-        card.appendChild(ingList);
-        card.appendChild(stepHeading);
-        card.appendChild(stepList);
-        container.appendChild(card);
-      });
-    }
-
-    function renderStories() {
-      const container = document.getElementById("content");
-      CHEF_STORIES.forEach((chef) => {
-        const card = document.createElement("article");
-        card.className = "panel";
-
-        const img = createCardImage(chef.img, chef.imgAlt, "chef-img");
-        if (img) card.appendChild(img);
-
-        const h2 = document.createElement("h2");
-        h2.textContent = chef.name;
-
-        const meta = document.createElement("div");
-        meta.className = "meta";
-        meta.textContent = chef.era;
-
+      data.paragraphs.forEach((text) => {
         const p = document.createElement("p");
-        p.style.margin = "0";
-        p.style.fontSize = "0.86rem";
-        p.style.lineHeight = "1.45";
-        p.textContent = chef.summary;
-
-        const quote = document.createElement("div");
-        quote.className = "story-quote";
-        quote.textContent = `Kitchen lesson: ${chef.takeaway}`;
-
-        card.appendChild(h2);
-        card.appendChild(meta);
-        card.appendChild(p);
-        card.appendChild(quote);
-        container.appendChild(card);
+        p.textContent = text;
+        panelEl.appendChild(p);
       });
+
+      if (data.formula) {
+        const box = document.createElement("div");
+        box.className = "technical-box";
+        box.textContent = data.formula;
+        panelEl.appendChild(box);
+      }
+
+      if (data.bullets && data.bullets.length) {
+        const ul = document.createElement("ul");
+        data.bullets.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        panelEl.appendChild(ul);
+      }
     }
 
     function render() {
-      const savedIds = loadSaved();
-      document.getElementById("saved-count").textContent = savedIds.length;
+      const topic = TOPICS.find((t) => t.id === activeTopicId) || TOPICS[0];
+      topicCatEl.textContent = topic.category;
+      topicTitleEl.textContent = topic.title;
+      topicSummaryEl.textContent = topic.summary;
 
-      document.getElementById("tab-recipes").className = activeTab === "recipes" ? "active" : "";
-      document.getElementById("tab-world").className = activeTab === "world" ? "active" : "";
-      document.getElementById("tab-stories").className = activeTab === "stories" ? "active" : "";
-      document.getElementById("tab-saved").className = activeTab === "saved" ? "active" : "";
-
-      renderFilters();
-
-      const container = document.getElementById("content");
-      container.innerHTML = "";
-
-      if (activeTab === "stories") {
-        renderStories();
-        return;
-      }
-
-      if (activeTab === "world") {
-        renderWorldClassics(savedIds);
-        return;
-      }
-
-      const worldSavedAsRecipes = WORLD_CLASSICS.map((w) => ({
-        id: w.id,
-        title: w.dish,
-        genre: `${w.flag} ${w.country}`,
-        time: w.time,
-        servings: w.servings,
-        img: w.img,
-        imgAlt: w.imgAlt,
-        ingredients: w.ingredients,
-        steps: w.steps
-      }));
-
-      let items = activeTab === "saved" ? [...RECIPES, ...worldSavedAsRecipes] : RECIPES;
-      if (activeTab === "saved") {
-        items = items.filter((r) => savedIds.includes(r.id));
-      }
-      if (activeGenre !== "All") {
-        items = items.filter((r) => r.genre === activeGenre);
-      }
-
-      if (!items.length) {
-        const empty = document.createElement("div");
-        empty.className = "panel";
-        empty.style.color = "var(--muted)";
-        empty.style.fontSize = "0.86rem";
-        empty.textContent = activeTab === "saved"
-          ? "No saved recipes in this view yet. Tap Save on any recipe or world classic."
-          : "No recipes in this filter yet.";
-        container.appendChild(empty);
-        return;
-      }
-
-      items.forEach((recipe) => {
-        container.appendChild(renderRecipeCard(recipe, savedIds));
-      });
+      renderSidebar();
+      renderLevelTabs();
+      renderExplanation(topic);
     }
 
-    document.getElementById("tab-recipes").addEventListener("click", () => {
-      activeTab = "recipes";
-      render();
-    });
-
-    document.getElementById("tab-world").addEventListener("click", () => {
-      activeTab = "world";
-      render();
-    });
-
-    document.getElementById("tab-stories").addEventListener("click", () => {
-      activeTab = "stories";
-      render();
-    });
-
-    document.getElementById("tab-saved").addEventListener("click", () => {
-      activeTab = "saved";
-      render();
+    levelTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeLevel = tab.dataset.level;
+        renderLevelTabs();
+        const topic = TOPICS.find((t) => t.id === activeTopicId) || TOPICS[0];
+        renderExplanation(topic);
+      });
     });
 
     render();
